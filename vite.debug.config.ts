@@ -34,6 +34,7 @@ import {
 } from './src/shared/api';
 import { readDraft, type IslandDraft } from './src/shared/builder';
 import { isCommunity } from './src/shared/community';
+import { dayAt } from './src/shared/calendar';
 import { BIOMES } from './src/shared/config';
 import {
   readDailyFile,
@@ -524,7 +525,13 @@ function localApi(): Plugin {
         return { body, status: others.ok ? 200 : 403 };
       });
       handle('/api/past', async (request) => {
-        const before = askedDay(request, 'before');
+        // As the real server: from a community post, the nights before today's, and only the
+        // daily calendar's (never the hand-made hero islands).
+        const asked = askedDay(request, 'before');
+        const before = Math.min(
+          isCommunity(asked) ? dayAt(Date.now()) : asked,
+          days() + 1
+        );
         const islands: PlayableIsland[] = [];
         const makers = new Map<
           number,

@@ -1264,10 +1264,11 @@ async function start(): Promise<void> {
     hand: handOn,
     journey,
     howToPlay: () => void howToPlay(),
-    // A community post leads to tonight's daily island instead of the map of past nights.
-    ...(community
-      ? { lumen: () => openTonight(loaded.tonightPost) }
-      : { explore: () => void openMap() }),
+    // Every island offers the map of past nights; a community post also leads to tonight's
+    // daily island (Nov 28, u/LadyVulcan: after a community island there was no way back but
+    // to close the game).
+    explore: () => void openMap(),
+    ...(community ? { lumen: () => openTonight(loaded.tonightPost) } : {}),
     ...(COMMUNITY.enabled ? { build: () => void openBuilderLayer() } : {}),
   });
 }

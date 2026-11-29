@@ -556,8 +556,14 @@ export function createHud(
         ? [othersButton, exploreButton, buildButton]
         : community
           ? outcome.ranked
-            ? [othersButton, shareButton, lumenButton, buildButton]
-            : [againButton, lumenButton]
+            ? [
+                othersButton,
+                shareButton,
+                exploreButton,
+                lumenButton,
+                buildButton,
+              ]
+            : [againButton, exploreButton, lumenButton]
           : outcome.ranked
             ? [othersButton, shareButton, exploreButton, buildButton]
             : backButton !== null
