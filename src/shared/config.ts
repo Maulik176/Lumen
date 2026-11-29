@@ -222,6 +222,14 @@ export const COPY = {
    * The app's comment on the winning post (E11). Naming the maker makes Reddit notify them.
    * Emoji allowed: it is a Reddit comment. {sub} is the subreddit.
    */
+  /**
+   * Sunday's thank-you to every builder of the week (Maulik, Nov 29), on Sunday's post. {list}
+   * is the islands as links with their makers. Reddit notifies at most three names in a comment.
+   */
+  sundayBuilders:
+    "This week's islands from the community: {list}. Thank you for building them \ud83c\udfee Play every one from the island map's Community view.",
+  sundayBuilder: '[{name}]({url}) by u/{maker}',
+  sundayBuildersMore: ' and {count} more',
   sundayComment:
     "Chosen as Sunday's island for r/{sub} \u2728 Well built, u/{maker}.",
   sundayCommentLinked:
@@ -1098,8 +1106,19 @@ export const SUNDAY = {
   windowDays: 7,
   /** The lowest post score that can win: the author's vote and one more (E2). */
   minScore: 2,
-  /** A player's island fits Sunday with par in this band (Sunday's own, E3)... */
-  par: [3, 5],
+  /**
+   * A quiet week (Maulik, Nov 29): when no island reaches `minScore`, the best island with at
+   * least this score (its maker's own vote) is Sunday all the same, so builders in a small
+   * community still get the spotlight. A downvoted island (below it) never wins.
+   */
+  quietScore: 1,
+  /** Sunday's thank-you comment names at most this many of the week's islands, newest first. */
+  thanksShown: 10,
+  /**
+   * A player's island fits Sunday with par in this band (Sunday's own, E3; 3-5 until Nov 29,
+   * when Maulik widened it so harder islands like Sunset, par 6, can be picked)...
+   */
+  par: [3, 6],
   /** ...and at least this difficulty score (generated Sundays score 60-82; E3). */
   minDifficulty: 55,
   /**

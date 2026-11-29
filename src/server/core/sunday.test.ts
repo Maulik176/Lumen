@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { flairFor } from '../../shared/streak';
 import { readCommunity, setIslandActive, setIslandExcluded } from './community';
+import { communityNumber } from '../../shared/community';
+import { SUNDAY } from '../../shared/config';
 import { islandForDay } from './content';
 import { devToolsRefusal } from './devtools';
 import { communityShelf, refreshVotes } from './shelf';
@@ -21,6 +23,7 @@ import {
   readPick,
   runPick,
   runningFor,
+  thankBuilders,
   withdrawIfPicked,
   type Candidate,
   type PickReddit,
@@ -177,7 +180,7 @@ describe('who wins', () => {
     );
     // Two qualify (first and lastIn, both score 20): the earlier one wins.
     expect((await readPick(store, SUNDAY_6))?.winner?.index).toBe(first.index);
-    expect(report.line).toContain('par outside 3-5');
+    expect(report.line).toContain('par outside 3-6');
     expect(report.line).toContain('below score 2');
     expect(report.line).toContain('taken down');
     expect(report.line).toContain('score unreadable');
@@ -187,7 +190,8 @@ describe('who wins', () => {
     const store = memoryStore();
     const { reddit, scores, comments, flairs } = fakeReddit();
     const one = await publishFrom(store, 6, maker('ana'), MIDWEEK);
-    scores.set(one.postId, 1);
+    // Downvoted below its maker's own vote: never Sunday, even in a quiet week.
+    scores.set(one.postId, 0);
     const report = await runPick(
       store,
       reddit,
@@ -197,7 +201,7 @@ describe('who wins', () => {
     );
     expect(report.outcome).toBe('generated');
     expect(report.line).toBe(
-      'Sunday pick for day 6: generated island (1 islands considered; left out: 1 below score 2)'
+      'Sunday pick for day 6: generated island (1 islands considered; left out: 1 below score 1)'
     );
     expect((await readPick(store, SUNDAY_6))?.state).toBe('generated');
     expect((await islandOfDay(store, SUNDAY_6))?.island).toEqual(
@@ -627,5 +631,142 @@ describe('a busy week (Nov 21 audit: no fixed "newest 200")', () => {
       made.at(-1)?.index
     );
     expect(fake.reads()).toBe(1);
+  });
+});
+
+describe('a quiet week (Maulik, Nov 29: builders should be appreciated in a small community)', () => {
+  it("when no island has 2 votes, the best island with its maker's vote is Sunday", async () => {
+    const store = memoryStore();
+    const { reddit, scores } = fakeReddit();
+    const quiet = await publishFrom(store, 6, maker('ana'), MIDWEEK);
+    const played = await publishFrom(store, 13, maker('ben'), MIDWEEK + HOUR);
+    scores.set(quiet.postId, 1).set(played.postId, 1);
+    // ben's island has been played more: with equal votes, that decides.
+    await store.zAdd(KEYS.leaderboard(communityNumber(played.index)), 'p1', 1);
+    const report = await runPick(
+      store,
+      reddit,
+      SUNDAY_6,
+      pickTime(SUNDAY_6),
+      options
+    );
+    expect(report.outcome).toBe('community');
+    expect((await readPick(store, SUNDAY_6))?.winner?.index).toBe(played.index);
+    expect(report.line).toContain('a quiet week');
+  });
+
+  it("when an island has 2 votes, votes decide: an island with only its maker's vote waits", async () => {
+    const store = memoryStore();
+    const { reddit, scores } = fakeReddit();
+    const voted = await publishFrom(store, 6, maker('ana'), MIDWEEK);
+    const lone = await publishFrom(store, 13, maker('ben'), MIDWEEK);
+    scores.set(voted.postId, 2).set(lone.postId, 1);
+    await store.zAdd(KEYS.leaderboard(communityNumber(lone.index)), 'p1', 1);
+    const report = await runPick(
+      store,
+      reddit,
+      SUNDAY_6,
+      pickTime(SUNDAY_6),
+      options
+    );
+    expect((await readPick(store, SUNDAY_6))?.winner?.index).toBe(voted.index);
+    expect(report.line).toContain('1 below score 2');
+    expect(report.line).not.toContain('a quiet week');
+  });
+
+  it('the par band is 3 to 6 since Nov 29 (par 6 islands such as Sunset can be Sunday)', () => {
+    // Every par 6 daily island is 9x9, larger than the Builder allows, so the band is checked
+    // here; "par outside 3-6" for a par 2 island is checked above.
+    expect(SUNDAY.par).toEqual([3, 6]);
+    expect(SUNDAY.quietScore).toBe(1);
+    expect(SUNDAY.minScore).toBe(2);
+  });
+});
+
+describe('the Sunday thank-you to every builder (Maulik, Nov 29)', () => {
+  const SUNDAY_POST = 't3_sunday6';
+
+  it('names every live island of the week with its maker and a link, once', async () => {
+    const store = memoryStore();
+    const { reddit, comments } = fakeReddit();
+    const window = pickWindow(SUNDAY_6);
+    const ana = await publishFrom(
+      store,
+      6,
+      maker('ana'),
+      MIDWEEK,
+      'Ember Bend'
+    );
+    const ben = await publishFrom(
+      store,
+      13,
+      maker('ben'),
+      MIDWEEK,
+      'Sleet Stair'
+    );
+    const early = await publishFrom(store, 8, maker('old'), window.from - 1);
+    const gone = await publishFrom(store, 17, maker('gone'), MIDWEEK);
+    const kept = await publishFrom(store, 23, maker('kept'), MIDWEEK);
+    await setIslandActive(store, gone.postId, false);
+    await setIslandExcluded(store, kept.index, 'a moderator');
+    void early;
+    await thankBuilders(store, reddit, SUNDAY_6, SUNDAY_POST, () => undefined);
+    await thankBuilders(store, reddit, SUNDAY_6, SUNDAY_POST, () => undefined);
+    expect(comments.size).toBe(1);
+    const [only] = [...comments.values()];
+    expect(only?.post).toBe(SUNDAY_POST);
+    expect(only?.text).toContain('Ember Bend');
+    expect(only?.text).toContain('u/ana');
+    expect(only?.text).toContain('Sleet Stair');
+    expect(only?.text).toContain('u/ben');
+    for (const left of ['u/old', 'u/gone', 'u/kept'])
+      expect(only?.text).not.toContain(left);
+    expect(only?.text).toMatch(/\]\(https:\/\/www\.reddit\.com\//);
+    void ana;
+    void ben;
+  });
+
+  it('a week with no islands says nothing; a busy week lists the newest and counts the rest', async () => {
+    const quietStore = memoryStore();
+    const quiet = fakeReddit();
+    await thankBuilders(
+      quietStore,
+      quiet.reddit,
+      SUNDAY_6,
+      SUNDAY_POST,
+      () => undefined
+    );
+    expect(quiet.comments.size).toBe(0);
+
+    const store = memoryStore();
+    const { reddit, comments } = fakeReddit();
+    // Twelve islands this week (daily layouts the Builder accepts; any other is skipped).
+    let made = 0;
+    for (let day = 1; day <= 60 && made < 12; day++) {
+      try {
+        await publishFrom(store, day, maker(`m${made}`), MIDWEEK + made * HOUR);
+        made++;
+      } catch {
+        // Not an island the Builder accepts: the next day.
+      }
+    }
+    expect(made).toBe(12);
+    await thankBuilders(store, reddit, SUNDAY_6, SUNDAY_POST, () => undefined);
+    const [only] = [...comments.values()];
+    expect(only?.text).toContain(`and ${made - SUNDAY.thanksShown} more`);
+  });
+
+  it('not on a weekday', async () => {
+    const store = memoryStore();
+    const { reddit, comments } = fakeReddit();
+    await publishFrom(store, 6, maker('ana'), MIDWEEK);
+    await thankBuilders(
+      store,
+      reddit,
+      SUNDAY_6 + 1,
+      't3_monday',
+      () => undefined
+    );
+    expect(comments.size).toBe(0);
   });
 });

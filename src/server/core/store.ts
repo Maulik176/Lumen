@@ -150,6 +150,8 @@ export const KEYS = {
   sundayPick: (day: number) => `sun:${day}`,
   /** Counter: one pick for a Sunday at a time. */
   sundayLock: (day: number) => `sun:lock:${day}`,
+  /** Counter: Sunday's thank-you comment to the week's builders was posted (once). */
+  sundayThanks: (day: number) => `sun:thanks:${day}`,
   /** Sorted set: the week's community islands (k) by their last known post score. */
   sundayVotes: (day: number) => `cm:votes:${day}`,
   /** Set once a day's post has been pinned, so a failed pin is tried again. */

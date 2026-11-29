@@ -196,6 +196,8 @@ function describe(reasons: Reasons): string {
 
 export type Choice = {
   winner: Candidate | null;
+  /** The winner came from a quiet week: no island had `minScore`, the best with its maker's vote won. */
+  quiet: boolean;
   /** The rest of the running, best first, after the winner (for the dev preview). */
   ranked: Candidate[];
   considered: number;
@@ -248,6 +250,7 @@ export async function chooseWinner(
   if (!(options.enabled ?? COMMUNITY.enabled))
     return {
       winner: null,
+      quiet: false,
       ranked: [],
       considered: 0,
       reasons: 'community off',
@@ -296,6 +299,8 @@ export async function chooseWinner(
     })
   );
   const running: Candidate[] = [];
+  /** Islands with their maker's vote only: in the running when no island reached `minScore`. */
+  const quietOnes: Candidate[] = [];
   for (const { record, post, plays, stats } of read) {
     // Each island's score as Reddit gave it (Nov 29: Prism Hollow read 1 although a second
     // account had upvoted it; Reddit may not count a vote from a related account).
@@ -305,19 +310,33 @@ export async function chooseWinner(
           ? 'score unreadable'
           : `score ${post.score}${post.live ? '' : ', taken down'}`)
     );
-    if (post === null) note(reasons, 'score unreadable');
-    else if (!post.live) note(reasons, 'taken down');
-    else if (post.score < SUNDAY.minScore)
-      note(reasons, `below score ${SUNDAY.minScore}`);
-    else
-      running.push({
-        record,
-        score: post.score,
-        plays,
-        parHits: Math.min(plays, Number(stats['parHits'] ?? 0) || 0),
-      });
+    if (post === null) {
+      note(reasons, 'score unreadable');
+      continue;
+    }
+    if (!post.live) {
+      note(reasons, 'taken down');
+      continue;
+    }
+    if (post.score < SUNDAY.quietScore) {
+      note(reasons, `below score ${SUNDAY.quietScore}`);
+      continue;
+    }
+    const candidate: Candidate = {
+      record,
+      score: post.score,
+      plays,
+      parHits: Math.min(plays, Number(stats['parHits'] ?? 0) || 0),
+    };
+    if (post.score >= SUNDAY.minScore) running.push(candidate);
+    else quietOnes.push(candidate);
   }
-  const ranked = rankCandidates(running);
+  // A week where some island has real votes: those decide, and the rest wait. A quiet week:
+  // the best island with its maker's vote is Sunday all the same (Maulik, Nov 29).
+  const quiet = running.length === 0 && quietOnes.length > 0;
+  if (!quiet)
+    for (const _ of quietOnes) note(reasons, `below score ${SUNDAY.minScore}`);
+  const ranked = rankCandidates(quiet ? quietOnes : running);
   let winner: Choice['winner'] = null;
   let checks = 0;
   const rest: Candidate[] = [];
@@ -335,7 +354,13 @@ export async function chooseWinner(
         verdict === 'changed' ? 'failed the re-check' : 'too easy for Sunday'
       );
   }
-  return { winner, ranked: rest, considered, reasons: describe(reasons) };
+  return {
+    winner,
+    quiet: quiet && winner !== null,
+    ranked: rest,
+    considered,
+    reasons: describe(reasons),
+  };
 }
 
 export type PickReport = {
@@ -351,7 +376,10 @@ function pickLine(day: number, choice: Choice): string {
   if (choice.winner === null)
     return `Sunday pick for day ${day}: generated island (${choice.considered} islands considered${tail})`;
   const { record, score } = choice.winner;
-  return `Sunday pick for day ${day}: ${record.name} by u/${record.maker} (score ${score}, par ${record.par}; ${choice.considered} islands considered${tail})`;
+  const quiet = choice.quiet
+    ? `; a quiet week: no island had ${SUNDAY.minScore} votes`
+    : '';
+  return `Sunday pick for day ${day}: ${record.name} by u/${record.maker} (score ${score}, par ${record.par}; ${choice.considered} islands considered${quiet}${tail})`;
 }
 
 /**
@@ -620,6 +648,55 @@ export function previewLine(choice: Choice): string {
 }
 
 /**
+ * Sunday's thank-you (Maulik, Nov 29: builders should be appreciated whether or not they win):
+ * one comment on Sunday's post naming every live island published in the pick's week, with its
+ * maker and a link. Once per Sunday; a failure is logged and tried again by the next call.
+ */
+export async function thankBuilders(
+  store: Store,
+  reddit: Pick<PickReddit, 'comment'>,
+  day: number,
+  postId: string,
+  log: (line: string) => void
+): Promise<void> {
+  if (!isSunday(day) || !COMMUNITY.enabled) return;
+  const key = KEYS.sundayThanks(day);
+  if ((await store.get(key)) !== undefined) return;
+  const { records } = await islandsInWindow(store, pickWindow(day));
+  const builders = records
+    .filter(
+      (record) => record.active && record.excluded === '' && record.url !== ''
+    )
+    .sort((a, b) => b.created - a.created);
+  if (builders.length === 0) return;
+  const shown = builders.slice(0, SUNDAY.thanksShown);
+  const list =
+    shown
+      .map((record) =>
+        COPY.sundayBuilder
+          .replace('{name}', record.name)
+          .replace('{url}', record.url)
+          .replace('{maker}', record.maker)
+      )
+      .join(' \u00b7 ') +
+    (builders.length > shown.length
+      ? COPY.sundayBuildersMore.replace(
+          '{count}',
+          String(builders.length - shown.length)
+        )
+      : '');
+  // Claimed first, so two runs at once post one comment; given back if the comment fails.
+  if ((await store.count(key, SUNDAY.votesSeconds)) !== 1) return;
+  try {
+    await reddit.comment(postId, COPY.sundayBuilders.replace('{list}', list));
+    log(`Sunday thanks for day ${day}: ${builders.length} islands named`);
+  } catch (error) {
+    await store.del(key);
+    log(`Sunday thanks for day ${day} failed: ${String(error)}`);
+  }
+}
+
+/**
  * "Dev: clean up this subreddit": every Sunday's pick, lock and scores, and every pin record.
  * Without it, a pick made while testing would become the real Sunday after launch. Each pick's
  * effects on its maker (Islandwright, flair, the comment) are undone first, whoever the maker
@@ -647,7 +724,8 @@ export async function cleanUpSundays(
     keys.push(
       KEYS.sundayPick(day),
       KEYS.sundayLock(day),
-      KEYS.sundayVotes(day)
+      KEYS.sundayVotes(day),
+      KEYS.sundayThanks(day)
     );
   }
   await Promise.all(keys.map((key) => store.del(key)));

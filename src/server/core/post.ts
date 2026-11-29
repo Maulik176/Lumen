@@ -19,7 +19,13 @@ import { skyCount } from './game';
 import { pickOptions, pickReddit } from './pick-reddit';
 import { pinDaily, type PinReddit } from './pins';
 import { KEYS, redisStore as store } from './store';
-import { islandOfDay, isSunday, markPosted, runPick } from './sunday';
+import {
+  islandOfDay,
+  isSunday,
+  markPosted,
+  runPick,
+  thankBuilders,
+} from './sunday';
 
 /** Pinning through Reddit: today's post into the top slot (or the free one), and unpinning. */
 const pinReddit: PinReddit = {
@@ -162,6 +168,15 @@ function isCommentId(id: string): id is `t1_${string}` {
   return id.startsWith('t1_');
 }
 
+/** Sunday's thank-you comment to the week's builders. Decoration: a failure is only logged. */
+export async function sundayThanks(day: number, postId: string): Promise<void> {
+  await thankBuilders(store, pickReddit(), day, postId, (line) =>
+    console.log(line)
+  ).catch((error: unknown) =>
+    console.error(`Sunday thanks failed: ${String(error)}`)
+  );
+}
+
 /** The post for a day, creating it if it does not exist yet. Returns its id. */
 export async function ensureDailyPost(
   day: number
@@ -196,6 +211,8 @@ export async function ensureDailyPost(
     ).catch((error: unknown) =>
       console.error(`Freezing Sunday's pick failed: ${String(error)}`)
     );
+  // Sunday thanks every builder of the week by name, picked or not (Maulik, Nov 29).
+  if (isSunday(day)) await sundayThanks(day, postId);
   await pinToday(day);
   return { postId, created: true };
 }

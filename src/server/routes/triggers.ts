@@ -3,12 +3,17 @@ import { nowMs } from '../core/clock';
 import type { TriggerResponse } from '@devvit/web/shared';
 import { lastDay } from '../core/content';
 import { currentDay } from '../core/game';
-import { ensureDailyPost, pinToday, refreshResultsComment } from '../core/post';
+import {
+  ensureDailyPost,
+  pinToday,
+  refreshResultsComment,
+  sundayThanks,
+} from '../core/post';
 import { islandOfPost, postActivity, setIslandActive } from '../core/community';
 import { pickOptions, pickReddit } from '../core/pick-reddit';
 import { redisStore as store } from '../core/store';
 import { refreshVotes } from '../core/shelf';
-import { ensurePick, withdrawIfPicked } from '../core/sunday';
+import { ensurePick, isSunday, withdrawIfPicked } from '../core/sunday';
 
 export const triggers = new Hono();
 export const scheduler = new Hono();
@@ -117,8 +122,9 @@ scheduler.post('/daily-catch-up', async (c) => {
   try {
     const day = currentDay(nowMs(), lastDay());
     const { postId } = await ensureDailyPost(day);
-    // A pin that failed when the post was made is tried again.
+    // A pin that failed when the post was made is tried again, and so is Sunday's thank-you.
     await pinToday(day);
+    if (isSunday(day)) await sundayThanks(day, postId);
     if (postId.startsWith('t3_'))
       await refreshResultsComment(`t3_${postId.slice(3)}`, day, true);
   } catch (error) {
