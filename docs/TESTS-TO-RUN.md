@@ -246,6 +246,12 @@ others' islands, Share, Tonight's Lumen (which leaves for another post) and Buil
 not Explore past islands (the map, with its Community view), unlike a daily island's card.
 Proposed fix: add Explore past islands to that card. Device not known yet (Maulik asked).
 
+**Nov 29, decided by Maulik and built:** (1) a quiet week's best island with its maker's vote
+wins Sunday; par band 3 to 6; (2) every live island of the week is named, linked and thanked in
+one comment on Sunday's post; (3) the pick logs each island's score as Reddit gave it; (4) a
+community island's card has Explore past islands (u/LadyVulcan). Check on the next Sunday
+(Dec 6): the pick's log lines, Sunday's island, and the thank-you comment.
+
 ## 2. Fixed in code, never confirmed on a phone
 
 | # | Test | How |

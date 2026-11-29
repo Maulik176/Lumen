@@ -104,7 +104,9 @@ Ninety islands are generated ahead of time and checked by an exact solver: every
 solvable, its par is proven minimal, and it sits in its weekday's difficulty band. Five biomes
 (moss, snow, blossom, dune, autumn) rotate weekly. `npm run report` prints the ramp.
 
-On Sundays the island is the community's pick when one qualifies (2 or more votes, par 3 to 5);
+On Sundays the island is the community's pick when one qualifies (par 3 to 6, the most votes; in a
+quiet week with no island at 2 votes, the best island with its maker's vote), and every builder of
+the week is thanked by name in a comment on Sunday's post;
 otherwise the generated Sunday island.
 
 ## Running it

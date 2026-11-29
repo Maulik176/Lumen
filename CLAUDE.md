@@ -37,8 +37,12 @@ a note, and record them in `docs/TESTS-TO-RUN.md`. Its image is `captures/2026-1
 stays within what Reddit has actually accepted before, or is tested on Reddit before it ships;
 a card always shows its own island (`showHero` in `preview.ts`); generated pictures are checked
 by `scripts/card-stage.mjs`, never by eye alone.
-Sunday pick keeps `SUNDAY.minScore` 2 (Maulik, Nov 26, asked again: a lone island with only its
-maker's vote does not win; Sunday is then the generated island). Don't propose lowering it again.
+**Sunday pick rules changed Nov 29 (Maulik, after the first pick found nothing):** `SUNDAY.minScore`
+stays 2, but in a quiet week (no island at 2) the best island with its maker's vote wins
+(`SUNDAY.quietScore` 1); the par band is 3 to 6; every live island of the week is thanked by name
+in one comment on Sunday's post (`thankBuilders` in `sunday.ts`, retried by the half-hourly task).
+The pick logs each island's score: on Nov 28 Reddit did not count his brother's upvote (likely
+a related account). A community island's card also offers Explore past islands (u/LadyVulcan).
 Older notes below (the Nov 21 test session) are history.
 - **The Nov 21 test session (Maulik's brief):** order D1 (pins, blocks launch), R3, R4, then
   D2–D10 (D11 is the real Sat Nov 28 run, D12 the real Sun Nov 29 rollover: not today), then two
