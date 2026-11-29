@@ -297,6 +297,14 @@ export async function chooseWinner(
   );
   const running: Candidate[] = [];
   for (const { record, post, plays, stats } of read) {
+    // Each island's score as Reddit gave it (Nov 29: Prism Hollow read 1 although a second
+    // account had upvoted it; Reddit may not count a vote from a related account).
+    options.log?.(
+      `Sunday pick for day ${day}: "${record.name}" by u/${record.maker}, par ${record.par}: ` +
+        (post === null
+          ? 'score unreadable'
+          : `score ${post.score}${post.live ? '' : ', taken down'}`)
+    );
     if (post === null) note(reasons, 'score unreadable');
     else if (!post.live) note(reasons, 'taken down');
     else if (post.score < SUNDAY.minScore)
