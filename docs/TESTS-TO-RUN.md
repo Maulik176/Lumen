@@ -230,6 +230,22 @@ difficulty 77.8, Tricky; built from a layout checked with the server's own `chec
 "Publish picture: form 1 of 2 (webp, 14303 chars) uploaded" on the first try; the card shows the
 sharp 3D picture. Still to see on Reddit: a publish from the iPhone (the JPEG path).
 
+**Nov 29, D11 and D12 on Reddit: pass (the system did what it was built to do).** The pick ran
+by itself at 20:01 UTC Sat: "Sunday pick for day 6: generated island (3 islands considered; left
+out: 2 par outside 3-5, 1 below score 2)". Maulik's Hollow (par 2) and Sunset (par 6, 2 votes)
+are outside Sunday's par band; Prism Hollow (par 4) had only its maker's vote when the pick read
+the scores. Lumen #6 "Two Suns" (the generated Sunday) was posted at 00:00 UTC and pinned
+(05:31 IST). Note: Prism Hollow was published before this week's window opened (Sat 20:00 UTC),
+so it is not in next Saturday's running either; next week needs islands published after
+Nov 28 20:00 UTC.
+
+**Nov 28, P1 from u/LadyVulcan (feedback post):** "After completing a community puzzle, I found it
+impossible to get back to the main options without closing out of the game completely and
+navigating to a different Reddit post." Cause: a community island's result card offers See
+others' islands, Share, Tonight's Lumen (which leaves for another post) and Build an island, but
+not Explore past islands (the map, with its Community view), unlike a daily island's card.
+Proposed fix: add Explore past islands to that card. Device not known yet (Maulik asked).
+
 ## 2. Fixed in code, never confirmed on a phone
 
 | # | Test | How |
