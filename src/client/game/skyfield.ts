@@ -30,6 +30,8 @@ import {
   skySize,
   skyLook,
   skySpot,
+  spreadLook,
+  swayFor,
   type SkyLook,
   type SkyView,
 } from '../../shared/skyspot';
@@ -307,7 +309,7 @@ export function createSkyField(
     uFill: { value: SKY.viewFill },
     uBelow: { value: SKY.bandBelow },
     uAbove: { value: SKY.bandAbove },
-    uSway: { value: SKY.sway },
+    uSway: { value: Number(SKY.sway) },
     uCrowd: { value: 1 },
     uQuiet: { value: 1 },
     uQuietBelow: { value: SKY.quietBandBelow },
@@ -348,6 +350,9 @@ export function createSkyField(
   };
   let nowSeconds = 0;
   const names = new Set<string>();
+  /** Arrival order among tonight's lanterns, and among last night's (spread places, Nov 30). */
+  let tonightCount = 0;
+  let pastCount = 0;
 
   const place = (lantern: SkyLantern, fresh: boolean, past = false): void => {
     // The player's own entry (from /api/sky or the realtime echo) is never drawn here: their
@@ -358,8 +363,13 @@ export function createSkyField(
     // Past the cap the oldest slot is reused, so the newest lanterns are always the ones shown.
     const slot = total % max;
     total++;
-    // Where it sits comes from the player's name; the shader keeps it inside the view.
-    const look = skyLook(lantern.u);
+    // Tonight's first lanterns take spread places in arrival order, so a quiet sky never
+    // bunches (Nov 30); last night's faint ones take the places from the far end of the list.
+    // Past the list, where a lantern sits comes from the player's name.
+    const order = past
+      ? SKY.spreadSides.length - 1 - pastCount++
+      : tonightCount++;
+    const look = order >= 0 ? spreadLook(lantern.u, order) : skyLook(lantern.u);
     // A new arrival starts at the bottom of its climb and rises into view.
     if (fresh) look.phase = arrivalPhase(look, uniforms.uTime.value);
     looks[slot] = look;
@@ -436,6 +446,7 @@ export function createSkyField(
       uniforms.uHalfH.value = now.halfH;
       uniforms.uCrowd.value = crowdScale(now.count);
       uniforms.uQuiet.value = quietness(now.count);
+      uniforms.uSway.value = swayFor(now.count);
       nowSeconds = timeMs / 1000;
       uniforms.uTime.value = calm ? nowSeconds * 0.35 : nowSeconds;
       uniforms.uNight.value = night;

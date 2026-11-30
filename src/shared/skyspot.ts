@@ -41,6 +41,11 @@ export function quietness(count: number): number {
   return Math.min(1, Math.max(0, share));
 }
 
+/** How far a lantern sways side to side tonight: barely at all on a quiet night (Nov 30). */
+export function swayFor(count: number): number {
+  return SKY.sway * (1 - (1 - SKY.quietSway) * quietness(count));
+}
+
 /** How much larger than usual the other players' lanterns are drawn tonight. */
 export function skySize(count: number): number {
   return 1 + (SKY.quietSize - 1) * quietness(count);
@@ -90,6 +95,25 @@ export function skyLook(name: string): SkyLook {
   };
 }
 
+/**
+ * A lantern's look by its place among tonight's (Nov 30): the first ones take the spread sides,
+ * at the middle depth and nearly one speed, so on a quiet night they keep apart; the rest keep
+ * the look from their name.
+ */
+export function spreadLook(name: string, order: number): SkyLook {
+  const own = skyLook(name);
+  const side = SKY.spreadSides[order];
+  if (side === undefined) return own;
+  const phase = 0.13 + order * SKY.spreadPhaseStep;
+  return {
+    side,
+    phase: phase - Math.floor(phase),
+    depth: (SKY.ringNear + SKY.ringFar) / 2,
+    // Nearly one speed (so their heights keep their order), each its own sway.
+    seed: 0.45 + own.seed * 0.1,
+  };
+}
+
 /** How far through its climb a lantern is, 0..1, at `seconds`. It wraps round at 1. */
 export function climbAt(look: SkyLook, seconds: number): number {
   const span = SKY.heightHigh - SKY.heightLow;
@@ -121,7 +145,7 @@ export function skySpot(
   const above = SKY.bandAbove + (SKY.quietBandAbove - SKY.bandAbove) * quiet;
   const fill = SKY.viewFill + (SKY.quietFill - SKY.viewFill) * quiet;
   const reach = look.depth + view.camBack;
-  const sway = Math.sin(seconds * 0.25 + look.seed * 40) * SKY.sway;
+  const sway = Math.sin(seconds * 0.25 + look.seed * 40) * swayFor(view.count);
   const x = look.side * view.halfH * fill * reach + sway;
   const play = SKY.heightLow + t * (SKY.heightHigh - SKY.heightLow);
   const aloft =

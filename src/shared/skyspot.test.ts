@@ -9,6 +9,7 @@ import {
   skyLook,
   skySize,
   skySpot,
+  spreadLook,
   type SkyView,
 } from './skyspot';
 
@@ -78,7 +79,7 @@ describe('a quiet night: everyone who lit it is plain to see (Nov 20)', () => {
   const modal: SkyView = { ...phone, halfH: tanHalf * (375 / 596), count: 2 };
   const wide: SkyView = { ...phone, halfH: tanHalf * (1100 / 700), count: 2 };
 
-  it('each lantern hovers between the line of sight and the upper sky, clear of every edge', () => {
+  it('each lantern hovers in its band around the line of sight, clear of every edge', () => {
     for (const view of [modal, wide, phone])
       for (let i = 0; i < 300; i++) {
         const look = skyLook(`player_${i}`);
@@ -88,7 +89,10 @@ describe('a quiet night: everyone who lit it is plain to see (Nov 20)', () => {
           const up =
             (spot.y - (view.aimY - view.dropTan * -spot.z)) /
             (view.halfV * reach);
-          expect(up).toBeGreaterThanOrEqual(-0.001);
+          // Since Nov 30 the band reaches below the line of sight too (it stayed empty).
+          expect(up).toBeGreaterThanOrEqual(
+            -SKY.quietBandBelow * SKY.quietFill - 0.001
+          );
           expect(up).toBeLessThanOrEqual(0.6);
           expect(Math.abs(spot.x) / (view.halfH * reach)).toBeLessThanOrEqual(
             0.8
@@ -153,5 +157,48 @@ describe('the lantern style preview (dev only)', () => {
     expect(lanterns.every((lantern) => lantern.u.endsWith('(preview)'))).toBe(
       true
     );
+  });
+});
+
+describe('a quiet night is spread out, never bunched (Maulik, Nov 30)', () => {
+  // His walkthrough: with 4-5 players the other lanterns hovered in a knot round his own, one
+  // hidden behind "You", while the rest of the sky stayed empty, on the phone and on desktop.
+  const modal: SkyView = { ...phone, halfH: tanHalf * (375 / 596) };
+  const wide: SkyView = { ...phone, halfH: tanHalf * (1100 / 700) };
+
+  it("up to quietUpTo others: each keeps its own column, clear of the player's lantern", () => {
+    for (let count = 1; count <= SKY.quietUpTo; count++)
+      for (const base of [phone, modal, wide]) {
+        const view = { ...base, count };
+        const looks = Array.from({ length: count }, (_, i) =>
+          spreadLook(`player_${i * 7 + count}`, i)
+        );
+        for (let second = 0; second < 900; second += 11) {
+          const across = looks.map((look) => {
+            const spot = skySpot(look, second, view);
+            expect(onScreen(spot, view)).toBe(true);
+            return spot.x / (view.halfH * (-spot.z + view.camBack));
+          });
+          for (const [i, a] of across.entries()) {
+            // The player's own lantern rises in the middle of the picture.
+            expect(Math.abs(a)).toBeGreaterThanOrEqual(SKY.spreadClearOfYou);
+            for (const b of across.slice(i + 1))
+              expect(Math.abs(a - b)).toBeGreaterThanOrEqual(SKY.spreadGap);
+          }
+        }
+      }
+  });
+
+  it('they use the sky: the outermost reach most of the half-width', () => {
+    const looks = Array.from({ length: SKY.quietUpTo }, (_, i) =>
+      spreadLook(`p${i}`, i)
+    );
+    const widest = Math.max(...looks.map((look) => Math.abs(look.side)));
+    expect(widest * SKY.quietFill).toBeGreaterThanOrEqual(0.7);
+  });
+
+  it('past the spread places, a lantern keeps its own look from its name', () => {
+    const order = SKY.spreadSides.length + 3;
+    expect(spreadLook('someone', order)).toEqual(skyLook('someone'));
   });
 });

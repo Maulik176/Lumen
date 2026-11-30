@@ -332,7 +332,12 @@ export function createIslandView(
     skyView.dropTan = Math.tan(pitchNow);
     skyView.camBack = Math.cos(pitchNow) * distanceNow;
     skyView.halfV = Math.tan((CAMERA.fieldOfViewDegrees * DEGREES) / 2);
-    skyView.halfH = skyView.halfV * camera.aspect;
+    // The sky's width is the part of the picture left uncovered: in the landscape layout the
+    // card stands in a column on the right (the picture is shifted by offsetX for it), and
+    // lanterns placed across the whole width hovered behind it (Nov 30).
+    skyView.halfH =
+      skyView.halfV *
+      (Math.max(1, viewWidth - 2 * Math.max(0, offsetX)) / viewHeight);
     camera.position.set(x, y + targetY, z);
     camera.lookAt(0, targetY, 0);
     // The picture is shifted to sit in the space the interface leaves: the island while

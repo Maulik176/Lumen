@@ -1580,10 +1580,28 @@ export const SKY = {
    */
   quietUpTo: 6,
   busyFrom: 16,
-  quietBandBelow: 0,
-  quietBandAbove: 0.75,
-  quietFill: 0.55,
+  /** 0 and 0.75 until Nov 30: the band under the player's lantern stayed empty (Maulik). */
+  quietBandBelow: 0.45,
+  quietBandAbove: 0.45,
+  /** 0.55 until Nov 30, when the lanterns bunched in the middle of the sky (Maulik). */
+  quietFill: 0.75,
+  /** On a quiet night a lantern sways this share of `sway`, so neighbours never drift together. */
+  quietSway: 0.2,
   quietSize: 2,
+  /**
+   * Spread places (Nov 30): tonight's first lanterns take these sides of the view (-1..1), in
+   * arrival order, instead of a side from their name, so none overlap and none hides behind the
+   * player's own (in the middle). The first quietUpTo keep columns `spreadGap` apart (shares of the
+   * half-width) and `spreadClearOfYou` from the middle; they share the middle depth and nearly one
+   * speed, and start at heights `spreadPhaseStep` apart. Lanterns past the list keep their own look.
+   */
+  spreadSides: [
+    0.65, -0.65, 0.35, -0.35, 0.95, -0.95, 0.5, -0.5, 0.8, -0.8, 0.25, -0.25, 1,
+    -1,
+  ],
+  spreadGap: 0.19,
+  spreadClearOfYou: 0.24,
+  spreadPhaseStep: 0.381966,
   /** A new arrival starts this far (0..1) into its climb, so it rises into view. */
   arrivalClimb: 0.04,
   /** They drift upward this fast, in tiles per second, and wrap around at the top. */
