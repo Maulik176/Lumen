@@ -11,15 +11,12 @@ Vite). It is an entry for Reddit's Game of the Day hackathon; submission closes 
 upload is live and goes only through `npm run release -- --yes`, after Maulik says "upload".**
 Devpost is due Dec 7 (closes Dec 8, 6 pm PT). Real players and builders are in (u/SolariaHues
 has published 3 islands; ~10 on the all-time board; feedback on r/Devvit).
-- **In progress (Maulik, Nov 30: "fix all three"), then ask to upload:** (1) **P1 the sky
-  bunches up:** other players' lanterns hover in a knot around the player's own and overlap
-  (quiet-sky placement, `shared/skyspot.ts`, `SKY.quiet*`); spread them over the visible sky with
-  a minimum gap, clear of the result card, on phone and desktop; test "no two overlap". (2) **P2
-  missing #1:** when the viewer's board group folds a player ranked above them, their row says
-  "same as u/name (#1)" (`src/shared/others.ts`, `sameAsLine`). (3) **P2 prism rule never shown:**
-  a one-time prism rule card ("red turns left, green straight on, blue turns right") on days with
-  prisms (`shared/rules.ts`, `client/game/cards.ts`), and the same line in How to play
-  (`docs/LAUNCH.md` section 6; Maulik edits the live post). Details: `docs/TESTS-TO-RUN.md` 1g.
+- **Built Nov 30, waiting for Maulik's "upload":** the three fixes from his walkthrough (sky
+  lanterns spread on quiet nights, `SKY.spread*`; "same as u/name (#1)", `sameAsRank`; a
+  one-time prism rule card, plus the bottom bar no longer showing through rule cards). Commits
+  00e65d6, 089fa3f, ba9c6a0; 514 tests + 46 scale, types, lint, build, four-seat and Sunday
+  passes all pass (the seat pass parses row text: it needed the "(#N)" form too). After upload:
+  phone checks F1-F3 and the How to play / sidebar edit in `docs/TESTS-TO-RUN.md` 1g.
 - **Next, Maulik's side:** publish one par 3-6 island before **Sat Dec 5, 20:00 UTC** (a quiet week's
   best island now wins, so Sunday Dec 6 can be the first community Sunday; Claude can design one
   with the real `checkIsland`, as for Prism Hollow); replies to SolariaHues and ZunkyDev; phone

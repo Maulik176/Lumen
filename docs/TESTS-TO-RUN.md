@@ -275,6 +275,29 @@ and new feedback:**
   pieces appear, Friday felt right, shapes on beams make it readable without colour, the
   lantern float-up. No bugs.
 
+**Nov 30, the three fixes (built and checked locally, not yet uploaded):**
+- **Sky (P1), commit 00e65d6.** On a quiet night (up to 6 others) the other lanterns take
+  fixed, spaced columns (`SKY.spreadSides`, at least `spreadGap` apart, clear of "You") in a
+  taller band; gentler sway; in the wide layout the sky is the part the card leaves uncovered.
+  Tests in `skyspot.test.ts` ("a quiet night is spread out, never bunched") on phone, modal
+  and desktop widths. Checked locally at 375x596, 360x640, 430x701, 1100x700: no overlaps,
+  none behind the card, none clipped.
+- **#1 (P2), commit 089fa3f.** "same as u/LadyVulcan (#1)": the server sends the named
+  player's board place (`sameAsRank`). New invariant in the accounted suites: from every seat
+  the board's #1 is on the list. Checked locally as the #2 seat of 8 at 430x701 and 360x460.
+- **Prism (P2), commit ba9c6a0.** One-time prism card on islands with a prism to place (after
+  the stone mirror and water cards, before the colour card). Also: the bottom bar's icons no
+  longer show through any rule card on a phone. How to play line in `docs/LAUNCH.md` 5 and 6.
+
+**After the upload, on the phone (Maulik):**
+- **F1 sky:** open tonight's post after Lock in (or "See tonight's sky" on the feed card) with
+  4-6 lanterns: no two touch, none hide behind "You" or the card. Same on the laptop.
+- **F2 #1:** See others' islands on a night where your board equals the #1 player's: your row
+  says "same as u/name (#1)".
+- **F3 prism card:** the next island with a prism (most Wed-Sun nights) shows the prism card
+  once, then never again; the bottom bar is hidden while a card is up and back after "Got it".
+- **Edit the live How to play post and the sidebar** with the new prism line (LAUNCH.md 5, 6).
+
 ## 2. Fixed in code, never confirmed on a phone
 
 | # | Test | How |

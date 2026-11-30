@@ -56,16 +56,21 @@ const readList = `[...document.querySelectorAll('.sheet-row')].map((row) => ({
   name: row.querySelector('.sheet-name')?.textContent ?? '',
   detail: row.querySelector('.sheet-detail')?.textContent ?? '',
   mine: row.classList.contains('mine'),
+  rank: row.querySelector('.board-rank')?.textContent ?? '',
 }))`;
 
 /** Players a row of See others' islands stands for, from its text alone. */
 function playersOn(row) {
   if (row.name === "Creator's board" || row.name === 'The par answer') return 0;
-  const more = /same as (?:u\/\S+ and )?(\d+) others?/.exec(row.detail);
+  // The named player may carry their place: "same as u/ana (#1) and 2 others" (Nov 30).
+  const named = String.raw`u\/\S+(?: \(#\d+\))?`;
+  const more = new RegExp(String.raw`same as (?:${named} and )?(\d+) others?`).exec(
+    row.detail
+  );
   if (row.mine) {
-    if (/same as u\/\S+ and (\d+) others?/.test(row.detail))
+    if (new RegExp(String.raw`same as ${named} and (\d+) others?`).test(row.detail))
       return 2 + Number(/and (\d+) other/.exec(row.detail)[1]);
-    if (/same as u\/\S+$/.test(row.detail)) return 2;
+    if (new RegExp(String.raw`same as ${named}$`).test(row.detail)) return 2;
     if (more) return 1 + Number(more[1]);
     return 1;
   }
@@ -108,6 +113,13 @@ async function seat({ label, day, user, total, distinct }) {
         );
       if (rows.filter((row) => row.mine).length !== 1)
         failures.push(`${tag}: "Your island" is not shown exactly once`);
+      // No place at the top goes missing (Nov 30): #1 is a row's place, or named on the
+      // player's own row as "(#1)", whenever anyone has a place.
+      if (
+        rows.some((row) => row.rank !== '') &&
+        !rows.some((row) => row.rank === '1' || row.detail.includes('(#1)'))
+      )
+        failures.push(`${tag}: #1 is nowhere on the list`);
 
       // The board, from the same result card.
       await page.run(clickText('Back'));
