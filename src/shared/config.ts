@@ -344,6 +344,9 @@ export const COPY = {
   ruleFixed: 'Stone mirrors are fixed. They turn the light, but never move.',
   ruleWater: 'Light crosses water. Pieces cannot stand on it.',
   ruleColour: 'A coloured lantern needs light of its own colour.',
+  /** Directions as the light travels; the card's drawing shows it (u/SolariaHues, Nov 30). */
+  rulePrism:
+    'A prism splits white light: red turns left, green goes on, blue turns right.',
   ruleMixed: 'A two-colour lantern needs both of its colours at once.',
   gotIt: 'Got it',
   /** A first-time player arriving on a hard day (Thursday to Saturday). */

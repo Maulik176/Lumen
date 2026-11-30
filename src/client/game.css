@@ -363,6 +363,14 @@ canvas {
   pointer-events: none;
 }
 
+/* A card in the result card's place (a rule card before play) covers the bottom bar on a
+   narrow view: the bar steps aside, as for the prompt, so its icons never show through the
+   card's paper. In the wide view the card stands in its own column beside the bar. */
+.hud.sheeting:not(.wide) .bar-bottom {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Nightfall and the lantern's flight: only the island and the sky. */
 .hud.quiet .bar,
 .hud.quiet .line,

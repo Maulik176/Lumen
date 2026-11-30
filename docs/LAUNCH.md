@@ -98,6 +98,7 @@ players may already have seen.
 ```
 How to play
 • Tap grass to place a mirror; tap it again to turn it; a third tap makes a prism.
+• A prism splits white light: red turns left, green goes on, blue turns right.
 • Light every lantern, using as few pieces as you can. Par is the fewest possible.
 • Coloured lanterns need their own colour; two-colour lanterns need both.
 • Lock in when you're happy: one result per night.
@@ -115,7 +116,8 @@ Every night at 00:00 UTC a new island appears here. Your job: get light from the
 
 **Playing**
 - Tap "Light the lanterns" on today's post.
-- Tap a grass tile to place a mirror. Tap it again to turn it. A third tap makes a prism, which splits white light into red, green and blue (it can turn light too).
+- Tap a grass tile to place a mirror. Tap it again to turn it. A third tap makes a prism.
+- A prism splits white light. As the light travels, red turns left, green goes straight on and blue turns right. Coloured light passes straight through a prism.
 - Coloured lanterns need light of their colour; a two-colour lantern needs both at once. Each colour also has a shape (triangle, circle, square), so you never need to tell colours apart.
 - Stone mirrors are fixed. Light crosses water, but nothing stands on it.
 

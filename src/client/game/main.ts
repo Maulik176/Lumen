@@ -666,7 +666,7 @@ function mountIsland(
   const lessons =
     state.phase === 'locked'
       ? []
-      : rulesOn(island.rows).filter((kind) => !shared.rulesSeen.has(kind));
+      : rulesOn(island).filter((kind) => !shared.rulesSeen.has(kind));
   const nextLesson = (): void => {
     const kind = lessons.shift();
     if (kind === undefined) {

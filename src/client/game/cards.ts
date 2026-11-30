@@ -10,6 +10,7 @@ import { css } from './kit';
 const RULE_COPY: Record<RuleKind, string> = {
   fixed: COPY.ruleFixed,
   water: COPY.ruleWater,
+  prism: COPY.rulePrism,
   colour: COPY.ruleColour,
   mixed: COPY.ruleMixed,
 };
@@ -57,6 +58,46 @@ function drawing(kind: RuleKind): SVGSVGElement {
       beam('M4 8L42 16', LOOK.beamRed),
       beam('M4 28L42 20', LOOK.beamBlue),
       lantern(50, LOOK.lanternMagenta)
+    );
+  } else if (kind === 'prism') {
+    // White light comes in from the left. As it travels, red turns left (up), green goes on,
+    // blue turns right (down), each ending in its colour-blind shape, as on the island.
+    svg.append(
+      beam('M4 18H30', LOOK.lanternWarm),
+      beam('M32 18V8', LOOK.beamRed),
+      beam('M32 18H52', LOOK.beamGreen),
+      beam('M32 18V28', LOOK.beamBlue),
+      shape('path', {
+        d: 'M32 12L38 18L32 24L26 18Z',
+        fill: css(LOOK.prismGlass),
+        stroke: ink,
+        'stroke-width': '1.6',
+        'stroke-linejoin': 'round',
+      }),
+      shape('path', {
+        d: 'M32 1L36 7H28Z',
+        fill: css(LOOK.beamRed),
+        stroke: ink,
+        'stroke-width': '1.2',
+        'stroke-linejoin': 'round',
+      }),
+      shape('circle', {
+        cx: '57',
+        cy: '18',
+        r: '3.6',
+        fill: css(LOOK.beamGreen),
+        stroke: ink,
+        'stroke-width': '1.2',
+      }),
+      shape('rect', {
+        x: '28.6',
+        y: '28.8',
+        width: '6.8',
+        height: '6.8',
+        fill: css(LOOK.beamBlue),
+        stroke: ink,
+        'stroke-width': '1.2',
+      })
     );
   } else if (kind === 'water') {
     svg.append(
