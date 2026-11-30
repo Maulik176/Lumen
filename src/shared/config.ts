@@ -458,6 +458,8 @@ export const COPY = {
    * into the player's row, never listed again): the first one by name, then how many more.
    */
   othersSameAs: 'same as u/{name}',
+  /** The named player with their place, so a place above the viewer is never hidden (Nov 30). */
+  othersSameName: '{name} (#{rank})',
   othersSameAsOne: 'same as u/{name} and 1 other',
   othersSameAsMany: 'same as u/{name} and {count} others',
   /** The same, when no name is at hand (all of them are far down a busy board). */

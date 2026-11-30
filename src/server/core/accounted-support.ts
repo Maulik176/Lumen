@@ -276,9 +276,22 @@ export async function checkNight(input: {
         if (named !== undefined) {
           expect(named, where(seat)).not.toBe(seat.name);
           expect(boardOf.get(named), where(seat)).toBe(myBoard);
+          // The named player's place, read from the board itself (Maulik, Nov 30).
+          const place = await store.zRank(KEYS.leaderboard(island.day), named);
+          if (place !== undefined)
+            expect(own.detail, where(seat)).toContain(`(#${place + 1})`);
         }
       } else expect(own.detail, where(seat)).not.toContain('same as');
     }
+    // No place at the top goes missing (Maulik, Nov 30: he was #2, folded with #1, and #1 was
+    // nowhere): the board's #1 is a row of its own, the viewer's own place, or named on the
+    // viewer's row as "(#1)".
+    if (board.top[0]?.rank === 1)
+      expect(
+        rows.some((row) => row.rank === 1) ||
+          (own?.detail.includes('(#1)') ?? false),
+        `${where(seat)}: #1 missing`
+      ).toBe(true);
     // Everyone accounted for, exactly once, while the list has room for every board.
     const room = OTHERS.top + (own === undefined ? 0 : 1);
     const counted = players.reduce((sum, row) => sum + row.players, 0);

@@ -475,12 +475,18 @@ describe("see others' islands", () => {
       placements: island(1).solution,
       same: 2,
       sameAs: 'ben',
+      sameAsRank: 1,
     });
     // From Ben's seat, first on the board: Ana is still named (Nov 20, Maulik's report).
     const fromBen = await open(store, ben, DAY_ONE + 2 * HOUR);
     if (!fromBen.ok) throw new Error('should be open');
     expect(fromBen.top).toEqual([]);
-    expect(fromBen.me).toMatchObject({ rank: 1, same: 2, sameAs: 'ana' });
+    expect(fromBen.me).toMatchObject({
+      rank: 1,
+      same: 2,
+      sameAs: 'ana',
+      sameAsRank: 2,
+    });
     expect(others.solves).toBe(2);
     expect(others.parHits).toBe(2);
     expect(others.parSolution).toBeNull();

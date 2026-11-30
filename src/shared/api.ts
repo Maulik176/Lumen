@@ -259,6 +259,11 @@ export type OtherIsland = BoardRow & {
   same?: number;
   /** On the viewer's own row: another player who placed the same board, highest on the board. */
   sameAs?: string;
+  /**
+   * That player's place on the board, so a place above the viewer is never hidden in the fold
+   * (Nov 30). Missing when they have no place (a time too fast to believe).
+   */
+  sameAsRank?: number;
 };
 
 /**

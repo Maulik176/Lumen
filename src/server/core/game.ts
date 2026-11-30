@@ -996,7 +996,15 @@ export async function readOthers(
     const same = result.ranked ? Math.max(1, mine2.count) : mine2.count + 1;
     me.same = same;
     const other = mine2.firsts.find((entry) => entry.member !== me?.username);
-    if (same > 1 && other !== undefined) me.sameAs = other.member;
+    if (same > 1 && other !== undefined) {
+      me.sameAs = other.member;
+      // Their place, so a place above the viewer is never hidden in the fold (Nov 30).
+      const place = await store.zRank(
+        KEYS.leaderboard(island.day),
+        other.member
+      );
+      if (place !== undefined) me.sameAsRank = place + 1;
+    }
   }
   return {
     ok: true,

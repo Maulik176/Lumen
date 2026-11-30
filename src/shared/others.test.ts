@@ -44,6 +44,26 @@ describe("See others' islands, as the viewer sees it", () => {
     expect(sameAsLine(undefined, 3)).toBe('same as 3 others');
   });
 
+  it('says where the named player stands, so a place above the viewer is never missing (Maulik, Nov 30)', () => {
+    // Maulik was #2 with LadyVulcan's board; his row said "same as u/LadyVulcan" and #1 was
+    // nowhere on the list.
+    expect(sameAsLine('ana', 1, 1)).toBe('same as u/ana (#1)');
+    expect(sameAsLine('ana', 3, 1)).toBe('same as u/ana (#1) and 2 others');
+    expect(sameAsLine('ana', 2, 3)).toBe('same as u/ana (#3) and 1 other');
+    const shown = othersRows(
+      others({
+        me: row('maulik', 2, { same: 2, sameAs: 'LadyVulcan', sameAsRank: 1 }),
+        top: [row('mohak', 3, { pieces: 5 })],
+        solves: 3,
+      }),
+      3
+    );
+    expect(shown.map((entry) => [entry.rank, entry.detail])).toEqual([
+      [2, '4 pieces · 0:17 · same as u/LadyVulcan (#1)'],
+      [3, '5 pieces · 0:17'],
+    ]);
+  });
+
   it('folds everyone with the viewer’s board into "Your island"', () => {
     const shown = othersRows(
       others({

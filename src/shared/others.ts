@@ -60,8 +60,21 @@ export type Shown = {
   players: number;
 };
 
-/** "same as u/ana and 2 others": who else placed exactly the viewer's board. */
-export function sameAsLine(name: string | undefined, others: number): string {
+/**
+ * "same as u/ana (#1) and 2 others": who else placed exactly the viewer's board, and where the
+ * named one stands, so a place above the viewer never vanishes into the fold.
+ */
+export function sameAsLine(
+  named: string | undefined,
+  others: number,
+  rank?: number
+): string {
+  const name =
+    named === undefined || rank === undefined
+      ? named
+      : COPY.othersSameName
+          .replace('{name}', named)
+          .replace('{rank}', String(rank));
   if (name === undefined)
     return others === 1
       ? COPY.othersSameCountOne
@@ -79,7 +92,7 @@ function shownOf(entry: OtherIsland, name: string, mine: boolean): Shown {
   // several players says how many.
   const extra = mine
     ? same > 1
-      ? sameAsLine(entry.sameAs, same - 1)
+      ? sameAsLine(entry.sameAs, same - 1, entry.sameAsRank)
       : null
     : same > 1
       ? COPY.samePlayers.replace('{count}', String(same))
