@@ -6,17 +6,19 @@ Vite). It is an entry for Reddit's Game of the Day hackathon; submission closes 
 ## Where things stand (update at the end of every milestone)
 
 **Start here: Mon Nov 30, 2026 (Opus). Lumen is LIVE on r/lumen_game_dev since Nov 26
-(launched with Lumen #3; days 1-2 never had posts). Live build v0.0.1.108 (tag
-`release-v0.0.1.108`). `LAUNCH.launched` is true: no dev clock, no clean-up, no test posts; every
+(launched with Lumen #3; days 1-2 never had posts). Live build v0.0.1.110 (tag
+`release-v0.0.1.110`, Nov 30). `LAUNCH.launched` is true: no dev clock, no clean-up, no test posts; every
 upload is live and goes only through `npm run release -- --yes`, after Maulik says "upload".**
 Devpost is due Dec 7 (closes Dec 8, 6 pm PT). Real players and builders are in (u/SolariaHues
 has published 3 islands; ~10 on the all-time board; feedback on r/Devvit).
-- **Built Nov 30, waiting for Maulik's "upload":** the three fixes from his walkthrough (sky
+- **Live since Nov 30 (v0.0.1.110):** the three fixes from his walkthrough (sky
   lanterns spread on quiet nights, `SKY.spread*`; "same as u/name (#1)", `sameAsRank`; a
   one-time prism rule card, plus the bottom bar no longer showing through rule cards). Commits
   00e65d6, 089fa3f, ba9c6a0; 514 tests + 46 scale, types, lint, build, four-seat and Sunday
-  passes all pass (the seat pass parses row text: it needed the "(#N)" form too). After upload:
-  phone checks F1-F3 and the How to play / sidebar edit in `docs/TESTS-TO-RUN.md` 1g.
+  passes all pass (the seat pass parses row text: it needed the "(#N)" form too). Next: phone
+  checks F1-F3 and the How to play / sidebar edit in `docs/TESTS-TO-RUN.md` 1g. Local stills of
+  the fixes: `captures/2026-11-30-fixes/` (CAPTURES.md run 6). GitHub CI failed at random on
+  slow tests (5 s default): `vitest.config.ts` now sets `testTimeout` 30 s for every test.
 - **Next, Maulik's side:** publish one par 3-6 island before **Sat Dec 5, 20:00 UTC** (a quiet week's
   best island now wins, so Sunday Dec 6 can be the first community Sunday; Claude can design one
   with the real `checkIsland`, as for Prism Hollow); replies to SolariaHues and ZunkyDev; phone

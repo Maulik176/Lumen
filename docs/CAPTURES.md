@@ -174,3 +174,18 @@ Re-record: `LUMEN_LOCAL=http://localhost:5299 npm run sunday-pass -- <outDir> 43
 
 Made-up names (`p0`, `u/ben`, `u/ana`) appear in every shot: use them for planning and as a
 fallback only; the real Sunday on Nov 29 replaces them.
+
+## Run 6: Nov 30, 2026, the three walkthrough fixes (local, not Reddit)
+
+Folder: `captures/2026-11-30-fixes/` (11 PNGs). Made by the main session while fixing what
+Maulik's Nov 30 walkthrough showed (`docs/TESTS-TO-RUN.md` 1g), on the stand-in with real game
+code and made-up players. They show the look after the fixes; Maulik's walkthrough
+(`captures/2026-11-30-phone-video/walkthrough-nov30.mp4`, indexed in `docs/VIDEO.md`) was
+recorded before them, so its sky shots show the old bunched sky.
+
+| Files | What it shows | Use it for |
+|---|---|---|
+| `sky-spread-*` (4 sizes, plus a sheet of all four) | A quiet night's sky after Lock in: other lanterns spaced out, none behind "You" or the card | Reference for re-recording beats 1 and 5 on the phone; fallback still |
+| `prism-card-*` (430x701, 360x460, 1100x700) | The one-time prism card: "A prism splits white light: red turns left, green goes on, blue turns right." | Beat 3 (the prism split) or the write-up: how the game teaches |
+| `after-got-it-430x701.png` | The island after the cards, bottom bar back | Spare |
+| `others-same-as-1-*` | See others' islands as the #2 player: "same as u/lv5 (#1) and 2 others" | Beat 6 reference (made-up names: redo on the phone) |

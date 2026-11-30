@@ -10,6 +10,11 @@ const timed = 'tests/content.test.ts';
 export default defineConfig({
   test: {
     environment: 'node',
+    // GitHub's runner is 4-5x slower than a laptop: tests of about 1 s here (the Sunday thanks,
+    // the Community shelf, the solver's brute-force check) crossed Vitest's 5 s default there
+    // and failed CI at random (Nov 22, Nov 29, Nov 30). One limit for every test; a test that
+    // truly hangs still fails. The 2-second solver check times itself and is not affected.
+    testTimeout: 30_000,
     projects: [
       {
         extends: true,
