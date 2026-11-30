@@ -73,6 +73,30 @@ naming the author):
 - "The lanterns in the sky idea is cute. And it's cool to see how other's solved each one." and
   "Game play works in app too, on android." (u/SolariaHues)
 
+### Maulik's real walkthrough, Nov 30 (`captures/2026-11-30-phone-video/walkthrough-nov30.mp4`)
+
+14:37 of iPhone Mirroring on the Mac, 1664x1080, with Maulik talking. **Use the phone only:**
+crop to the mirrored phone (right edge of the window, about x 1165-1655, y 45-1045), never the
+Claude window or the webcam bubble (bottom left); mute the audio. Real players throughout. Where
+each beat is:
+
+| Time | What is on the phone | Beat |
+|---|---|---|
+| 00:17-00:35 | Today's post Lumen #7 Birch Steps in the feed, "4 lanterns lit tonight" | 2 |
+| 00:40-01:32 | Tonight's sky with real players' lanterns and snoovatars; tapping lanterns shows names; faint lanterns are last night's | 1, 5 |
+| 01:37-02:01 | Tonight's board and the all-time board (about 10 real players) | 6 |
+| 02:03-02:50 | See others' islands: "Your island · same as u/LadyVulcan", others' boards, one tapped lit | 6 |
+| 03:45-04:30 | Playing u/SolariaHues' island: a prism split, Lock in, its board with SolariaHues and LadyVulcan | 3, 7 |
+| 04:30-05:40 | Explore past islands from a community island; Community tab with SolariaHues' Glade and Serenity; tap opens the post | 9, 7 |
+| 05:49-06:45 | Lumen #6 (Sunday) results thread: shared results and the app's thank-you comment, slow scroll | 6, 8 |
+| 06:50-07:45 | A five-player sky; the Community tab | 1, 9 |
+| 07:50-08:30 | The busiest sky; Maulik's island Prism Hollow, 41 views, 5 players | 1 |
+| 08:31-08:57 | The Archipelago scrolled slowly | 9 |
+| 09:18-10:40 | New r/Devvit feedback (u/ZunkyDev) and the feedback thread scrolled | Devpost |
+
+Note for the cut: in the sky, other lanterns bunch around the player's own (Maulik, Nov 30);
+if that is fixed before the cut, re-record beat 1.
+
 ## Shot list for Maulik's iPhone
 
 **Set-up, once:** Focus / Do Not Disturb on; Control Center → Screen Recording (long-press: Microphone
