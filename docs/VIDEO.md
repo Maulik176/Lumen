@@ -46,6 +46,33 @@ stills from the Phase 3 judge pass (run 5) as a fallback, so a full 60 s cut can
 
 ---
 
+## Real players now (Nov 30): replace every made-up shot
+
+Lumen launched Nov 26 and real players are in: four testers' comments on r/Devvit (quotes
+below), daily players, and community builders. **u/SolariaHues** has published three islands
+(Sunset, par 6, Nov 27, and two more on Nov 29, each with its 3D card picture). The first
+Sunday pick ran for real (Nov 28 20:00 UTC; it chose the generated island, see TESTS-TO-RUN 1g)
+and the **Sunday thank-you comment** naming that week's three islands posted itself on Lumen #6
+(Nov 29). Rules changed Nov 29: a quiet week's best island can win, so **Sunday Dec 6** is the
+first likely community Sunday: beat 8 should be recorded that morning.
+
+Shots that used made-up players and should be redone from real Reddit (Maulik records; Claude
+cannot open reddit.com): beat 6 (`others-phone`: letter seals, "u/ember3"), beat 8 (run 5
+stills: "by u/p0"), beat 9 (run 5 map stills), and the hook (beat 1) if a real night is busy
+enough. Priority order in "Shot list" below: P5, P6, P9, P11, then P8 on Dec 6.
+
+**Ask before showing a stranger's name, snoovatar or island** (a short reply on their comment
+is enough); otherwise blur it in the edit. u/SolariaHues is the best candidate to ask: their
+islands and feedback show the community side in one person.
+
+Quotes for captions or the Devpost write-up (r/Devvit feedback post, Nov 26-28; ask before
+naming the author):
+- "Tons of fun and lots of replay. I kept doing the puzzle again, trying to see if I could solve
+  it with fewer mirrors." (u/drmabry)
+- "This is really great. I really like the ability to see other people's solutions!" (u/MugOfPaul)
+- "The lanterns in the sky idea is cute. And it's cool to see how other's solved each one." and
+  "Game play works in app too, on android." (u/SolariaHues)
+
 ## Shot list for Maulik's iPhone
 
 **Set-up, once:** Focus / Do Not Disturb on; Control Center → Screen Recording (long-press: Microphone
