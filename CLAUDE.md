@@ -5,44 +5,42 @@ Vite). It is an entry for Reddit's Game of the Day hackathon; submission closes 
 
 ## Where things stand (update at the end of every milestone)
 
-**Start here: Thu Nov 26, 2026 (Opus). LUMEN IS LIVE: launched Nov 26 with Lumen #3 (the
-calendar starts Nov 24; days 1-2 never had posts), v0.0.1.100, `LAUNCH.launched` true, so the
-dev clock, clean-up and test posts are off and every upload is live (`npm run release` only).**
-Maulik missed Nov 24-25 (office work); the subreddit had stayed on the test clock until the
-launch clean-up. Left, in order: phone check of #3; feedback request post linked to #3 (the
-hackathon's "Create Feedback Request" form: title, Context card); R3/R4 with his brother on a
-real daily; 2-3 showcase islands published for real (Sunday candidates); D11/D12 real pick Sat
-Nov 28 20:00 UTC and Sunday Nov 29; video phone shots (`docs/VIDEO.md`); Devpost by Dec 7 with a
-fresh-profile stranger test; P2 Share recovery (`canRunAsUser`). D1: the subreddit keeps one
-pin in practice; the app pins the daily, How to play lives in the sidebar. D3-D10 can no
-longer run (no dev clock); the Nov 22 unplanned real run covered the pick path.
-**v0.0.1.108 live Nov 29 (tag `release-v0.0.1.108`): Sunday quiet-week rule, par 3-6, the builders' thank-you comment, per-island score log, Explore past islands on community cards. First real test: pick Sat Dec 5 20:00 UTC, Sunday Dec 6.** **Nov 26 (later): everything left to build is built** (`PHASE4_PLAN.md`, Maulik: "we should
-be only left with real user testing and submission details and videos shots"): daily card
-pictures (`npm run day-cards`, `src/client/assets/days/`), a 3D picture taken at Publish and
-uploaded with `media.upload` (`snapshotIsland` in `main.ts`, `pictureData` in `community.ts`),
-no "tonight" on past posts, Share asks `canRunAsUser` first, avatar on the result card (O-7),
-camera tilt 58° (O-9), rule cards no longer push the island under the top bar on short
-screens, Lighthouse 100/90/96 and contrast AA (O-12), the atmosphere pass (`ambient.ts`, star
-breathing, `sound.breeze`), the trailer ending on the map. O-6 Subscribe not built (a playtest
-build would subscribe the app, not the player). Phone checks E1-E8 in `docs/TESTS-TO-RUN.md`
-1g. **Editing `src/shared` or `src/server` restarts the stand-in: never during `day-cards` or
-`hero` renders.** Re-run `npm run day-cards` and `npm run hero` after any change to the look.
-Feedback request posted Nov 26 on r/Devvit (Reddit's developer feedback tool, game link Lumen
-#3): https://www.reddit.com/r/Devvit/comments/1y5u3qb/feedback_wanted_for_lumen_a_daily_light_puzzle/
-Claude cannot open reddit.com: Maulik pastes the replies; triage each into a fix (P0/P1/P2) or
-a note, and record them in `docs/TESTS-TO-RUN.md`. Its image is `captures/2026-11-26-feedback/`.
-**Nov 27 card incident (P0, fixed, uploaded Nov 27):** Reddit refused a
-~40 K-character JPEG picture at Publish and the card showed a mis-framed stock island; see
-`docs/TESTS-TO-RUN.md` 1g. Rules from it: anything sent to Reddit (pictures, posts, comments)
-stays within what Reddit has actually accepted before, or is tested on Reddit before it ships;
-a card always shows its own island (`showHero` in `preview.ts`); generated pictures are checked
-by `scripts/card-stage.mjs`, never by eye alone.
-**Sunday pick rules changed Nov 29 (Maulik, after the first pick found nothing):** `SUNDAY.minScore`
-stays 2, but in a quiet week (no island at 2) the best island with its maker's vote wins
-(`SUNDAY.quietScore` 1); the par band is 3 to 6; every live island of the week is thanked by name
-in one comment on Sunday's post (`thankBuilders` in `sunday.ts`, retried by the half-hourly task).
-The pick logs each island's score: on Nov 28 Reddit did not count his brother's upvote (likely
-a related account). A community island's card also offers Explore past islands (u/LadyVulcan).
+**Start here: Mon Nov 30, 2026 (Opus). Lumen is LIVE on r/lumen_game_dev since Nov 26
+(launched with Lumen #3; days 1-2 never had posts). Live build v0.0.1.108 (tag
+`release-v0.0.1.108`). `LAUNCH.launched` is true: no dev clock, no clean-up, no test posts; every
+upload is live and goes only through `npm run release -- --yes`, after Maulik says "upload".**
+Devpost is due Dec 7 (closes Dec 8, 6 pm PT). Real players and builders are in (u/SolariaHues
+has published 3 islands; ~10 on the all-time board; feedback on r/Devvit).
+- **In progress (Maulik, Nov 30: "fix all three"), then ask to upload:** (1) **P1 the sky
+  bunches up:** other players' lanterns hover in a knot around the player's own and overlap
+  (quiet-sky placement, `shared/skyspot.ts`, `SKY.quiet*`); spread them over the visible sky with
+  a minimum gap, clear of the result card, on phone and desktop; test "no two overlap". (2) **P2
+  missing #1:** when the viewer's board group folds a player ranked above them, their row says
+  "same as u/name (#1)" (`src/shared/others.ts`, `sameAsLine`). (3) **P2 prism rule never shown:**
+  a one-time prism rule card ("red turns left, green straight on, blue turns right") on days with
+  prisms (`shared/rules.ts`, `client/game/cards.ts`), and the same line in How to play
+  (`docs/LAUNCH.md` section 6; Maulik edits the live post). Details: `docs/TESTS-TO-RUN.md` 1g.
+- **Next, Maulik's side:** publish one par 3-6 island before **Sat Dec 5, 20:00 UTC** (a quiet week's
+  best island now wins, so Sunday Dec 6 can be the first community Sunday; Claude can design one
+  with the real `checkIsland`, as for Prism Hollow); replies to SolariaHues and ZunkyDev; phone
+  checks still open in `docs/TESTS-TO-RUN.md` 1g (E3, E6-E8, the iPhone JPEG picture path).
+- **Video:** `docs/VIDEO.md` has the storyboard, which shots used made-up players, and an index
+  of Maulik's real walkthrough `captures/2026-11-30-phone-video/walkthrough-nov30.mp4` (crop to
+  the phone, mute). Promotion drafts and log: `docs/PROMO.md` (r/GamesOnReddit: 2 posts a week;
+  "Feedback" flair needs "Feedback" in the title). Reddit for Developers liked the X post.
+- **Done Nov 26-29:** Phase 4 (`PHASE4_PLAN.md`: daily card pictures `npm run day-cards`, a 3D
+  picture at Publish via `media.upload`, atmosphere pass, trailer ending, O-7, O-9, O-12); the
+  Nov 27 card incident (Reddit refused a ~40 K JPEG: now WebP or JPEG under 22 K plus a backup
+  form, a card always draws its own island, pictures checked by `scripts/card-stage.mjs`); Sunday
+  rules Nov 29 (quiet week: best island with its maker's vote wins; par 3-6; every builder
+  thanked by name on Sunday's post, `thankBuilders`; per-island score log); Explore past islands
+  on community cards (u/LadyVulcan). The first pick (Nov 28) chose the generated island: Reddit
+  did not count Maulik's brother's upvote (likely a related account).
+- **Rules learned:** anything sent to Reddit stays within what Reddit has accepted before, or is
+  tested on Reddit first; a card always shows its own island; generated pictures are checked by
+  script; editing `src/shared` or `src/server` restarts the stand-in (never during renders); re-run
+  `npm run day-cards` and `npm run hero` after any change to the look; Claude cannot open
+  reddit.com (Maulik pastes screenshots or records the phone).
 Older notes below (the Nov 21 test session) are history.
 - **The Nov 21 test session (Maulik's brief):** order D1 (pins, blocks launch), R3, R4, then
   D2–D10 (D11 is the real Sat Nov 28 run, D12 the real Sun Nov 29 rollover: not today), then two
