@@ -252,6 +252,29 @@ one comment on Sunday's post; (3) the pick logs each island's score as Reddit ga
 community island's card has Explore past islands (u/LadyVulcan). Check on the next Sunday
 (Dec 6): the pick's log lines, Sunday's island, and the thank-you comment.
 
+**Nov 30, Maulik's walkthrough video (`captures/2026-11-30-phone-video/walkthrough-nov30.mp4`)
+and new feedback:**
+- **P1 (Maulik, asked to address): the sky bunches up.** With 4-5 players, the other lanterns
+  hover in a small knot around the player's own at the top and overlap (one hides behind
+  "You"), while the rest of the sky stays empty, on the phone and on desktop. Cause: the quiet
+  sky rule (Nov 20) places them near the player's lantern. Proposed: spread them over the
+  visible sky with a minimum gap (no overlaps), still clear of the result card.
+- **P2: "#1 is missing" in See others' islands.** Maulik's list read #2 Your island ("same as
+  u/LadyVulcan"), #3, #4. LadyVulcan is #1 with his exact board, folded into his row (Nov 20
+  rule), so the ranks are right but nothing says who is first. Proposed: "same as u/LadyVulcan
+  (#1)" when the first player in your group ranks above you.
+- **P2 (u/SolariaHues): which way does each colour go from a prism?** The rule (SPEC, tested in
+  every direction): white splits into red turning left, green straight on, blue turning right,
+  as seen from the way the light travels; coloured light passes straight through. Nowhere in
+  the game or How to play says so. Proposed: a one-time prism rule card with that line, and the
+  line in How to play. Maulik's worry about two beams meeting a prism is covered by tests
+  (`trace.test.ts`, prism section).
+- u/SolariaHues also changed a sun's direction without knowing how: in the Builder, tapping a
+  sun again turns it (answer in the reply).
+- u/ZunkyDev (new feedback): intro teaches one thing per step, optional warm-up, tips when new
+  pieces appear, Friday felt right, shapes on beams make it readable without colour, the
+  lantern float-up. No bugs.
+
 ## 2. Fixed in code, never confirmed on a phone
 
 | # | Test | How |
