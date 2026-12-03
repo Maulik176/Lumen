@@ -141,8 +141,8 @@ Guides: `captures/2026-12-03-builder-guide/1-build.png` and `2-test.png`.
 
 1. Start the screen recording. On any post you have locked in, tap **Build an island** on the
    result card.
-2. If the board shows an earlier island, tap **Clear** (the circular arrow just left of the big
-   button at the bottom) and confirm if asked.
+2. If the board shows an earlier island, tap **Clear** (bottom bar, labelled since v0.0.1.114)
+   and confirm if asked.
 3. Tap **Island** (top right) → World: **Blossom** (the pink and green circle) → Size: **7** →
    Spare mirrors: **0** → **Done**.
 4. Tap **Name your island** → type **Petal Crossing** → Done on the keyboard.
@@ -246,6 +246,12 @@ Quotes for captions or the write-up (r/Devvit, Nov 26-30; ask before naming the 
   the next, in the checklist's style (`UI` colours in `config.ts`, Young Serif).
 - Phone footage in a phone-shaped frame on the dusk gradient, never stretched; desktop full frame;
   the ending puts both side by side.
+- **Old and new bars (v0.0.1.114, Dec 3):** the game's top bar now draws the mirror and prism
+  counters as pieces, the bottom bar has a word under every button, and the Builder's Undo, Redo
+  and Clear have words. Footage before Dec 3 evening (the Nov 30 walkthrough, run 7, local runs
+  4-6) shows the old bars; T1, T2, T3a and later show the new ones. Never cut old and new
+  close-ups of the bars together. Shots without the bars (the sky, nightfall, result cards, so
+  run 7's beats 1 and 10) are unaffected. Before/after: `captures/2026-12-03-icons/before-after.png`.
 - Before any frame goes in: run it against the checklist (cursor, webcam, names, a lantern against
   "You"). Sky shots: step through every frame of the 4 s used.
 - Export 1920x1080, 30 fps, H.264, under 60 s; a 1080x1920 cut for social if wanted.
