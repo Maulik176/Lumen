@@ -97,7 +97,7 @@ Before you record (your brother, on his own phone):
 
 Recording:
 1. Start the screen recording. Open the Reddit app → r/lumen_game_dev; let today's pinned card
-   (Hoar Shallows) settle on screen. Hold 2 s.
+   ("Lumen #11 · Hoar Shallows · Friday · Tricky") settle on screen. Hold 2 s.
 2. Tap **Light the lanterns**. The island opens: hold 2 s. (If a card appears, tap **Got it**; it
    is cut.)
 3. Column 3, row 7: tap once ("/"), wait 1 s, tap again (it turns to "\"). Wait 1 s.
@@ -111,7 +111,8 @@ Recording:
    white light splits into colours). Hold 2 s.
 9. "All lit · 5 pieces (par 5)": hold 1 s, tap **Lock in**.
 10. Do not touch: night falls, the lanterns bloom with chimes, your lantern rises. Keep the sky
-    on screen **30 s** after the result card appears.
+    on screen **30-60 s** after the result card appears (a lantern may drift against "You": that
+    stays, Maulik's final call; the edit picks the cleanest frames).
 11. Tap the time line on the result card (dotted, e.g. "1:42 · #2 tonight") → Tonight's board:
     hold 3 s → tap **All time**: hold 2 s → tap **Back**.
 12. Tap **See others' islands**: hold 3 s on the list → tap one other island's row (it is shown
@@ -195,9 +196,9 @@ next week's running, so it does not compete with u/SolariaHues' islands.
 **Permissions to ask (Dec 4-5):** u/SolariaHues (their islands in T1's Community tab and T4); any
 player whose name shows on T1's board or lists (or blur); u/ZunkyDev before quoting them.
 
-**Post titles with the difficulty label** (commit ec2d252, not uploaded yet): if Maulik uploads
-before 00:00 UTC on Dec 4 (05:30 IST), T1's card reads "Lumen #11 · Hoar Shallows · Friday ·
-Tricky"; otherwise the label starts with a later post.
+**Post titles with the difficulty label** are live (v0.0.1.112, Dec 3): T1's card reads "Lumen #11 ·
+Hoar Shallows · Friday · Tricky", T4's and T3b's posts carry their labels too. Posts made before
+Dec 4 keep their old titles.
 
 ---
 
