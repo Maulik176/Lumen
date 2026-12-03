@@ -19,10 +19,12 @@ has published 3 islands; ~10 on the all-time board; feedback on r/Devvit).
   checks F1-F3 and the How to play / sidebar edit in `docs/TESTS-TO-RUN.md` 1g. Local stills of
   the fixes: `captures/2026-11-30-fixes/` (CAPTURES.md run 6). GitHub CI failed at random on
   slow tests (5 s default): `vitest.config.ts` now sets `testTimeout` 30 s for every test.
-- **Next, Maulik's side:** publish one par 3-6 island before **Sat Dec 5, 20:00 UTC** (a quiet week's
-  best island now wins, so Sunday Dec 6 can be the first community Sunday; Claude can design one
-  with the real `checkIsland`, as for Prism Hollow); replies to SolariaHues and ZunkyDev; phone
-  checks still open in `docs/TESTS-TO-RUN.md` 1g (E3, E6-E8, the iPhone JPEG picture path).
+- **Dec 3:** no showcase island from Maulik (his call: u/SolariaHues' Wonderland par 6, Glade
+  par 4, Serenity par 6 are in this week's running, 2 votes each). How to play, sidebar and both
+  replies done. Recordings (`docs/VIDEO.md`): sky hook on a lit post (Dec 3), #11 Hoar Shallows
+  start to finish with his brother locking in mid-take (Fri Dec 4; a scheduled reminder fires at
+  18:00 IST), the laptop sky shot, Sunday #13 (Dec 6). Phone checks F1-F3 and E3, E6-E8 still
+  open in `docs/TESTS-TO-RUN.md` 1g.
 - **Video:** `docs/VIDEO.md` has the storyboard, which shots used made-up players, and an index
   of Maulik's real walkthrough `captures/2026-11-30-phone-video/walkthrough-nov30.mp4` (crop to
   the phone, mute). Promotion drafts and log: `docs/PROMO.md` (r/GamesOnReddit: 2 posts a week;

@@ -298,6 +298,13 @@ and new feedback:**
   once, then never again; the bottom bar is hidden while a card is up and back after "Got it".
 - **Edit the live How to play post and the sidebar** with the new prism line (LAUNCH.md 5, 6).
 
+**Dec 3 (Maulik):** How to play post and sidebar edited with the prism line; replies to
+u/SolariaHues and u/ZunkyDev posted. F1-F3 still open (they come with Recordings 1-2 in
+`docs/VIDEO.md`). Maulik's question "difficulty isn't shown on any card": it is, but only before
+you play a community island ("Par 4 · Tricky · 3 lanterns", checked locally); once lit, the card
+shows your result instead. Daily islands show weekday and par; the week's ramp (Monday gentle to
+Saturday hard) is the difficulty, as How to play says. Not a bug.
+
 ## 2. Fixed in code, never confirmed on a phone
 
 | # | Test | How |
