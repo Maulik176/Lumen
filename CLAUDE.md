@@ -6,8 +6,8 @@ Vite). It is an entry for Reddit's Game of the Day hackathon; submission closes 
 ## Where things stand (update at the end of every milestone)
 
 **Start here: Mon Nov 30, 2026 (Opus). Lumen is LIVE on r/lumen_game_dev since Nov 26
-(launched with Lumen #3; days 1-2 never had posts). Live build v0.0.1.110 (tag
-`release-v0.0.1.110`, Nov 30). `LAUNCH.launched` is true: no dev clock, no clean-up, no test posts; every
+(launched with Lumen #3; days 1-2 never had posts). Live build v0.0.1.112 (tag
+`release-v0.0.1.112`, Dec 3: post titles carry the difficulty label, `shared/titles.ts`). `LAUNCH.launched` is true: no dev clock, no clean-up, no test posts; every
 upload is live and goes only through `npm run release -- --yes`, after Maulik says "upload".**
 Devpost is due Dec 7 (closes Dec 8, 6 pm PT). Real players and builders are in (u/SolariaHues
 has published 3 islands; ~10 on the all-time board; feedback on r/Devvit).
@@ -19,6 +19,10 @@ has published 3 islands; ~10 on the all-time board; feedback on r/Devvit).
   checks F1-F3 and the How to play / sidebar edit in `docs/TESTS-TO-RUN.md` 1g. Local stills of
   the fixes: `captures/2026-11-30-fixes/` (CAPTURES.md run 6). GitHub CI failed at random on
   slow tests (5 s default): `vitest.config.ts` now sets `testTimeout` 30 s for every test.
+- **Dec 3, decided by Maulik:** keep Sunday's difficulty floor (55); leave the phone sky flaw
+  (on quiet nights a lantern can touch the side of "You", TESTS-TO-RUN 1g; the video is cut
+  around it); titles show Gentle/Tricky/Fiendish (live from Lumen #11). Builder take: "Petal
+  Crossing" (guides in `captures/2026-12-03-builder-guide/`, re-takes T1-T4 in `docs/VIDEO.md`).
 - **Dec 3:** no showcase island from Maulik (his call: u/SolariaHues' Wonderland par 6, Glade
   par 4, Serenity par 6 are in this week's running, 2 votes each). How to play, sidebar and both
   replies done. Recordings (`docs/VIDEO.md`): sky hook on a lit post (Dec 3), #11 Hoar Shallows
