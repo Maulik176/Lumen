@@ -252,9 +252,14 @@ export async function openBuilder(
     const button = element('button', 'bd-world');
     button.type = 'button';
     button.setAttribute('aria-label', COPY.builderBiomes[biome]);
-    button.title = COPY.builderBiomes[biome];
+    // The world's colours, with its name under them (Dec 3: colours alone said nothing).
     const look = BIOME_LOOK[biome];
-    button.style.background = `linear-gradient(135deg, #${look.groundA.toString(16).padStart(6, '0')} 50%, #${look.crown.toString(16).padStart(6, '0')} 50%)`;
+    const swatch = element('span', 'bd-swatch');
+    swatch.style.background = `linear-gradient(135deg, #${look.groundA.toString(16).padStart(6, '0')} 50%, #${look.crown.toString(16).padStart(6, '0')} 50%)`;
+    button.append(
+      swatch,
+      element('span', 'icon-word', COPY.builderBiomes[biome])
+    );
     button.addEventListener('click', () => {
       edit({ ...history.draft, biome });
       if (lesson === 'biome') showSettings(false);
@@ -486,7 +491,7 @@ export async function openBuilder(
   const undo = element('button', 'icon-button', undefined);
   undo.type = 'button';
   undo.setAttribute('aria-label', COPY.builderUndo);
-  undo.append(icon(ICONS.undo));
+  undo.append(icon(ICONS.undo), element('span', 'icon-word', COPY.builderUndo));
   undo.addEventListener('click', () => {
     history = undoEdit(history);
     changed();
@@ -494,7 +499,7 @@ export async function openBuilder(
   const redo = element('button', 'icon-button bd-redo');
   redo.type = 'button';
   redo.setAttribute('aria-label', COPY.builderRedo);
-  redo.append(icon(ICONS.undo));
+  redo.append(icon(ICONS.undo), element('span', 'icon-word', COPY.builderRedo));
   redo.addEventListener('click', () => {
     history = redoEdit(history);
     changed();
@@ -502,7 +507,10 @@ export async function openBuilder(
   const clear = element('button', 'icon-button');
   clear.type = 'button';
   clear.setAttribute('aria-label', COPY.builderClear);
-  clear.append(icon(ICONS.reset));
+  clear.append(
+    icon(ICONS.reset),
+    element('span', 'icon-word', COPY.builderClear)
+  );
   clear.addEventListener('click', () => {
     const { size, biome, name: title, spare } = history.draft;
     edit({ ...emptyDraft(size, biome), name: title, spare });

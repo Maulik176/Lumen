@@ -64,11 +64,15 @@ function playersOn(row) {
   if (row.name === "Creator's board" || row.name === 'The par answer') return 0;
   // The named player may carry their place: "same as u/ana (#1) and 2 others" (Nov 30).
   const named = String.raw`u\/\S+(?: \(#\d+\))?`;
-  const more = new RegExp(String.raw`same as (?:${named} and )?(\d+) others?`).exec(
-    row.detail
-  );
+  const more = new RegExp(
+    String.raw`same as (?:${named} and )?(\d+) others?`
+  ).exec(row.detail);
   if (row.mine) {
-    if (new RegExp(String.raw`same as ${named} and (\d+) others?`).test(row.detail))
+    if (
+      new RegExp(String.raw`same as ${named} and (\d+) others?`).test(
+        row.detail
+      )
+    )
       return 2 + Number(/and (\d+) other/.exec(row.detail)[1]);
     if (new RegExp(String.raw`same as ${named}$`).test(row.detail)) return 2;
     if (more) return 1 + Number(more[1]);
@@ -147,7 +151,9 @@ async function seat({ label, day, user, total, distinct }) {
 await api('/api/forget');
 const daily = 1;
 // A launch-size night: 150 players, three in four on the par answer (Nov 21 busy-night bug).
-await api(`/api/dev/crowd?day=${daily}&players=150&seed=seats&practice=0&par=0.75&boards=6`);
+await api(
+  `/api/dev/crowd?day=${daily}&players=150&seed=seats&practice=0&par=0.75&boards=6`
+);
 const board = await api(`/api/leaderboard?day=${daily}`);
 const first = board.top[0].username;
 const fromFirst = await api(`/api/others?day=${daily}`, first);
@@ -193,6 +199,63 @@ const seats = [
 ].filter(Boolean);
 
 for (const one of seats) await seat(one);
+
+/**
+ * Every control says what it does in words (Dec 3, u/benjamelon-lol: "icons difficult to
+ * interpret without already knowing what they represented"). On the play screen and in the
+ * Island Builder, at a normal and a short phone, each visible button carries a word under or
+ * beside its picture. Only "?" (How to play) and the back arrow stand alone, as everywhere.
+ */
+const bareControls = `[...document.querySelectorAll('.bar button, .bd-tools button, .bd-actions button, .bd-world')]
+  .filter((b) => b.offsetParent !== null && getComputedStyle(b).visibility !== 'hidden')
+  .filter((b) => !['?', '←'].includes(b.innerText.trim()))
+  .filter((b) => b.innerText.trim() === '')
+  .map((b) => b.getAttribute('aria-label') || b.className)`;
+for (const [width, height] of [
+  [430, 701],
+  [360, 460],
+]) {
+  await withPage(
+    `${BASE}/game.html?day=16&tutorial=0&user=words${width}`,
+    { width, height },
+    async (page) => {
+      await until(page, `document.querySelector('.bar-bottom button')`);
+      // A first visit shows the prism and colour cards first; the bar comes back after them.
+      for (let i = 0; i < 4; i++) {
+        if (!(await page.run(clickText('Got it')))) break;
+        await page.sleep(500);
+      }
+      await page.sleep(600);
+      const bare = await page.run(bareControls);
+      if (bare.length > 0)
+        failures.push(
+          `play screen at ${width}x${height}: no words on ${bare.join(', ')}`
+        );
+      await page.shot(join(out, `words-play-${width}x${height}.png`));
+    }
+  );
+  await withPage(
+    `${BASE}/builder.html?user=words${width}`,
+    { width, height },
+    async (page) => {
+      await until(page, `document.querySelector('.bd-tools button')`);
+      // The world choices: a first visit opens them by itself; otherwise "Island" does.
+      if (
+        !(await page.run(
+          `document.querySelector('.bd-world')?.offsetParent != null`
+        ))
+      )
+        await page.run(clickText('Island'));
+      await page.sleep(600);
+      const bare = await page.run(bareControls);
+      if (bare.length > 0)
+        failures.push(
+          `Island Builder at ${width}x${height}: no words on ${bare.join(', ')}`
+        );
+      await page.shot(join(out, `words-builder-${width}x${height}.png`));
+    }
+  );
+}
 
 console.log(
   failures.length === 0

@@ -316,6 +316,22 @@ you play a community island ("Par 4 · Tricky · 3 lanterns", checked locally); 
 shows your result instead. Daily islands show weekday and par; the week's ramp (Monday gentle to
 Saturday hard) is the difficulty, as How to play says. Not a bug.
 
+**Dec 3, icons that say what they are (u/benjamelon-lol: "icons difficult to interpret without
+already knowing what they represented"):** before, the top bar counted mirrors with a slash
+(read as a pencil) and prisms with a triangle (red light's own shape, worn by the red lantern
+just below); the four bottom buttons and the Builder's Undo, Redo and Clear were pictures with no
+words, Reset and Rotate both circular arrows; the Builder's worlds were colour dots, and its
+tools lost their words on short screens. Now: the mirror and prism counters are drawn as the
+pieces stand on the island (a framed pane on two feet; the glass crystal splitting light into
+red, green and blue), every bottom button and Builder action has its word under it (the
+Builder tools' own layout), Rotate shows a tile with arrows turning round it, each world has its
+name, and short screens keep every word. Bars stay 50 px, so the island loses no room. Guard: the
+seat pass now fails if any control on the play screen or in the Builder has no words, at 430x701
+and 360x460 (`scripts/seats.mjs`). Before/after: `captures/2026-12-03-icons/before-after.png`.
+- **G1 (phone, after upload):** open tonight's island: the top bar shows the mirror and the
+  prism crystal; the bottom bar reads Undo, Reset, Rotate, Sound; tap Sound twice: the word
+  stays, the picture changes. Open Build an island: Undo, Redo, Clear and the world names show.
+
 ## 2. Fixed in code, never confirmed on a phone
 
 | # | Test | How |

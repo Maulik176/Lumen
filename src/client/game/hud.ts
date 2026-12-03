@@ -120,13 +120,63 @@ export const ICONS = {
   undo: 'M10.2 6.6 4.6 11.9l5.9 5M5 11.9c4.2-.5 8.4-.4 11.2.9 3.6 1.700 4.800 5.800 2.200 8.300',
   reset:
     'M5.200 5.400v6.100h6.200M5.600 11.300c1.400-3.600 5-6 9-5.400 4.700.7 7.900 5 7.200 9.700-.7 4.600-5 7.800-9.700 7.100-2.300-.3-4.300-1.500-5.600-3.200',
+  /**
+   * The island turning: a tile seen from above, with an arrow round each side (Dec 3: the old
+   * pair of arrows looked like Reset's).
+   */
   rotate:
-    'M3.800 13.400c0-4.200 4.200-7.200 9.300-7.200 4 0 7.500 1.900 8.700 4.700M21.900 5.900v5.100h-5.200M22.200 13c0 4.100-4.200 7-9.300 7-3.800 0-7.200-1.700-8.600-4.300M4.100 20.400v-5h5.100',
+    'M13 8.200 18.600 11.400 13 14.600 7.400 11.400zM4 11.600c.400-4.200 4.400-7.400 9-7.400 3.100 0 5.900 1.400 7.500 3.600M20.900 3.800v3.900H17M22 14.600c-.500 4.100-4.400 7.200-9 7.200-3.100 0-5.900-1.400-7.500-3.600M5.100 22v-3.900H9',
   soundOn:
     'M3.900 10.200v5.700h3.900l5.300 4.200V5.900L7.800 10.200H3.900zM16.700 9.800c1.500 1.800 1.500 4.800 0 6.600M19.600 7.300c2.900 3.300 2.900 8.300 0 11.600',
   soundOff:
     'M3.900 10.200v5.700h3.900l5.300 4.200V5.900L7.800 10.200H3.900zM17.200 10.300l5.200 5.600M22.400 10.300l-5.200 5.600',
 } as const;
+
+/** One stroke of a drawn piece: its path, and the paint it is filled or drawn with. */
+type Stroke = { d: string; fill?: string; ink?: string };
+
+/**
+ * The two pieces a player places, drawn as they look on the island (Dec 3, u/benjamelon-lol:
+ * the old counters were a slash that read as a pencil and a triangle that is red light's own
+ * shape). Same hand: round strokes on the 26 x 26 grid.
+ */
+export const PIECE_DRAWINGS = {
+  /** The standing mirror: a framed pane with a glint, on two feet. */
+  mirror: [
+    {
+      d: 'M9.600 3.500h6.800a1.600 1.600 0 0 1 1.600 1.600v11.300a1.600 1.600 0 0 1-1.600 1.600H9.600A1.600 1.600 0 0 1 8 16.400V5.100a1.600 1.600 0 0 1 1.600-1.600z',
+      fill: UI.mirrorPane,
+    },
+    { d: 'M10.800 12.200l4.400-4.600' },
+    { d: 'M10.400 18 8.600 22.800M15.600 18l1.800 4.800' },
+  ],
+  /** The prism: the glass crystal, splitting white light into red, green and blue. */
+  prism: [
+    { d: 'M16.200 9.600 22.600 6.400', ink: UI.rayRed },
+    { d: 'M16.600 13h6.600', ink: UI.rayGreen },
+    { d: 'M16.200 16.400 22.600 19.600', ink: UI.rayBlue },
+    {
+      d: 'M5 7.400 9.400 4.800 13.800 7.400V18.600L9.400 21.200 5 18.600z',
+      fill: UI.prismGlass,
+    },
+    { d: 'M5 7.400 9.400 10 13.800 7.400M9.400 10v11.200' },
+  ],
+} as const satisfies Record<string, readonly Stroke[]>;
+
+/** A drawn piece as an SVG, every stroke in its own paint. */
+export function drawn(strokes: readonly Stroke[]): SVGSVGElement {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 26 26');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const stroke of strokes) {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', stroke.d);
+    if (stroke.fill !== undefined) path.style.fill = stroke.fill;
+    if (stroke.ink !== undefined) path.style.stroke = stroke.ink;
+    svg.append(path);
+  }
+  return svg;
+}
 
 const MEDAL_NAME: Record<Medal, string> = {
   lamplighter: COPY.medalLamplighter,
@@ -155,15 +205,20 @@ export function icon(path: string): SVGSVGElement {
   return svg;
 }
 
-function iconButton(
+/**
+ * A button that is a picture with its word under it (Dec 3: a picture alone was only clear to
+ * players who already knew it). The same build as the Island Builder's tools.
+ */
+export function iconButton(
   label: string,
   path: string,
-  onTap: () => void
+  onTap: () => void,
+  word: string = label
 ): HTMLButtonElement {
   const button = element('button', 'icon-button');
   button.type = 'button';
   button.setAttribute('aria-label', label);
-  button.append(icon(path));
+  button.append(icon(path), element('span', 'icon-word', word));
   button.addEventListener('click', onTap);
   return button;
 }
@@ -252,12 +307,14 @@ export function createHud(
   const inventory = element('div', 'inventory');
   const mirrors = element('span', 'count');
   const mirrorCount = element('b', 'count-number');
-  mirrors.append(element('i', 'glyph glyph-mirror'), mirrorCount);
-  mirrors.setAttribute('aria-label', 'Mirrors left');
+  mirrors.append(drawn(PIECE_DRAWINGS.mirror), mirrorCount);
+  mirrors.setAttribute('aria-label', COPY.mirrorsLeft);
+  mirrors.title = COPY.mirrorsLeft;
   const prisms = element('span', 'count');
   const prismCount = element('b', 'count-number');
-  prisms.append(element('i', 'glyph glyph-prism'), prismCount);
-  prisms.setAttribute('aria-label', 'Prisms left');
+  prisms.append(drawn(PIECE_DRAWINGS.prism), prismCount);
+  prisms.setAttribute('aria-label', COPY.prismsLeft);
+  prisms.title = COPY.prismsLeft;
   inventory.append(mirrors);
   if (island.inventory.prisms > 0) inventory.append(prisms);
   const par = element('div', 'par');
@@ -290,8 +347,11 @@ export function createHud(
 
   // Bottom bar: the four controls, and Lock in once the player has chosen to keep refining.
   const bottom = element('footer', 'panel bar bar-bottom');
-  const muteButton = iconButton(COPY.mute, ICONS.soundOn, () =>
-    setMuted(actions.toggleMute())
+  const muteButton = iconButton(
+    COPY.mute,
+    ICONS.soundOn,
+    () => setMuted(actions.toggleMute()),
+    COPY.sound
   );
   const lockSmall = element(
     'button',
@@ -430,7 +490,10 @@ export function createHud(
   let hushed = false;
 
   function setMuted(muted: boolean): void {
-    muteButton.replaceChildren(icon(muted ? ICONS.soundOff : ICONS.soundOn));
+    // Only the picture changes; the word under it stays.
+    muteButton
+      .querySelector('svg')
+      ?.replaceWith(icon(muted ? ICONS.soundOff : ICONS.soundOn));
     muteButton.setAttribute('aria-label', muted ? COPY.unmute : COPY.mute);
   }
 

@@ -498,6 +498,11 @@ export const COPY = {
   rotate: 'Rotate',
   mute: 'Mute',
   unmute: 'Sound on',
+  /** The word under the sound button, on or off (the picture shows which). */
+  sound: 'Sound',
+  /** The top bar's piece counts, said aloud and shown on hover. */
+  mirrorsLeft: 'Mirrors left',
+  prismsLeft: 'Prisms left',
   /** Island Builder, when the server cannot prove an island solvable inside its budget. */
   builderTooComplex: 'Too complex to verify. Try removing a piece.',
   /** Share button failure. Never blocks play. */
@@ -913,6 +918,16 @@ export const UI = {
   emblemGold: '#e0a526',
   emblemSilver: '#aeb4c2',
   emblemBronze: '#b9743f',
+  /**
+   * The drawn pieces in the top bar (Dec 3, after u/benjamelon-lol could not read the icons):
+   * the mirror's pane and the prism's glass, as on the island, and the prism's three rays,
+   * a little deeper than the beams so they read on paper.
+   */
+  mirrorPane: '#cfe6ee',
+  prismGlass: '#daf3ff',
+  rayRed: '#ee5a4c',
+  rayGreen: '#36b865',
+  rayBlue: '#4d86e8',
   radiusPx: 14,
   gapPx: 10,
   /** Smallest tap target, in CSS pixels. */

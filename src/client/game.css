@@ -164,52 +164,19 @@ canvas {
   font-variant-numeric: tabular-nums;
 }
 
-/* Small pictures of the two pieces: a mirror in its frame, and a prism. */
-.glyph {
-  display: inline-block;
-  width: 22px;
-  height: 22px;
-  position: relative;
-}
-
-.glyph-mirror::before {
-  content: '';
-  position: absolute;
-  left: 9px;
-  top: -2px;
-  width: 4px;
-  height: 26px;
-  border-radius: 2px;
-  background: var(--ink);
-  transform: rotate(45deg);
-}
-
-.glyph-mirror::after {
-  content: '';
-  position: absolute;
-  left: 10.5px;
-  top: 1px;
-  width: 1.5px;
-  height: 20px;
-  background: var(--paper);
-  transform: rotate(45deg);
-  opacity: 0.8;
-}
-
-.glyph-prism::before {
-  content: '';
-  position: absolute;
-  inset: 1px 0 2px;
-  background: var(--ink);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.glyph-prism::after {
-  content: '';
-  position: absolute;
-  inset: 7px 5px 5px;
-  background: var(--paper);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+/*
+ * The two pieces, drawn as they stand on the island (Dec 3): the mirror in its frame, and the
+ * prism's crystal splitting the light. Same hand as every other icon.
+ */
+.count svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .par {
@@ -239,15 +206,31 @@ canvas {
   }
 }
 
+/*
+ * A picture with its word under it (Dec 3: pictures alone were clear only to players who already
+ * knew them). Laid out like the Island Builder's tools, and no taller than the old bar.
+ */
 .icon-button {
-  width: 54px;
+  width: 64px;
   height: var(--tap);
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--ink);
+  font: inherit;
   border-radius: calc(var(--radius) - 4px);
+}
+
+.icon-word {
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 .icon-button:active {
@@ -255,8 +238,9 @@ canvas {
 }
 
 .icon-button svg {
-  width: 26px;
-  height: 26px;
+  flex: none;
+  width: 22px;
+  height: 22px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.1;
@@ -1692,11 +1676,24 @@ div.others-row {
   color: var(--ink);
 }
 
+/* A world: its two colours in a circle, its name under it (Dec 3). */
 .bd-world {
+  width: 58px;
+  height: auto;
+  min-height: var(--tap);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 0;
+  border-radius: calc(var(--radius) - 4px);
+}
+
+.bd-swatch {
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background-clip: content-box !important;
-  padding: 5px;
-  box-shadow: inset 0 0 0 5px var(--paper);
+  box-shadow: inset 0 0 0 1px rgba(42, 34, 51, 0.15);
 }
 
 .bd-chip::before {
@@ -1708,9 +1705,9 @@ div.others-row {
     color-mix(in srgb, var(--ink-soft) 50%, transparent);
 }
 
-.bd-world[aria-pressed='true'] {
+.bd-world[aria-pressed='true'] .bd-swatch {
   outline: 2.5px solid var(--ink);
-  outline-offset: -3px;
+  outline-offset: 2px;
 }
 
 .bd-chip[aria-pressed='true']::before {
@@ -2047,12 +2044,16 @@ div.others-row {
     font-size: 13px;
   }
 
+  /* Short screens keep every tool's word (Dec 3), in a tighter button. */
   .bd-tool {
     min-height: var(--tap);
+    padding: 2px 0;
+    font-size: 10.5px;
   }
 
-  .bd-tool span {
-    display: none;
+  .bd-tool svg {
+    width: 20px;
+    height: 20px;
   }
 
   .bd-settings {
