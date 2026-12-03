@@ -6,8 +6,9 @@ Vite). It is an entry for Reddit's Game of the Day hackathon; submission closes 
 ## Where things stand (update at the end of every milestone)
 
 **Start here: Mon Nov 30, 2026 (Opus). Lumen is LIVE on r/lumen_game_dev since Nov 26
-(launched with Lumen #3; days 1-2 never had posts). Live build v0.0.1.112 (tag
-`release-v0.0.1.112`, Dec 3: post titles carry the difficulty label, `shared/titles.ts`). `LAUNCH.launched` is true: no dev clock, no clean-up, no test posts; every
+(launched with Lumen #3; days 1-2 never had posts). Live build v0.0.1.114 (tag
+`release-v0.0.1.114`, Dec 3: icons drawn as the pieces and a word under every button, game and
+Builder, guarded by the seat pass; v0.0.1.112 before it put the difficulty label in post titles). `LAUNCH.launched` is true: no dev clock, no clean-up, no test posts; every
 upload is live and goes only through `npm run release -- --yes`, after Maulik says "upload".**
 Devpost is due Dec 7 (closes Dec 8, 6 pm PT). Real players and builders are in (u/SolariaHues
 has published 3 islands; ~10 on the all-time board; feedback on r/Devvit).
