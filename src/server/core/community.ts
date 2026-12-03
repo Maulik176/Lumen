@@ -34,6 +34,7 @@ import {
 import { COMMUNITY, COPY } from '../../shared/config';
 import type { PlayableIsland } from '../../shared/daily';
 import { puzzleFromText } from '../../shared/puzzle-text';
+import { communityTitle } from '../../shared/titles';
 import { trace } from '../../shared/trace';
 import type { Inventory, Placement } from '../../shared/types';
 import { validatePlacements } from '../../shared/validate';
@@ -750,9 +751,7 @@ export async function publishIsland(
   };
   const island = toPlayable(record);
   const post = {
-    title: COPY.communityTitle
-      .replace('{maker}', record.maker)
-      .replace('{name}', record.name),
+    title: communityTitle(record.maker, record.name, record.label),
     text: COPY.communityPostText
       .replace('{name}', record.name)
       .replace('{maker}', record.maker)

@@ -179,7 +179,8 @@ export const COPY = {
   builderYoursTakenDown: 'Taken down',
   builderYoursBack: 'Back to the Builder',
   /** Community islands: post title, fallback name, and the text Reddit keeps for the post. */
-  communityTitle: 'Island by u/{maker} \u00b7 {name}',
+  /** {label}: Gentle, Tricky or Fiendish (Dec 3; titles are built in shared/titles.ts). */
+  communityTitle: 'Island by u/{maker} \u00b7 {name} \u00b7 {label}',
   communityFallbackName: '{world} Island #{n}',
   communityPostText: '{name}: a Lumen island by u/{maker}. Par {par}.',
   /** In the game's top bar and on the feed card. */
@@ -202,7 +203,7 @@ export const COPY = {
   makerBoard: "Maker's board",
   /** Sunday's post title when a player's island was picked. */
   sundayTitle:
-    'Lumen #{day} \u00b7 {name} \u00b7 Sunday \u00b7 Island by u/{maker}',
+    'Lumen #{day} \u00b7 {name} \u00b7 Sunday \u00b7 {label} \u00b7 Island by u/{maker}',
   /** Under the medal on Sunday's result card, and in the results comment. */
   sundayCredit: 'Island by u/{maker}, chosen by the community',
   /** The maker playing their own Sunday: not ranked, the streak goes on (E5). */
@@ -289,7 +290,8 @@ export const COPY = {
     test: 'Now light it yourself',
   },
   /** Feed card and expanded-view title. {day}, {name}, {weekday} are filled in. */
-  postTitle: 'Lumen #{day} · {name} · {weekday}',
+  /** {label}: the island's difficulty in the Builder's words (Dec 3, shared/titles.ts). */
+  postTitle: 'Lumen #{day} · {name} · {weekday} · {label}',
   /** Feed card, one line under the title. {lanterns} is the lantern count. */
   previewLine: '{lanterns} lanterns wait in the dusk.',
   previewLineOne: 'One lantern waits in the dusk.',

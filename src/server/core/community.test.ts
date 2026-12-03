@@ -357,7 +357,7 @@ describe('publishing an island', () => {
       postId: 't3_post1',
       url: 'https://www.reddit.com/r/lumen_game_dev/comments/post1/x/',
     });
-    expect(posts[0]?.title).toBe('Island by u/ana · Frost Hollow');
+    expect(posts[0]?.title).toBe('Island by u/ana · Frost Hollow · Gentle');
     expect(posts[0]?.asUser).toBe(true);
     const data = posts[0]?.postData;
     expect(data).toMatchObject({
@@ -457,7 +457,7 @@ describe('publishing an island', () => {
     });
     await ready(store, onRow(1, '   '));
     await publish(store, onRow(1, '   '), fake, 'token0002');
-    expect(posts[0]?.title).toBe('Island by u/ana · Snow Island #1');
+    expect(posts[0]?.title).toBe('Island by u/ana · Snow Island #1 · Gentle');
   });
 
   it('when Reddit posts it from the app account, the maker is still credited', async () => {

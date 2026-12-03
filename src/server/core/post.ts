@@ -5,8 +5,8 @@
  */
 import { reddit } from '@devvit/web/server';
 import { toPostData, toSundayPostData } from '../../shared/api';
-import { weekdayLabel } from '../../shared/calendar';
-import { COMMENT, COMMUNITY, COPY } from '../../shared/config';
+import { difficultyLabel } from '../../shared/builder';
+import { COMMENT, COMMUNITY } from '../../shared/config';
 import { isCommunity, communityIndex } from '../../shared/community';
 import {
   communityResultsText,
@@ -19,6 +19,8 @@ import { skyCount } from './game';
 import { pickOptions, pickReddit } from './pick-reddit';
 import { pinDaily, type PinReddit } from './pins';
 import { KEYS, redisStore as store } from './store';
+import { islandForDay } from './content';
+import { dailyTitle, sundayTitle } from '../../shared/titles';
 import {
   islandOfDay,
   isSunday,
@@ -65,16 +67,17 @@ export async function createIslandPost(day: number): Promise<string> {
   if (found === undefined) throw new Error(`No island for day ${day}.`);
   const { island, pick } = found;
   const credit = pick?.winner?.credit;
+  // The generated island's own difficulty; a picked Sunday carries its maker's label.
+  const generated = islandForDay(day);
   const title =
     credit === undefined
-      ? COPY.postTitle
-          .replace('{day}', String(island.day))
-          .replace('{name}', island.name)
-          .replace('{weekday}', weekdayLabel(island.weekday))
-      : COPY.sundayTitle
-          .replace('{day}', String(island.day))
-          .replace('{name}', island.name)
-          .replace('{maker}', credit.maker);
+      ? dailyTitle(
+          island,
+          generated === undefined
+            ? 'gentle'
+            : difficultyLabel(generated.difficulty.score)
+        )
+      : sundayTitle(island, credit.maker, credit.label);
   const post = await reddit.submitCustomPost({
     title,
     entry: 'default',
