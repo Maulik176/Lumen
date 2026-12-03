@@ -189,3 +189,17 @@ recorded before them, so its sky shots show the old bunched sky.
 | `prism-card-*` (430x701, 360x460, 1100x700) | The one-time prism card: "A prism splits white light: red turns left, green goes on, blue turns right." | Beat 3 (the prism split) or the write-up: how the game teaches |
 | `after-got-it-430x701.png` | The island after the cards, bottom bar back | Spare |
 | `others-same-as-1-*` | See others' islands as the #2 player: "same as u/lv5 (#1) and 2 others" | Beat 6 reference (made-up names: redo on the phone) |
+
+## Run 7: Dec 3, 2026, Maulik's sky and desktop takes (real Reddit, v0.0.1.110)
+
+File: `captures/2026-12-03-phone-video/lumen-new-records-dec3.mp4` (3:33, 3324x2160, a Mac
+screen recording with iPhone Mirroring on the right, the Claude window on the left and a webcam
+bubble bottom left: crop every shot, mute the audio).
+
+| Time | What | Use |
+|---|---|---|
+| 00:35-01:12 | Phone: the r/lumen_game_dev feed scrolled (Snow Terrace, Birch Steps, Serenity, Prism Hollow, Maulik's Hollow) | Beat 2 spare |
+| 01:15-01:55 | Phone: Maulik's Hollow's sky, 7 players with real snoovatars, the new spaced layout; a tap at about 01:38 shows "u/mohak2605". Crop x 2540-3320, y 430-2010. The Mac cursor shows | Beat 1 (hook): **use 01:20-01:35 only**; from about 01:38 one lantern slides behind the side of "You" (F1 fails on the phone, see TESTS-TO-RUN 1g) |
+| 02:20-02:35 | Desktop: reddit.com, Snow Terrace's card, "See tonight's sky" | Beat 10 spare |
+| 02:40-02:55 | Desktop modal: the sky and result card; a tap shows "u/SolariaHues" | Beat 10, cropped |
+| 03:00-03:33 | Desktop Fullscreen: sky with 4 lanterns, result card on the right | Beat 10, but the webcam bubble covers the lower left of the sky in every frame: re-record with the camera off |

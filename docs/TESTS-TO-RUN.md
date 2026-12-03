@@ -300,7 +300,18 @@ and new feedback:**
 
 **Dec 3 (Maulik):** How to play post and sidebar edited with the prism line; replies to
 u/SolariaHues and u/ZunkyDev posted. F1-F3 still open (they come with Recordings 1-2 in
-`docs/VIDEO.md`). Maulik's question "difficulty isn't shown on any card": it is, but only before
+`docs/VIDEO.md`).
+
+**Dec 3, F1 (sky spread), v0.0.1.110, Maulik's recording (CAPTURES run 7):** desktop modal and
+Fullscreen **pass** (4 lanterns, all apart, none behind the card). **Phone: fail, P2.** On
+Maulik's Hollow (6 others) one small lantern sits against the side of "You" at 01:22, slides
+behind its left edge at 01:40 and touches it again at 01:53. Root cause: "clear of You"
+(`SKY.spreadClearOfYou` 0.24, tested on lantern centres in shares of the half-width) treats the
+player's lantern as a point; on a portrait phone it is drawn about 0.37 of the half-width to each
+side, and the other lanterns are drawn twice size (`quietSize`), so the inner columns (sides
+±0.35 and ±0.25, the 3rd and 4th lanterns of a quiet night) touch it. The column gap (0.19) has
+the same blind spot. The fix needs a test on drawn sizes, not centres. Maulik kept Sunday's
+difficulty rule as it is (Dec 3: "Keep it"). Maulik's question "difficulty isn't shown on any card": it is, but only before
 you play a community island ("Par 4 · Tricky · 3 lanterns", checked locally); once lit, the card
 shows your result instead. Daily islands show weekday and par; the week's ramp (Monday gentle to
 Saturday hard) is the difficulty, as How to play says. Not a bug.
