@@ -199,7 +199,26 @@ bubble bottom left: crop every shot, mute the audio).
 | Time | What | Use |
 |---|---|---|
 | 00:35-01:12 | Phone: the r/lumen_game_dev feed scrolled (Snow Terrace, Birch Steps, Serenity, Prism Hollow, Maulik's Hollow) | Beat 2 spare |
-| 01:15-01:55 | Phone: Maulik's Hollow's sky, 7 players with real snoovatars, the new spaced layout; a tap at about 01:38 shows "u/mohak2605". Crop x 2540-3320, y 430-2010. The Mac cursor shows | Beat 1 (hook): **use 01:20-01:35 only**; from about 01:38 one lantern slides behind the side of "You" (F1 fails on the phone, see TESTS-TO-RUN 1g) |
+| 01:15-01:55 | Phone: Maulik's Hollow's sky, 7 players with real snoovatars, the new spaced layout; a tap at about 01:38 shows "u/mohak2605". Crop x 2540-3320, y 430-2010. The Mac cursor shows | Beat 1 (hook): **fallback only** (checked frame by frame by the video session, Dec 3): one lantern touches or sits behind the left side of "You" about 01:17-01:21 and 01:28-01:34, and again from about 01:38 (F1 fails on the phone, see TESTS-TO-RUN 1g); 01:22-01:27 has only a thin gap; the Mac cursor is in every frame (at the bottom bar until 01:27, then over the sky) |
 | 02:20-02:35 | Desktop: reddit.com, Snow Terrace's card, "See tonight's sky" | Beat 10 spare |
 | 02:40-02:55 | Desktop modal: the sky and result card; a tap shows "u/SolariaHues" | Beat 10, cropped |
 | 03:00-03:33 | Desktop Fullscreen: sky with 4 lanterns, result card on the right | Beat 10, but the webcam bubble covers the lower left of the sky in every frame: re-record with the camera off |
+
+---
+
+## Verdict against the video checklist (Dec 3, video session)
+
+The checklist is at the top of `docs/VIDEO.md` (no cursor, no webcam, no Claude window, no
+bookmarks bar, no made-up names, no lantern touching "You", real players, full resolution).
+Beat-by-beat verdicts and the re-takes that replace these are in `docs/VIDEO.md`.
+
+| Run | Verdict for the video | Why |
+|---|---|---|
+| 1 (Nov 19, iPhone Mirroring stills, v0.0.1.76) | Not for the video | Stills of an old build, small; storyboard and proof only |
+| 2 (local Phase 2 stills) | Not for the video | Old build, made-up names |
+| 3 (local four-seat stills) | Not for the video | Made-up names (`p0`…) |
+| 4 (local clips, Nov 21) | Fallback only | Made-up crowd and names (`u/lark5`, `u/ember3`, `u/islandmaker`), and the look before the Nov 26 atmosphere pass and new trailer ending. Usable stretches if needed: `trailer-phone` (no names), `taps-phone-hires`, `play-phone` 0:00-0:28, `builder-phone` without 0:39-0:41; re-record on the current code first |
+| 5 (local Sunday stills) | Not for the video | Made-up "u/p0"; replaced by the real Sunday on Dec 6 |
+| 6 (local fixes stills) | References only | Made-up names |
+| 7 (Dec 3, Mac screen recording) | Fallback only | Phone: cursor in every frame, a lantern against "You" (see above). Desktop Fullscreen: webcam bubble in every frame (not usable). Desktop modal 02:38-02:59: crop clear of the webcam, cursor at times, small |
+| Walkthrough, Nov 30 | Fallback only | iPhone Mirroring: the cursor in most stretches, a ~440 px wide phone, the old bunched sky (never use its sky stretches), See others' islands without "(#1)". Crop about x 1190-1630, y 205-960: the earlier crop (y 45-1045) takes in the Claude window's text |
