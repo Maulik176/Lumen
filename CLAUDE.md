@@ -142,7 +142,13 @@ Older notes below (the Nov 21 test session) are history.
   `npx devvit logs lumen_game_dev lumen-game` (`Builder check:`, `Builder publish:`).
 - **Captures are submission material:** copy captures into `captures/<date>-…/` (gitignored: the
   repo is public) and index them in `docs/CAPTURES.md`, which maps them to `docs/SUBMISSION.md`.
-  Maulik's own phone recordings are the best video source.
+  Maulik's own phone recordings are the best video source. **Hand-off (Dec 3):** the session
+  "Captures for the 1-minute Lumen video" (`local_df8385c1-4de3-4f34-bb71-a41ba51ad966`) owns
+  the video and `docs/VIDEO.md`. Whichever session receives a recording copies it into
+  `captures/<date>-phone-video/`, adds a run to `docs/CAPTURES.md` (what is usable, by
+  timestamp, and every flaw) and messages the other session the same day. Maulik's bar: no
+  compromises (cursor, webcam, Claude window, bookmarks bar, made-up names, a lantern touching
+  "You"); the checklist is at the top of `docs/VIDEO.md`.
 - **Upload:** only `npm run release -- --yes` (after Maulik says), before launch and after
   (`docs/LAUNCH.md` section 3). It refuses uncommitted work, runs `npm run checks` (tests with
   the everyone-accounted-for suite, types, lint, build, the four-seat pass), uploads once, stops
