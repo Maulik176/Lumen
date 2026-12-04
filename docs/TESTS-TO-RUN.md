@@ -332,6 +332,17 @@ and 360x460 (`scripts/seats.mjs`). Before/after: `captures/2026-12-03-icons/befo
   prism crystal; the bottom bar reads Undo, Reset, Rotate, Sound; tap Sound twice: the word
   stays, the picture changes. Open Build an island: Undo, Redo, Clear and the world names show.
 
+**Dec 4, signed-out play on real Reddit (v0.0.1.116), laptop, Chrome incognito: PASS**
+(Maulik; recording in CAPTURES.md run 9). Lumen #11 Hoar Shallows, signed out: feed card,
+first-visit tutorial, the Friday warm-up offer, three rule cards, play to "All lit · 5 pieces
+(par 5)", Lock in, nightfall, "Lamplighter · Lit with 5. That is par! · Played for practice";
+the Archipelago (Nights and Community); Build an island opens, and its Check asks to sign in, as
+designed. No bugs. The claim "signed out, every island plays for practice; sign in to be ranked"
+may be used in the README, the gallery and the Devpost text.
+Observation (not a bug): a first-time visitor on a Thursday-Saturday island meets the tutorial,
+the warm-up offer and up to three rule cards before tonight's island. A Monday island has none
+of these after the tutorial, which is why the judges' example post is a Monday (Lumen #14).
+
 ## 2. Fixed in code, never confirmed on a phone
 
 | # | Test | How |
