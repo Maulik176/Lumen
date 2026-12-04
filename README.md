@@ -42,7 +42,8 @@
   Every week the best-voted one becomes Sunday's island for everyone, credited to its maker.
 - **Fair by design.** The server re-traces every answer with the same engine the game uses and
   keeps its own clock. The client never scores itself.
-- **No setup.** Tap "Light the lanterns" on the post.
+- **No setup.** Tap "Light the lanterns" on the post. Signed out, every island plays for
+  practice; sign in to be ranked.
 
 Lumen was made for Reddit's Game of the Day hackathon on Devvit Web. As the hackathon asks, it is
 uploaded and playtested on [r/lumen_game_dev](https://www.reddit.com/r/lumen_game_dev/), not

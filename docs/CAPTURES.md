@@ -327,7 +327,7 @@ shows on every one (BridgeDit lesson 7). Stills 2100x1400 JPEG; the render scrip
 |---|---|---|---|
 | 1 | `01-cover-one-sky.gif` (900x600, 2.70 MB, 10 fps) | ONE SKY, SHARED / Lock in, and your lantern rises to join everyone who lit tonight's island | T1 83.8 s, 14 s at 1.6x |
 | 2 | `02-new-island-every-night.jpg` | A NEW ISLAND EVERY NIGHT / Five worlds, from a gentle Monday to a fiendish Saturday. Sunday is the players' pick | Daily card pictures (`src/client/assets/days/`), one per world, stepping up: Mon #14 Sparrow Hearth (blossom, par 2, Gentle), Tue #22 Dune Steps (dune, 3, Gentle), Thu #31 Cedar Well (autumn, 4, Tricky), Fri #39 Lichen Lookout (moss, 5, Tricky), Sat #12 Hush Meeting (snow, 6, Fiendish) |
-| 3 | `03-plays-in-the-post.jpg` | PLAYS RIGHT IN THE POST / A new island in your feed every night, ready with one tap | T1 12 s (feed), 18 s |
+| 3 | `03-plays-in-the-post.jpg` | PLAYS RIGHT IN THE POST / A new island in your feed every night. Tap to play, signed in or not | T1 12 s (feed), 18 s |
 | 4 | `04-bend-the-light.jpg` | BEND THE LIGHT / Tap to place a mirror, tap again to turn it, once more for a prism | T1 42, 68.5, 78 s |
 | 5 | `05-never-alone.jpg` | NEVER ALONE ON THE ISLAND / Others light tonight's island while you play, and you see them arrive | T1 49 s |
 | 6 | `06-night-falls.jpg` | LOCK IN, AND NIGHT FALLS / The lanterns bloom, and yours rises into the sky with your snoovatar | T1 87.5, 91.5 s |
@@ -343,11 +343,33 @@ The logo is not in the gallery: it is the thumbnail's job (a separate field). Sl
 free, and three later takes compete for them, so one of them replaces an item above: SHARE IN
 THE RESULTS THREAD (a share from Dec 5 on, after the v0.0.1.116 fix), two phones under one sky
 (T6, Sat Dec 5, could replace 05 or the cover), and Sunday's community island post (T4/T3b,
-Sun Dec 6, could replace 10). 03 no longer says "signed in or not" and the README no longer
-says "Signed out works too": signed-out play is tested locally but not yet on real Reddit.
-Put them back once Maulik has played a post in a private window. 07 shows Maulik at #1 and
+Sun Dec 6, could replace 10). "Signed in or not" (03) and the README's signed-out line were
+taken out until checked on real Reddit, and put back after run 9 passed. 07 shows Maulik at #1 and
 his brother at #2 (real, but it can read as staged): prefer a later night with a stranger at
 #1 if one comes.
+
+---
+
+## Run 9: Dec 4, 2026, signed-out check (real Reddit, desktop Chrome incognito, v0.0.1.116)
+
+**`2026-12-04-signed-out-check/signed-out-test.mp4`** (1:55, Mac screen recording, 22:28 IST)
+and `1-feed-card-signed-out.webp`. Maulik, not signed in to Reddit, opened r/lumen_game_dev
+in a private window. **Pass:** a stranger who never signs in can play the whole night.
+Proof only, not for the video or gallery: the webcam bubble and the bookmarks bar are in
+every frame.
+
+| Time | What |
+|---|---|
+| 00:00-00:09 | The feed card in full beside Reddit's "Log In / Sign Up" panel: "Lumen #11 · Hoar Shallows · Friday · Tricky", Light the lanterns, How to play, "4 lanterns lit tonight" |
+| 00:10-00:22 | Light the lanterns opens the game in Reddit's post window: the first-visit tutorial ("First light", the four islands) |
+| 00:22-00:26 | "Warm up on an easier island first?" (Friday); Go straight to today |
+| 00:26-00:38 | Rule cards one after another: stone mirrors, prism, two-colour lantern |
+| 00:40-00:58 | Play to "All lit · 5 pieces (par 5)", Lock in |
+| 01:00-01:06 | Night falls, the lanterns bloom; no sky lantern (nobody to name) |
+| 01:06-01:10 | Card: "Lamplighter · Lit with 5. That is par! · Played for practice", Play again for practice, Explore past islands |
+| 01:10-01:42 | The Archipelago, Nights and Community |
+| 01:44-01:48 | Build an island opens the Builder (signed out, its Check says "Sign in to check and share your island") |
+| 01:50-01:55 | Back to the card |
 
 ---
 
