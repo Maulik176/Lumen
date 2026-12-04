@@ -1,23 +1,68 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="content/brand/png/wordmark-on-dark-1600.png">
-  <img alt="Lumen" src="content/brand/png/wordmark-on-light-1600.png" width="360">
-</picture>
+<p align="center">
+  <img src="docs/media/hero.jpg" width="100%" alt="Lumen: a new island every night. Three phones show a lit island, a paper lantern rising into the night sky over it, and tonight's board.">
+</p>
 
-# Lumen
+<h3 align="center">A daily 3D light puzzle that lives inside a Reddit post</h3>
 
-A new island every night. Bend the light into every lantern, then send your own lantern up
-into a sky shared with everyone who lit the island that night.
+<p align="center">
+  Bend the light into every lantern, then send your own lantern up into a sky<br>
+  shared with everyone who lit tonight's island.
+</p>
 
-Lumen is a daily 3D light puzzle that lives inside a Reddit post. It was made for Reddit's Game
-of the Day hackathon on Devvit Web.
+<p align="center">
+  <a href="https://www.reddit.com/r/lumen_game_dev/"><b>Play tonight's island on r/lumen_game_dev</b></a>
+  &nbsp;·&nbsp; <a href="#how-to-play">How to play</a>
+  &nbsp;·&nbsp; <a href="#build-your-own-island">Build an island</a>
+  &nbsp;·&nbsp; <a href="#how-it-uses-reddit">How it uses Reddit</a>
+  &nbsp;·&nbsp; <a href="#running-it">Run it locally</a>
+</p>
 
-- **Play it:** a daily post in [r/lumen_game_dev](https://www.reddit.com/r/lumen_game_dev/)
-  (the app listing is
-  [developers.reddit.com/apps/lumen-game](https://developers.reddit.com/apps/lumen-game)). As
-  the hackathon asks, Lumen is uploaded and playtested there, not published.
-- **No setup:** tap "Light the lanterns" on the post. Signed out works too.
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/media/bend-the-light.webp" width="260" alt="A third tap turns a mirror into a prism, and white light splits into red, green and blue routes that reach three lanterns."></td>
+    <td align="center" valign="top" width="33%"><img src="docs/media/night-falls.webp" width="260" alt="All lit, five pieces at par. Lock in: night falls, the lanterns bloom, and the player's own lantern lifts off into the sky."></td>
+    <td align="center" valign="top" width="33%"><img src="docs/media/others.webp" width="260" alt="See others' islands: a list of tonight's boards with a small picture each; tapping one lights that player's island."></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><b>Bend the light</b><br><sub>Tap to place a mirror, tap again to turn it. A third tap makes a prism.</sub></td>
+    <td align="center" valign="top"><b>Lock in, and night falls</b><br><sub>Your lantern carries your snoovatar up into tonight's sky.</sub></td>
+    <td align="center" valign="top"><b>See how others lit it</b><br><sub>Every board tonight, and each one lit on the real island.</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Every screen on this page is the live game on Reddit, recorded in the Reddit app on an iPhone and in a desktop browser on Dec 4, 2026, with real players.</sub></p>
+
+## At a glance
+
+- **A new island every night**, from a gentle Monday to a demanding Saturday, across five worlds.
+  Every island is checked by an exact solver: it can be lit, and its par is proven minimal.
+- **One shared sky.** Everyone who lit tonight's island is a paper lantern above it, arriving
+  live as they solve. Tap one to see who it is.
+- **Players build the islands too.** Anyone who has played can build an island and post it.
+  Every week the best-voted one becomes Sunday's island for everyone, credited to its maker.
+- **Fair by design.** The server re-traces every answer with the same engine the game uses and
+  keeps its own clock. The client never scores itself.
+- **No setup.** Tap "Light the lanterns" on the post. Signed out works too.
+
+Lumen was made for Reddit's Game of the Day hackathon on Devvit Web. As the hackathon asks, it is
+uploaded and playtested on [r/lumen_game_dev](https://www.reddit.com/r/lumen_game_dev/), not
+published (app listing:
+[developers.reddit.com/apps/lumen-game](https://developers.reddit.com/apps/lumen-game)).
 
 ## How to play
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/media/feed-card.jpg" width="260" alt="The feed card in the Reddit app: Lumen #11, Hoar Shallows, Friday, Tricky, with a picture of tonight's island and a Light the lanterns button."></td>
+    <td align="center" valign="top" width="33%"><img src="docs/media/all-lit.jpg" width="260" alt="Every lantern lit with five pieces, par five. Two buttons: Keep refining and Lock in."></td>
+    <td align="center" valign="top" width="33%"><img src="docs/media/live-arrival.webp" width="260" alt="While playing, a line appears for three seconds: u/mohak2605 just lit Hoar Shallows."></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><b>It starts in the feed</b><br><sub>Tonight's island, how hard it is, and how many lit it.</sub></td>
+    <td align="center" valign="top"><b>All lit: lock in, or keep refining</b><br><sub>Par is the fewest pieces that can do it.</sub></td>
+    <td align="center" valign="top"><b>You are not alone on the island</b><br><sub>Others light it while you play.</sub></td>
+  </tr>
+</table>
 
 Each night's island has suns, which send out light, and paper lanterns, which want it.
 
@@ -39,6 +84,19 @@ Saturday; newcomers who arrive late in the week are offered an easier island to 
 
 ## What happens after you lock in
 
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/media/your-lantern.jpg" width="260" alt="Night over the lit island. The player's lantern, labelled You, carries their snoovatar into a sky with other players' lanterns."></td>
+    <td align="center" valign="top" width="33%"><img src="docs/media/tonights-board.jpg" width="260" alt="Tonight's board with snoovatars: u/Dry_Promotion2506 first with 5 pieces in 1:08, then u/mohak2605 and u/SolariaHues."></td>
+    <td align="center" valign="top" width="33%"><img src="docs/media/archipelago.webp" width="260" alt="The result card, then the Archipelago: a night map of earlier islands, each with its medal."></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><b>One sky, shared</b><br><sub>Everyone who lit tonight's island is up there.</sub></td>
+    <td align="center" valign="top"><b>Tonight's board</b><br><sub>Fewest pieces, then fastest, timed by the server.</sub></td>
+    <td align="center" valign="top"><b>The Archipelago</b><br><sub>Every earlier island on one map, to play for practice.</sub></td>
+  </tr>
+</table>
+
 Night falls, the island's lanterns bloom one by one, and your own lantern lifts off, carrying
 your snoovatar (or your initial), and rises into the night. Everyone who lit tonight's island is
 up there with you as a small paper lantern, live, as they solve. Tap one to see who it is.
@@ -58,12 +116,36 @@ Then:
 
 ## Build your own island
 
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/media/builder-build.webp" width="260" alt="The Island Builder: placing a sun, lanterns, rocks and water on a flat grass board, shown sped up."></td>
+    <td align="center" valign="top" width="33%"><img src="docs/media/builder-check.webp" width="260" alt="Check island: the server's solver answers Par 4, 3 mirrors and 1 prism, Tricky."></td>
+    <td align="center" valign="top" width="33%"><img src="docs/media/builder-test.webp" width="260" alt="Testing the island in 3D: the maker places mirrors and a prism until every lantern is lit at par."></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><b>Build</b><br><sub>Suns, lanterns, rocks, trees, water and stone mirrors (sped up).</sub></td>
+    <td align="center" valign="top"><b>Check</b><br><sub>The same exact solver proves it can be lit and sets its par.</sub></td>
+    <td align="center" valign="top"><b>Light it yourself</b><br><sub>In 3D, before it can be published.</sub></td>
+  </tr>
+</table>
+
 After you lock in, **Build an island**: place suns, lanterns, rocks, trees, water and stone
 mirrors on a flat board, name it, pick its world and size. **Check island** runs the same exact
 solver as the daily islands on the server: it proves the island can be lit, sets its par and its
 label, and refuses copies of a daily island. Then you must light it yourself in 3D before
 **Publish** posts it as its own Reddit post, credited to you, with its own board, sky and
 "See others' islands" (your own solve shown first as the creator's board).
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><img src="docs/media/builder-ready.jpg" width="300" alt="Lit with 4, par 4, Tricky. Ready to publish. The Publish button is lit."></td>
+    <td align="center" valign="top" width="50%"><img src="docs/media/community.jpg" width="300" alt="The Archipelago's Community view: this week's islands by votes, each credited to its maker, and more islands, newest first."></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><b>Publish</b><br><sub>Its own Reddit post, credited to its maker.</sub></td>
+    <td align="center" valign="top"><b>The week's islands, by votes</b><br><sub>The best one becomes Sunday's island for everyone.</sub></td>
+  </tr>
+</table>
 
 Every Saturday at 20:00 UTC the best-voted island of the week becomes **Sunday's island for
 everyone**: posted as that day's Lumen, credited to its maker, who earns the **Islandwright**
@@ -78,6 +160,12 @@ unsolved; a published island's card shows the picture its maker's device took at
 uploaded to Reddit's image host. The air over each world has its own life (fireflies at dusk,
 petals, snow, drifting motes, falling leaves), the stars breathe at night, and a soft wind
 passes now and then. With Reduce Motion on, nothing drifts.
+
+On a laptop it plays in Reddit's post window or fullscreen, with a wide layout of its own:
+
+<p align="center">
+  <img src="docs/media/desktop.jpg" width="100%" alt="Lumen fullscreen in a desktop browser on Reddit: the night sky with the player's lantern and others, and the Lamplighter result card.">
+</p>
 
 ## How it uses Reddit
 
