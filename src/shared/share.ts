@@ -4,6 +4,7 @@
  */
 import type { LockInResult } from './api';
 import { COPY } from './config';
+import { formatTime } from './others';
 import type { Medal } from './types';
 
 const MEDAL_NAME: Record<Medal, string> = {
@@ -11,12 +12,6 @@ const MEDAL_NAME: Record<Medal, string> = {
   glow: COPY.medalGlow,
   spark: COPY.medalSpark,
 };
-
-/** Minutes and seconds, as 1:42. */
-export function clock(ms: number): string {
-  const seconds = Math.max(0, Math.floor(ms / 1000));
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-}
 
 /** Two lines with a blank line between, so Reddit keeps them apart. */
 export function shareText(
@@ -40,7 +35,9 @@ export function shareText(
       result.pieces === 1 ? '1 piece' : `${result.pieces} pieces`
     )
     .replace('{par}', String(result.par))
-    .replace('{time}', clock(result.elapsedMs));
+    // The card's and the board's own writing of the time (Dec 4: the reply rounded down and
+    // said 1:07 where the card said 1:08).
+    .replace('{time}', formatTime(result.elapsedMs));
   const medal = MEDAL_NAME[result.medal];
   const second =
     result.streak > 1 && community === undefined

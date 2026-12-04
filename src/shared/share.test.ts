@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { LockInResult } from './api';
+import { COPY } from './config';
+import { dayDetail, formatTime } from './others';
 import {
-  clock,
   commentUrl,
   communityResultsText,
   resultsText,
@@ -48,9 +49,32 @@ describe('shareText', () => {
     ).toBe(true);
   });
 
-  it('formats time as minutes and seconds', () => {
-    expect(clock(0)).toBe('0:00');
-    expect(clock(61_999)).toBe('1:01');
+  it('shows the same time as the result card and the board (Maulik, Dec 4)', () => {
+    // Hoar Shallows: the card and Tonight's board said 1:08, the shared reply said 1:07. One
+    // time, one way of writing it, on every surface: the reply, the card's line, a board row.
+    const times = [0, 499, 500, 59_500, 61_999, 67_600, 102_400, 3_599_500];
+    for (let seed = 1; times.length < 60; seed++)
+      times.push((seed * 7919 * 104_729) % 900_000);
+    for (const elapsedMs of times) {
+      const shown = formatTime(elapsedMs);
+      expect(
+        shareText({ ...result, elapsedMs }, 4, 'ana'),
+        `${elapsedMs} ms`
+      ).toContain(`\u23f1 ${shown}`);
+      expect(
+        dayDetail({
+          rank: 1,
+          username: 'ana',
+          snoovatar: '',
+          pieces: 4,
+          timeMs: elapsedMs,
+        }),
+        `${elapsedMs} ms`
+      ).toContain(shown);
+      expect(COPY.rankLine.replace('{time}', shown)).toContain(shown);
+    }
+    expect(formatTime(67_600)).toBe('1:08');
+    expect(formatTime(61_999)).toBe('1:02');
   });
 });
 
@@ -60,10 +84,10 @@ describe('resultsText', () => {
       'Lumen #12 \u00b7 Moss Steps. Be the first'
     );
     expect(resultsText(12, 'Moss Steps', 1, 0)).toBe(
-      "Results: 1 player lit Moss Steps. Share yours below \u{1F447}"
+      'Results: 1 player lit Moss Steps. Share yours below \u{1F447}'
     );
     expect(resultsText(12, 'Moss Steps', 1284, 231)).toBe(
-      "Results: 1,284 players lit Moss Steps, 231 hit par. Share yours below \u{1F447}"
+      'Results: 1,284 players lit Moss Steps, 231 hit par. Share yours below \u{1F447}'
     );
   });
 });
