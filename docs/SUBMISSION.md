@@ -133,6 +133,18 @@ prism, all lit, Lock in, nightfall, the shared sky, tonight's board. End on phon
 side by side. Record with the trailer (`HANDOFF.md`, submission checklist). A longer full
 walkthrough can be linked from the write-up.
 
+### The example post for judges (decided Dec 4, Maulik)
+
+Devpost's "Link to test post" is **Lumen #14, Sparrow Hearth** (Mon Dec 7, blossom, Gentle, par
+2): copy its URL from r/lumen_game_dev after 05:30 IST on Dec 7. Why: during judging (Dec 9-16)
+every daily post is a past night and plays as practice, so the linked post should be the gentlest
+first visit. On #14 a newcomer gets the tutorial and then the island: no warm-up offer (only
+Thursday to Saturday) and no rule cards (two suns, mirrors only), in the warm blossom world. On a
+Friday the same newcomer meets the tutorial, the warm-up offer and three rule cards first. The
+write-up and the form also say: tonight's island is always the top post of r/lumen_game_dev.
+Signed-out play passed on real Reddit (Dec 4), so the text may say anyone can play; signed out,
+islands play for practice, and signing in ranks you.
+
 ### A note for judges: Lumen is a playtest build (put in the write-up)
 
 The hackathon asks entries to be uploaded and playtested, never published, so Lumen runs as a
