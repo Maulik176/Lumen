@@ -326,8 +326,8 @@ shows on every one (BridgeDit lesson 7). Stills 2100x1400 JPEG; the render scrip
 | # | File | Headline / line | Source |
 |---|---|---|---|
 | 1 | `01-cover-one-sky.gif` (900x600, 2.70 MB, 10 fps) | ONE SKY, SHARED / Lock in, and your lantern rises to join everyone who lit tonight's island | T1 83.8 s, 14 s at 1.6x |
-| 2 | `02-logo.png` | Wordmark on the night sky | `content/brand/png/devpost-thumbnail-1500x1000.png` |
-| 3 | `03-plays-in-the-post.jpg` | PLAYS RIGHT IN THE POST / A new island in your feed every night. Tap to play, signed in or not | T1 12 s (feed), 18 s |
+| 2 | `02-new-island-every-night.jpg` | A NEW ISLAND EVERY NIGHT / Five worlds, from a gentle Monday to a fiendish Saturday. Sunday is the players' pick | Daily card pictures (`src/client/assets/days/`), one per world, stepping up: Mon #14 Sparrow Hearth (blossom, par 2, Gentle), Tue #22 Dune Steps (dune, 3, Gentle), Thu #31 Cedar Well (autumn, 4, Tricky), Fri #39 Lichen Lookout (moss, 5, Tricky), Sat #12 Hush Meeting (snow, 6, Fiendish) |
+| 3 | `03-plays-in-the-post.jpg` | PLAYS RIGHT IN THE POST / A new island in your feed every night, ready with one tap | T1 12 s (feed), 18 s |
 | 4 | `04-bend-the-light.jpg` | BEND THE LIGHT / Tap to place a mirror, tap again to turn it, once more for a prism | T1 42, 68.5, 78 s |
 | 5 | `05-never-alone.jpg` | NEVER ALONE ON THE ISLAND / Others light tonight's island while you play, and you see them arrive | T1 49 s |
 | 6 | `06-night-falls.jpg` | LOCK IN, AND NIGHT FALLS / The lanterns bloom, and yours rises into the sky with your snoovatar | T1 87.5, 91.5 s |
@@ -336,11 +336,18 @@ shows on every one (BridgeDit lesson 7). Stills 2100x1400 JPEG; the render scrip
 | 9 | `09-build-your-own-island.jpg` | BUILD YOUR OWN ISLAND / The solver proves it can be lit. You light it yourself. Then publish | T3a 94, 116, 125 s |
 | 10 | `10-sunday-belongs-to-players.jpg` | SUNDAY BELONGS TO THE PLAYERS / The week's best-voted island becomes everyone's Sunday island, credited to its maker | T1 166 s |
 | 11 | `11-every-past-island.jpg` | EVERY PAST ISLAND, ONE MAP / Play any earlier night for practice. Your medals glow on the map | T1 155 s |
-| 12 | `12-on-any-device.jpg` | ON ANY DEVICE / The same island on the phone and in the browser | T2 40 s, T1 78 s |
+| 12 | `12-proven-solvable.jpg` | EVERY ISLAND IS PROVEN / Each one can be lit, and its par is the true minimum, checked by an exact solver | `npm run report` (median difficulty and par band per weekday, label thresholds 70 and 94) and `npm run report -- --verify` on Dec 4: 90 re-solved, 0 changed, slowest 126 ms (day 68) |
+| 13 | `13-on-any-device.jpg` | ON ANY DEVICE / The same island on the phone and in the browser | T2 40 s, T1 78 s |
 
-Slots 13-15 wait for later takes: SHARE IN THE RESULTS THREAD (a share from Dec 5 on, after
-the v0.0.1.116 fix), two phones under one sky (T6, Sat Dec 5), and Sunday's community island
-post (T4/T3b, Sun Dec 6).
+The logo is not in the gallery: it is the thumbnail's job (a separate field). Slots 14-15 are
+free, and three later takes compete for them, so one of them replaces an item above: SHARE IN
+THE RESULTS THREAD (a share from Dec 5 on, after the v0.0.1.116 fix), two phones under one sky
+(T6, Sat Dec 5, could replace 05 or the cover), and Sunday's community island post (T4/T3b,
+Sun Dec 6, could replace 10). 03 no longer says "signed in or not" and the README no longer
+says "Signed out works too": signed-out play is tested locally but not yet on real Reddit.
+Put them back once Maulik has played a post in a private window. 07 shows Maulik at #1 and
+his brother at #2 (real, but it can read as staged): prefer a later night with a stranger at
+#1 if one comes.
 
 ---
 
