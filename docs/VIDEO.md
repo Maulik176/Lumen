@@ -57,27 +57,27 @@ only** (usable if the re-take fails, with the compromise named). Times are in ru
 | 3 | 0:09–0:20 | **Bend the light.** Tap to place, tap to turn, the prism splits the light into coloured lanterns with their shapes (no prism card) | TAP TO PLACE, TAP TO TURN, then A PRISM SPLITS THE LIGHT / colour is never the only clue | Delightful UX, Polish | **Ready (T1)**; T6 adds Rotate and two prisms | T1 00:26-00:27 (place, turn), 00:38-00:39 (the light bends), 01:03-01:06 (the prism split). Cut 01:06-01:11 (a mirror moved and put back) |
 | 4 | 0:20–0:24 | **All lit.** "All lit · 5 pieces (par 5)", Lock in | ONE ANSWER A NIGHT / fewest pieces, then fastest | Polish | **Ready (T1)** | T1 01:11-01:24 |
 | 5 | 0:24–0:31 | **Night falls.** Lanterns bloom with chimes, your lantern lifts into the shared sky; "u/mohak2605 just lit Hoar Shallows" arrives live | NIGHT FALLS / your lantern joins everyone's | Delightful UX, Reddit-y | **Ready (T1)**; T6 makes the live moment unmistakable | T1 00:47-00:50 (live arrival, a small line and a faint lantern), 01:24-01:38 (night, chimes, the lift, the result card). T6 shows both phones side by side: one locks in, the other's sky receives it |
-| 6 | 0:31–0:37 | **Everyone else.** Tonight's board with snoovatars; See others' islands with "same as u/name (#1)", one island tapped and shown lit; the shared result in the comments | HOW DID THEY LIGHT IT? / see every other answer | Reddit-y | **Board ready (T1); the rest: T5 today** | T1 01:57-02:05 (Tonight's board, 3 real players). See others' islands and Share to comments were skipped in T1: T5 (one minute). u/SolariaHues gave their OK (Dec 4). The all-time board (02:06-02:19, ten strangers): leave out |
+| 6 | 0:31–0:37 | **Everyone else.** Tonight's board with snoovatars; See others' islands with "same as u/name (#1)", one island tapped and shown lit; the shared result in the comments | HOW DID THEY LIGHT IT? / see every other answer | Reddit-y | **Ready (T1 + T5)** | T1 01:57-02:05 (Tonight's board, 3 real players); T5 00:16-00:27 (See others' islands, "same as u/mohak2605 (#2) and 1 other", u/SolariaHues' answer shown lit), 00:31-00:35 (Share), 00:38-00:42 (the pinned results comment and Maulik's reply). u/SolariaHues gave their OK (Dec 4). The all-time board (02:06-02:19, ten strangers): leave out. T5's reply says 1:07, the card 1:08 (reported): never side by side |
 | 7 | 0:37–0:47 | **Build an island.** The Builder: place, Check (the light sweeps the board, par and label), test it in 3D; Publish and the celebration; the new post with "Island by u/name" and its picture | BUILD YOUR OWN ISLAND / the solver proves it, you light it first, then PUBLISH / it becomes a post with your name | Reddit-y, Delightful UX | **Ready to "Ready to publish" (T3a); publish: T3b (Sun)** | T3a 00:22-00:32 (Blossom, size), 00:44-01:30 at 3-4x (placing), 01:30-01:39 (Check: sweep, "Par 4 · 3 mirrors and 1 prism · Tricky"), 01:40-01:55 (3D test, prism split, All lit), 01:58-02:07 (night, "Ready to publish"). T3b adds Publish, the celebration and the post |
 | 8 | 0:47–0:52 | **The community's Sunday.** "Lumen #13 · Island by u/name" in the feed, "chosen by the community" on the result card, the thank-you comment naming every builder | THE BEST ISLAND OF THE WEEK / becomes everyone's Sunday | Reddit-y, Daily Content | **Needs re-take (T4, Sun Dec 6)** | Walkthrough 05:55-06:45 (Lumen #6's thank-you comment): fallback only |
 | 9 | 0:52–0:56 | **Every night on one map.** The Archipelago scrolled, your medals; the Community tab | EVERY PAST ISLAND, ONE MAP | Daily Content | **Ready (T1)** | T1 02:26-02:41 (map), 02:43-02:50 (Community: u/SolariaHues' islands, OK given Dec 4). T4 may add the Sunday pick card |
 | 10 | 0:56–1:00 | **Any device.** Phone and desktop side by side, the same sky; "Lumen · A new island every night · r/lumen_game_dev" | A NEW ISLAND EVERY NIGHT / on any device | Polish | **Ready (T2 + T1)** | T2 00:28-01:01 Fullscreen, crop x 0-3164, y 380-2160; beside it T1's phone sky 01:38-01:56 (same night, same lanterns) |
 
-**In one line (Dec 4, after T1, T2 and T3a):** beats 1-5, 9 and 10 are ready, beat 7 is ready up
-to "Ready to publish" and beat 6 has its board. Left: T5 today (See others' islands and Share,
-one minute), T6 Saturday (two phones, one sky: the shot that makes the shared sky obvious), T4
-and T3b on Sunday. Every beat keeps a fallback.
+**In one line (Dec 4, after T1, T2, T3a and T5):** beats 1-6, 9 and 10 are ready, beat 7 is
+ready up to "Ready to publish". Left: T6 Saturday (two phones, one sky: the shot that makes the
+shared sky obvious), T4 and T3b on Sunday. Every beat keeps a fallback.
 
 ---
 
 ## Re-takes for Maulik: exact clickstreams
 
 **Done Dec 4 (run 8):** T3a (Petal Crossing, build to "Ready to publish"), T1 (#11 Hoar Shallows,
-u/mohak2605 locking in mid-take), T2 (desktop Fullscreen, webcam off). Their clickstreams are in
+u/mohak2605 locking in mid-take), T2 (desktop Fullscreen, webcam off), T5 (See others' islands,
+Share, the comment). Their clickstreams are in
 this file's history (commit c6e4325).
 
-**Still to record:** Fri Dec 4: T5 (any time). Sat Dec 5: T6 (from 05:30 IST, with your
-brother). Sun Dec 6: T4 (from 05:30 IST), then T3b.
+**Still to record:** Sat Dec 5: T6 (from 05:30 IST, with your brother). Sun Dec 6: T4 (from
+05:30 IST), then T3b.
 
 **Before every phone take:** Focus / Do Not Disturb on; the ring switch off silent (the chimes
 matter); Settings → Accessibility → Motion → **Reduce Motion off**; brightness full; the Reddit
@@ -90,7 +90,7 @@ Columns and rows count from 1 at the top left of the island, as on the guide pic
 the far edge on screen, column 1 the left. On an empty tile: 1 tap = "/" mirror, 2 taps = "\"
 mirror, 3 taps = prism.
 
-### T5 · Fri Dec 4, any time · #11, See others' islands and Share · beat 6
+### T5 · Fri Dec 4 · #11, See others' islands and Share · beat 6 · done (run 8)
 
 About one minute, on the iPhone, alone. #11 is already solved, so this starts on the result card.
 

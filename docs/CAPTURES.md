@@ -204,7 +204,7 @@ bubble bottom left: crop every shot, mute the audio).
 | 02:40-02:55 | Desktop modal: the sky and result card; a tap shows "u/SolariaHues" | Beat 10, cropped |
 | 03:00-03:33 | Desktop Fullscreen: sky with 4 lanterns, result card on the right | Beat 10, but the webcam bubble covers the lower left of the sky in every frame: re-record with the camera off |
 
-## Run 8: Dec 4, 2026, re-takes T3a, T1 and T2 (real Reddit, v0.0.1.114)
+## Run 8: Dec 4, 2026, re-takes T3a, T1, T2 and T5 (real Reddit, v0.0.1.114)
 
 Folder: `captures/2026-12-04-phone-video/`. Recorded by Maulik 11:18-11:58 IST, checked frame by
 frame by the video session (1 fps sheets, 2 fps where something moved, full-size stills of every
@@ -256,7 +256,7 @@ locking in mid-take. Sound: taps, and the chimes as the lanterns bloom (01:24-01
 | 02:42 | Community tab loading (an empty panel for 1 s) | Cut |
 | 02:43-02:50 | Community: This week, u/SolariaHues' Wonderland, Glade, Serenity (2 votes each); More islands: Prism Hollow, Sunset, Maulik's Hollow | **Beat 9** (u/SolariaHues: ask) |
 
-Not in the take: See others' islands (clickstream step 12) and Share to comments. T5 records them.
+Not in the take: See others' islands (clickstream step 12) and Share to comments: T5 below.
 
 **T2: `t2-desktop-sky-dec4.mp4`** (1:02, 3324x2160, 60 fps). Webcam off, no Claude window, no
 bookmarks bar. Chrome was not in full screen: its tab strip and address bar (reddit.com/
@@ -269,6 +269,26 @@ r/lumen_game_dev, "Ask Gemini", the profile picture) show at the top of every fr
 | 00:08-00:25 | Desktop size: the sky and the result card in Reddit's window; the cursor rests beside it | Beat 10 spare |
 | 00:26-00:27 | Size menu → Fullscreen | Cut |
 | 00:28-01:01 | **Fullscreen:** the sky (You with Maulik's snoovatar, u/mohak2605's and u/SolariaHues' lanterns, last night's faint ones), the result card on the right; nothing moves but the sky. The cursor is parked in the bottom-right corner; a faint lantern touches the left side of "You" (accepted). Crop **x 0-3164, y 380-2160** (16:9, clear of the browser bar and the cursor) | **Beat 10** |
+
+**T5: `t5-others-share-dec4.mp4`** (0:43, native iPhone, recorded 21:43 IST). #11 after
+solving: See others' islands, Share to comments and the comment on Reddit.
+
+| Time | What | Use |
+|---|---|---|
+| 00:00-00:02 | Reddit home and the side drawer with personal subreddits | **Never use** |
+| 00:03-00:06 | r/lumen_game_dev as a moderator | Don't use |
+| 00:07-00:08 | The solved card: "Lit · 5 pieces (par 5) · #1 tonight · 9", "See tonight's sky", "4 lanterns lit tonight" | Beat 2 spare (the solved card) |
+| 00:10-00:15 | Sky and result card | Spare |
+| 00:16-00:22 | **See others' islands:** "You are among the first tonight. Tap an island to see how it was lit."; "Your island · 5 pieces · 1:08 · same as u/mohak2605 (#2) and 1 other"; "u/SolariaHues · 6 pieces · 15:39" | **Beat 6** |
+| 00:23-00:27 | u/SolariaHues' six pieces shown lit on Maulik's island (a different answer), "All islands" | **Beat 6** |
+| 00:28-00:30 | Back to the result card | Cut |
+| 00:31-00:35 | **Share to comments:** "Posting…", then "Shared · View comment" | **Beat 6** |
+| 00:36-00:37 | The post opens, comments loading | Cut |
+| 00:38-00:42 | **The comments:** the app's pinned "Results: 4 players lit Hoar Shallows, 3 hit par. Share yours below", and Maulik's reply "u/Dry_Promotion2506 · Lumen #11 · four lanterns · 5 pieces (par 5) · 1:07 · Lamplighter · 9-night streak" | **Beat 6** (real Reddit comments) |
+
+Flaw: the reply says 1:07 while the card and board say 1:08 (the share text rounds down, the
+card rounds to the nearest second). Reported to the main session on Dec 4. In the edit, never
+put the card's time and the comment side by side.
 
 ---
 
@@ -288,5 +308,5 @@ Beat-by-beat verdicts and the re-takes that replace these are in `docs/VIDEO.md`
 | 5 (local Sunday stills) | Not for the video | Made-up "u/p0"; replaced by the real Sunday on Dec 6 |
 | 6 (local fixes stills) | References only | Made-up names |
 | 7 (Dec 3, Mac screen recording) | **Phone sky 01:15-01:55: ready (beat 1). Desktop modal 02:38-02:59: ready (beat 10).** Fullscreen: not usable | Maulik accepted the cursor and the lantern by "You" (Dec 3), so the phone sky (crop x 2540-3320, y 430-2010) and the modal (cropped clear of the webcam) pass. Desktop Fullscreen: the webcam bubble sits over the sky in every frame; T2 replaces it |
-| 8 (Dec 4, T3a, T1, T2) | **Ready: beats 1-5, 7 (to "Ready to publish"), 9, 10; beat 6 in part** | Native iPhone recordings and a webcam-free desktop. Cut the first 11-15 s of both phone takes (personal side drawer, moderator view) and the idle stretches. Real strangers' names (u/SolariaHues, the all-time board) need their OK or a blur. See others' islands and Share were skipped (T5) |
+| 8 (Dec 4, T3a, T1, T2, T5) | **Ready: beats 1-6, 7 (to "Ready to publish"), 9, 10** | Native iPhone recordings and a webcam-free desktop. Cut the opening seconds of every phone take (personal side drawer, moderator view) and the idle stretches. u/SolariaHues agreed to appear (Dec 4); the all-time board (ten strangers) stays out. T5's comment shows 1:07 against the card's 1:08 (reported) |
 | Walkthrough, Nov 30 | Fallback only | iPhone Mirroring: the cursor in most stretches, a ~440 px wide phone, the old bunched sky (never use its sky stretches), See others' islands without "(#1)". Crop about x 1190-1630, y 205-960: the earlier crop (y 45-1045) takes in the Claude window's text |
