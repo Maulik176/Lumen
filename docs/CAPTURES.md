@@ -288,7 +288,59 @@ solving: See others' islands, Share to comments and the comment on Reddit.
 
 Flaw: the reply says 1:07 while the card and board say 1:08 (the share text rounds down, the
 card rounds to the nearest second). Reported to the main session on Dec 4. In the edit, never
-put the card's time and the comment side by side.
+put the card's time and the comment side by side. Fixed in v0.0.1.116 (live Dec 4): shares from
+then on show the card's time, so a comment from a later night is safe beside the card.
+
+---
+
+## Made from run 8: README media and the Devpost gallery (Dec 4, video session)
+
+Both are built from the T1, T3a, T2 and T5 takes above. Players shown: Maulik, u/mohak2605 and
+u/SolariaHues (agreed Dec 4); other lanterns carry only an initial. The quiet-night line
+("3 lanterns tonight…") is cropped out of the stills; it flashes past in the moving clips.
+
+**README media, `docs/media/` (committed, public).** Animated WebP at 360 px wide (img2webp
+`-lossy -q 75 -m 4 -kmax 1`; without `-kmax 1` the dark sky turns blocky), stills as JPEG.
+Game crop y 360-2440 (below Reddit's post header).
+
+| File | Source | Size |
+|---|---|---|
+| `hero.jpg` | Banner 2000x1000: wordmark, tagline, three phones (T1 78 s, 91.5 s, 121 s) | 176 KB |
+| `bend-the-light.webp` | T1 62.8 s, 5 s, real speed | 1.05 MB |
+| `night-falls.webp` | T1 83.8 s, 14 s at 1.6x | 1.27 MB |
+| `others.webp` | T5 15.5 s, 12 s at 1.5x | 1.94 MB |
+| `live-arrival.webp` | T1 46.8 s, 4.4 s | 913 KB |
+| `archipelago.webp` | T1 146 s, 15 s at 2x | 1.40 MB |
+| `builder-build.webp` | T3a 43.5 s, 47 s at 6x | 343 KB |
+| `builder-check.webp` | T3a 89.8 s, 5.4 s | 129 KB |
+| `builder-test.webp` | T3a 105.5 s, 13 s at 1.6x (shows Petal Crossing's answer) | 1.48 MB |
+| `feed-card.jpg`, `all-lit.jpg`, `your-lantern.jpg`, `tonights-board.jpg`, `community.jpg`, `builder-ready.jpg`, `desktop.jpg` | T1 12, 78, 91.5, 121, 166 s; T3a 125 s; T2 40 s | 52-88 KB each |
+
+**Devpost gallery, `captures/2026-12-04-devpost-gallery/` (gitignored).** Devpost takes JPG,
+PNG or GIF (no WebP), 5 MB a file, 3:2, up to 15; the thumbnail is a separate field. One
+caption style: a paper panel, Young Serif headline in capitals and one line, on the dusk sky.
+Phones are cropped at y 150-2440, so Reddit's post header (close button, post title, ···)
+shows on every one (BridgeDit lesson 7). Stills 2100x1400 JPEG; the render scripts are in
+`how-made/` beside them (HTML pages shot by `scripts/shoot.mjs` `withPage`).
+
+| # | File | Headline / line | Source |
+|---|---|---|---|
+| 1 | `01-cover-one-sky.gif` (900x600, 2.70 MB, 10 fps) | ONE SKY, SHARED / Lock in, and your lantern rises to join everyone who lit tonight's island | T1 83.8 s, 14 s at 1.6x |
+| 2 | `02-logo.png` | Wordmark on the night sky | `content/brand/png/devpost-thumbnail-1500x1000.png` |
+| 3 | `03-plays-in-the-post.jpg` | PLAYS RIGHT IN THE POST / A new island in your feed every night. Tap to play, signed in or not | T1 12 s (feed), 18 s |
+| 4 | `04-bend-the-light.jpg` | BEND THE LIGHT / Tap to place a mirror, tap again to turn it, once more for a prism | T1 42, 68.5, 78 s |
+| 5 | `05-never-alone.jpg` | NEVER ALONE ON THE ISLAND / Others light tonight's island while you play, and you see them arrive | T1 49 s |
+| 6 | `06-night-falls.jpg` | LOCK IN, AND NIGHT FALLS / The lanterns bloom, and yours rises into the sky with your snoovatar | T1 87.5, 91.5 s |
+| 7 | `07-tonights-board.jpg` | TONIGHT'S BOARD / Fewest pieces, then fastest. Every time is measured by the server | T1 106, 121 s |
+| 8 | `08-how-did-they-light-it.jpg` | HOW DID THEY LIGHT IT? / Every board tonight, and each one lit on the real island | T5 19, 25 s |
+| 9 | `09-build-your-own-island.jpg` | BUILD YOUR OWN ISLAND / The solver proves it can be lit. You light it yourself. Then publish | T3a 94, 116, 125 s |
+| 10 | `10-sunday-belongs-to-players.jpg` | SUNDAY BELONGS TO THE PLAYERS / The week's best-voted island becomes everyone's Sunday island, credited to its maker | T1 166 s |
+| 11 | `11-every-past-island.jpg` | EVERY PAST ISLAND, ONE MAP / Play any earlier night for practice. Your medals glow on the map | T1 155 s |
+| 12 | `12-on-any-device.jpg` | ON ANY DEVICE / The same island on the phone and in the browser | T2 40 s, T1 78 s |
+
+Slots 13-15 wait for later takes: SHARE IN THE RESULTS THREAD (a share from Dec 5 on, after
+the v0.0.1.116 fix), two phones under one sky (T6, Sat Dec 5), and Sunday's community island
+post (T4/T3b, Sun Dec 6).
 
 ---
 
@@ -308,5 +360,5 @@ Beat-by-beat verdicts and the re-takes that replace these are in `docs/VIDEO.md`
 | 5 (local Sunday stills) | Not for the video | Made-up "u/p0"; replaced by the real Sunday on Dec 6 |
 | 6 (local fixes stills) | References only | Made-up names |
 | 7 (Dec 3, Mac screen recording) | **Phone sky 01:15-01:55: ready (beat 1). Desktop modal 02:38-02:59: ready (beat 10).** Fullscreen: not usable | Maulik accepted the cursor and the lantern by "You" (Dec 3), so the phone sky (crop x 2540-3320, y 430-2010) and the modal (cropped clear of the webcam) pass. Desktop Fullscreen: the webcam bubble sits over the sky in every frame; T2 replaces it |
-| 8 (Dec 4, T3a, T1, T2, T5) | **Ready: beats 1-6, 7 (to "Ready to publish"), 9, 10** | Native iPhone recordings and a webcam-free desktop. Cut the opening seconds of every phone take (personal side drawer, moderator view) and the idle stretches. u/SolariaHues agreed to appear (Dec 4); the all-time board (ten strangers) stays out. T5's comment shows 1:07 against the card's 1:08 (reported) |
+| 8 (Dec 4, T3a, T1, T2, T5) | **Ready: beats 1-6, 7 (to "Ready to publish"), 9, 10** | Native iPhone recordings and a webcam-free desktop. Cut the opening seconds of every phone take (personal side drawer, moderator view) and the idle stretches. u/SolariaHues agreed to appear (Dec 4); the all-time board (ten strangers) stays out. T5's comment shows 1:07 against the card's 1:08 (fixed in v0.0.1.116; keep them apart in the edit). README media and the Devpost gallery are made from this run (section above) |
 | Walkthrough, Nov 30 | Fallback only | iPhone Mirroring: the cursor in most stretches, a ~440 px wide phone, the old bunched sky (never use its sky stretches), See others' islands without "(#1)". Crop about x 1190-1630, y 205-960: the earlier crop (y 45-1045) takes in the Claude window's text |
