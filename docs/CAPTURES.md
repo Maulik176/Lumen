@@ -204,9 +204,75 @@ bubble bottom left: crop every shot, mute the audio).
 | 02:40-02:55 | Desktop modal: the sky and result card; a tap shows "u/SolariaHues" | Beat 10, cropped |
 | 03:00-03:33 | Desktop Fullscreen: sky with 4 lanterns, result card on the right | Beat 10, but the webcam bubble covers the lower left of the sky in every frame: re-record with the camera off |
 
+## Run 8: Dec 4, 2026, re-takes T3a, T1 and T2 (real Reddit, v0.0.1.114)
+
+Folder: `captures/2026-12-04-phone-video/`. Recorded by Maulik 11:18-11:58 IST, checked frame by
+frame by the video session (1 fps sheets, 2 fps where something moved, full-size stills of every
+shot named below). The two phone files are native iPhone recordings (1290x2796, 60 fps, HEVC,
+game sound, no voice): sharp at 1080p. Phone crop for the game alone: **x 0-1290, y 360-2440**
+(drops the status bar, the Reddit post header above the game and the vote bar below it).
+
+**T3a: `t3a-petal-crossing-dec4.mp4`** (2:09). The Builder from an empty board to "Ready to
+publish".
+
+| Time | What | Use |
+|---|---|---|
+| 00:00-00:03 | Reddit home and the side drawer, which lists personal subreddits | **Never use** |
+| 00:04-00:11 | r/lumen_game_dev as a moderator (Mod Tools, "Grow your community") | Don't use |
+| 00:12-00:15 | #10 Snow Terrace's result card; Build an island | Spare |
+| 00:16-00:21 | The empty Builder (Dune) | Beat 7 spare |
+| 00:22-00:32 | Island panel: Blossom at 00:25 (the board turns green), size 7, spare mirrors 0 at 00:28, Done | Beat 7 (1-2 s) |
+| 00:33-00:39 | Naming it "Petal Crossing" (keyboard up) | Beat 7 (1 s, or skip) |
+| 00:44-01:30 | Placing: sun 00:46 (its light crosses row 3), trees, water 00:56, rocks 01:00-01:03, lanterns 01:08-01:21 (the blue one cycled through its colours 01:16-01:18, red 01:20). Built in a different order from the guide; pauses between pieces; the Erase tool picked for a moment at 01:12 with no change | Beat 7 at 3-4x speed |
+| 01:30-01:39 | **Check island**: "Checking your island…" with the light sweeping the board, then "Par 4 · 3 mirrors and 1 prism · Tricky" held 7 s | **Beat 7** |
+| 01:40-01:46 | Test in 3D: Blossom's pink dusk, the sun's white light across row 3 | **Beat 7** |
+| 01:47-01:55 | The prism (01:47: white splits into red up, blue down, green right), two mirrors, "All lit · 4 pieces (par 4)" | **Beat 7** |
+| 01:58-02:03 | Lock in, night falls, four lanterns glow (about 4 s) | Beat 7 |
+| 02:04-02:07 | Back in the Builder: "Lit with 4 (par 4) · Tricky. Ready to publish." and the Publish button | **Beat 7** |
+| 02:08 | Control Center (stopping) | Cut |
+
+**T1: `t1-hoar-shallows-dec4.mp4`** (2:51). #11 Hoar Shallows start to finish, u/mohak2605
+locking in mid-take. Sound: taps, and the chimes as the lanterns bloom (01:24-01:28).
+
+| Time | What | Use |
+|---|---|---|
+| 00:00-00:03 | Reddit home (another game's post) and the side drawer with personal subreddits | **Never use** |
+| 00:03-00:09 | r/lumen_game_dev as a moderator | Don't use |
+| 00:09-00:15 | The card "Lumen #11 · Hoar Shallows · Friday · Tricky": its island picture, "Light the lanterns", "1 lantern lit tonight"; still for 6 s. The Mod Tools bar sits above: crop to the post | **Beat 2** |
+| 00:15-00:17 | The tap, a dark second, the island opens | Beat 2 |
+| 00:17-00:26, 00:28-00:37, 00:51-01:02 | Idle (reading the guide) | Cut |
+| 00:26-00:27 | First mirror, tapped twice: "/" then ""; the hint line becomes "A third tap makes a prism" | **Beat 3** |
+| 00:38-00:39 | Second mirror: the white light bends up the board | **Beat 3** |
+| 00:47-00:50 | **Live:** "u/mohak2605 just lit Hoar Shallows" in the hint row, a faint "M" lantern rising above the island | **Beat 5** |
+| 01:03-01:05 | Two mirrors, then the prism at 01:05: white splits into red, green and blue, lanterns light | **Beat 3** (the centrepiece) |
+| 01:06-01:11 | A mirror moved and put back (the green lantern lights, goes out, lights) | Cut |
+| 01:11-01:23 | "All lit · 5 pieces (par 5)", the island reframes above the prompt | **Beat 4** |
+| 01:24-01:30 | Lock in; night falls, the lanterns bloom with chimes; "3 lanterns tonight. The faint ones are last night's." | **Beat 5** |
+| 01:30-01:37 | Your lantern lifts off the glowing island and the camera follows it into the sky: u/mohak2605's "M" lantern, u/SolariaHues' lantern with their snoovatar, last night's faint ones | **Beat 1 (hook) and beat 5** |
+| 01:38-01:56 | Result card under the sky: "Lamplighter · Lit with 5. That is par! · 1:08 · #1 tonight · 9 nights in a row". A faint lantern touches the right side of "You" from about 01:40 (accepted, Dec 3) | Beat 5 end |
+| 01:57-02:05 | Tonight's board: u/Dry_Promotion2506 1:08, u/mohak2605 1:44, u/SolariaHues 6 pieces 15:39 | **Beat 6** (u/SolariaHues: ask) |
+| 02:06-02:19 | All time: ten real players, scrolled 02:14-02:18 | Beat 6 only with permission from all ten, or blur; prefer Tonight |
+| 02:26-02:41 | Explore past islands: the Archipelago scrolled (Snow Terrace, Pine Garden, Drift Steps, Birch Steps, Two Suns, Sorrel Nook, Willow Well, Dew Ford) with medals | **Beat 9** |
+| 02:42 | Community tab loading (an empty panel for 1 s) | Cut |
+| 02:43-02:50 | Community: This week, u/SolariaHues' Wonderland, Glade, Serenity (2 votes each); More islands: Prism Hollow, Sunset, Maulik's Hollow | **Beat 9** (u/SolariaHues: ask) |
+
+Not in the take: See others' islands (clickstream step 12) and Share to comments. T5 records them.
+
+**T2: `t2-desktop-sky-dec4.mp4`** (1:02, 3324x2160, 60 fps). Webcam off, no Claude window, no
+bookmarks bar. Chrome was not in full screen: its tab strip and address bar (reddit.com/
+r/lumen_game_dev, "Ask Gemini", the profile picture) show at the top of every frame; crop them.
+
+| Time | What | Use |
+|---|---|---|
+| 00:00-00:04 | Desktop subreddit as a moderator (mod sidebar), the solved #11 card, "See tonight's sky" clicked | Spare |
+| 00:05-00:07 | The window opens in the Mobile size; size menu | Cut |
+| 00:08-00:25 | Desktop size: the sky and the result card in Reddit's window; the cursor rests beside it | Beat 10 spare |
+| 00:26-00:27 | Size menu → Fullscreen | Cut |
+| 00:28-01:01 | **Fullscreen:** the sky (You with Maulik's snoovatar, u/mohak2605's and u/SolariaHues' lanterns, last night's faint ones), the result card on the right; nothing moves but the sky. The cursor is parked in the bottom-right corner; a faint lantern touches the left side of "You" (accepted). Crop **x 0-3164, y 380-2160** (16:9, clear of the browser bar and the cursor) | **Beat 10** |
+
 ---
 
-## Verdict against the video checklist (Dec 3, video session)
+## Verdict against the video checklist (Dec 3, updated Dec 4, video session)
 
 The checklist is at the top of `docs/VIDEO.md` (no webcam over the game, no Claude window, no
 made-up names, real players, sharp enough for 1080p; the cursor and a lantern by "You" were
@@ -222,4 +288,5 @@ Beat-by-beat verdicts and the re-takes that replace these are in `docs/VIDEO.md`
 | 5 (local Sunday stills) | Not for the video | Made-up "u/p0"; replaced by the real Sunday on Dec 6 |
 | 6 (local fixes stills) | References only | Made-up names |
 | 7 (Dec 3, Mac screen recording) | **Phone sky 01:15-01:55: ready (beat 1). Desktop modal 02:38-02:59: ready (beat 10).** Fullscreen: not usable | Maulik accepted the cursor and the lantern by "You" (Dec 3), so the phone sky (crop x 2540-3320, y 430-2010) and the modal (cropped clear of the webcam) pass. Desktop Fullscreen: the webcam bubble sits over the sky in every frame; T2 replaces it |
+| 8 (Dec 4, T3a, T1, T2) | **Ready: beats 1-5, 7 (to "Ready to publish"), 9, 10; beat 6 in part** | Native iPhone recordings and a webcam-free desktop. Cut the first 11-15 s of both phone takes (personal side drawer, moderator view) and the idle stretches. Real strangers' names (u/SolariaHues, the all-time board) need their OK or a blur. See others' islands and Share were skipped (T5) |
 | Walkthrough, Nov 30 | Fallback only | iPhone Mirroring: the cursor in most stretches, a ~440 px wide phone, the old bunched sky (never use its sky stretches), See others' islands without "(#1)". Crop about x 1190-1630, y 205-960: the earlier crop (y 45-1045) takes in the Claude window's text |

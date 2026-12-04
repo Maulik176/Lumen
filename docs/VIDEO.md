@@ -1,7 +1,7 @@
 # The one-minute video: checklist, storyboard, verdicts and re-takes
 
-Owned by the video session (`local_df8385c1-4de3-4f34-bb71-a41ba51ad966`). Updated Dec 3, 2026.
-Lumen is live on r/lumen_game_dev (v0.0.1.110); Devpost is due Dec 7 (closes Dec 8, 6 pm PT).
+Owned by the video session (`local_df8385c1-4de3-4f34-bb71-a41ba51ad966`). Updated Dec 4, 2026.
+Lumen is live on r/lumen_game_dev (v0.0.1.114); Devpost is due Dec 7 (closes Dec 8, 6 pm PT).
 Maulik's bar, Dec 3: "I don't want any compromises in the video... if BridgeDit can win, why
 can't we." Every frame used is checked against the list below, frame by frame, before it goes in.
 
@@ -44,120 +44,103 @@ can't we." Every frame used is checked against the list below, frame by frame, b
 
 ---
 
-## Storyboard and verdict per beat (Dec 3)
+## Storyboard and verdict per beat (Dec 4)
 
 Verdict words: **Ready** (passes every item), **Needs re-take** (no take passes yet), **Fallback
-only** (usable if the re-take fails, with the compromise named).
+only** (usable if the re-take fails, with the compromise named). Times are in run 8's files
+(`captures/2026-12-04-phone-video/`, indexed in `docs/CAPTURES.md`).
 
-| # | Time | Beat | Caption | Criterion | Verdict | What exists, and its flaws |
+| # | Time | Beat | Caption | Criterion | Verdict | Shot, and what is left |
 |---|---|---|---|---|---|---|
-| 1 | 0:00–0:04 | **Hook.** Your lantern rises into a sky of other players' lanterns | ONE SKY / everyone who lit tonight's island | Reddit-y | **Ready (run 7), T1 may beat it** | Run 7 phone sky 01:15-01:55 (Maulik's Hollow, 7 real players with snoovatars, the spaced layout; the cursor and the lantern by "You" are accepted). Crop x 2540-3320, y 430-2010; mute. T1 adds a sky with the release itself. Run 4 `trailer-phone` (140 lanterns, made-up players): fallback only |
-| 2 | 0:04–0:09 | **In the feed.** Today's card with its own island picture, a thumb taps, the island opens | PLAYS RIGHT IN THE POST / a new island every night | Daily Content | **Needs re-take (T1)** | Walkthrough 00:25-00:40 (Birch Steps): no cursor in the sampled frames, but a 440 px wide phone. **Fallback only.** Run 7 00:35-01:12 (feed scroll): cursor, mirrored. **Fallback only** |
-| 3 | 0:09–0:20 | **Bend the light.** Tap to place, tap to turn, the prism splits the light into coloured lanterns with their shapes (no prism card) | TAP TO PLACE, TAP TO TURN, then A PRISM SPLITS THE LIGHT / colour is never the only clue | Delightful UX, Polish | **Needs re-take (T1)** | Walkthrough 03:45-04:30 (u/SolariaHues' island, a prism split): small, and their island needs their permission. Run 4 `taps-phone-hires`: sharp, no names, old look. **Fallback only** |
-| 4 | 0:20–0:24 | **All lit.** "All lit · 5 pieces (par 5)", Lock in | ONE ANSWER A NIGHT / fewest pieces, then fastest | Polish | **Needs re-take (T1)** | Run 4 `play-phone` 0:10-0:12: no names there, old look. **Fallback only** |
-| 5 | 0:24–0:31 | **Night falls.** Lanterns bloom with chimes, your lantern lifts into the shared sky; "u/mohak2605 just lit Hoar Shallows" arrives live | NIGHT FALLS / your lantern joins everyone's | Delightful UX, Reddit-y | **Needs re-take (T1)** | No real take of a live arrival exists. Run 4 `play-phone` 0:11-0:28: made-up crowd, old look. **Fallback only** |
-| 6 | 0:31–0:37 | **Everyone else.** Tonight's board with snoovatars; See others' islands with "same as u/name (#1)", one island tapped and shown lit | HOW DID THEY LIGHT IT? / see every other answer | Reddit-y | **Needs re-take (T1)** | Walkthrough 01:37-02:50: real players but the cursor in most frames, the older text without "(#1)", small. **Fallback only.** Run 4 `others-phone`: made-up names. **Not usable** |
-| 7 | 0:37–0:47 | **Build an island.** The Builder: place, turn, Check (the light sweeps the board, par and label), test it in 3D; Publish and the celebration; the new post with "Island by u/name" and its picture | BUILD YOUR OWN ISLAND / the solver proves it, you light it first, then PUBLISH / it becomes a post with your name | Reddit-y, Delightful UX | **Needs re-take (T3a, T3b)** | Run 4 `builder-phone`: the whole flow, but "u/islandmaker" shows in the confirm panel (0:39-0:41: cut it) and the look and the publish picture predate Phase 4. **Fallback only** (lessons, Check, test, celebration only) |
-| 8 | 0:47–0:52 | **The community's Sunday.** "Lumen #13 · Island by u/name" in the feed, "chosen by the community" on the result card, the thank-you comment naming every builder | THE BEST ISLAND OF THE WEEK / becomes everyone's Sunday | Reddit-y, Daily Content | **Needs re-take (T4, Sun Dec 6)** | Walkthrough 05:55-06:45 (Lumen #6's real thank-you comment): cursor in some frames, small. **Fallback only.** Run 5 stills: made-up "u/p0". **Not usable** |
-| 9 | 0:52–0:56 | **Every night on one map.** The Archipelago scrolled, your medals; the Community tab | EVERY PAST ISLAND, ONE MAP | Daily Content | **Needs re-take (T1 or T4)** | Walkthrough 05:05-05:35 (Community tab, no cursor in the sampled frames) and 08:35 (map): small, cursor elsewhere in the stretch. **Fallback only** |
-| 10 | 0:56–1:00 | **Any device.** Phone and desktop side by side, the same sky; "Lumen · A new island every night · r/lumen_game_dev" | A NEW ISLAND EVERY NIGHT / on any device | Polish | **Ready (run 7 modal), T2 for Fullscreen** | Run 7 modal 02:38-02:59: the sky and result card, a tap shows "u/SolariaHues"; crop to the modal, clear of the webcam (the cursor is accepted). Run 7 Fullscreen 03:02-03:33: the webcam bubble sits over the lower left of the sky in every frame: **not usable**; T2 replaces it. Run 4 `trailer-desktop`: fallback only |
+| 1 | 0:00–0:04 | **Hook.** Your lantern lifts off the glowing island into a sky of other players' lanterns | ONE SKY / everyone who lit tonight's island | Reddit-y | **Ready (T1)**; T6 may beat it | T1 01:30-01:37: the lantern lifts and the camera follows it up to u/mohak2605's and u/SolariaHues' lanterns. Only 3 lanterns tonight: a fuller real sky on Saturday (T6) would hit harder. Spare: run 7 01:15-01:55 (7 players, mirrored, cursor) |
+| 2 | 0:04–0:09 | **In the feed.** Today's card with its own island picture, a thumb taps, the island opens | PLAYS RIGHT IN THE POST / a new island every night | Daily Content | **Ready (T1)** | T1 00:09-00:17: "Lumen #11 · Hoar Shallows · Friday · Tricky", the card's picture, the tap. Crop to the post (the Mod Tools bar is above it) |
+| 3 | 0:09–0:20 | **Bend the light.** Tap to place, tap to turn, the prism splits the light into coloured lanterns with their shapes (no prism card) | TAP TO PLACE, TAP TO TURN, then A PRISM SPLITS THE LIGHT / colour is never the only clue | Delightful UX, Polish | **Ready (T1)**; T6 adds Rotate and two prisms | T1 00:26-00:27 (place, turn), 00:38-00:39 (the light bends), 01:03-01:06 (the prism split). Cut 01:06-01:11 (a mirror moved and put back) |
+| 4 | 0:20–0:24 | **All lit.** "All lit · 5 pieces (par 5)", Lock in | ONE ANSWER A NIGHT / fewest pieces, then fastest | Polish | **Ready (T1)** | T1 01:11-01:24 |
+| 5 | 0:24–0:31 | **Night falls.** Lanterns bloom with chimes, your lantern lifts into the shared sky; "u/mohak2605 just lit Hoar Shallows" arrives live | NIGHT FALLS / your lantern joins everyone's | Delightful UX, Reddit-y | **Ready (T1)**; T6 makes the live moment unmistakable | T1 00:47-00:50 (live arrival, a small line and a faint lantern), 01:24-01:38 (night, chimes, the lift, the result card). T6 shows both phones side by side: one locks in, the other's sky receives it |
+| 6 | 0:31–0:37 | **Everyone else.** Tonight's board with snoovatars; See others' islands with "same as u/name (#1)", one island tapped and shown lit; the shared result in the comments | HOW DID THEY LIGHT IT? / see every other answer | Reddit-y | **Board ready (T1); the rest: T5 today** | T1 01:57-02:05 (Tonight's board, 3 real players). See others' islands and Share to comments were skipped in T1: T5 (one minute). u/SolariaHues: ask before use. The all-time board (02:06-02:19, ten strangers): leave out |
+| 7 | 0:37–0:47 | **Build an island.** The Builder: place, Check (the light sweeps the board, par and label), test it in 3D; Publish and the celebration; the new post with "Island by u/name" and its picture | BUILD YOUR OWN ISLAND / the solver proves it, you light it first, then PUBLISH / it becomes a post with your name | Reddit-y, Delightful UX | **Ready to "Ready to publish" (T3a); publish: T3b (Sun)** | T3a 00:22-00:32 (Blossom, size), 00:44-01:30 at 3-4x (placing), 01:30-01:39 (Check: sweep, "Par 4 · 3 mirrors and 1 prism · Tricky"), 01:40-01:55 (3D test, prism split, All lit), 01:58-02:07 (night, "Ready to publish"). T3b adds Publish, the celebration and the post |
+| 8 | 0:47–0:52 | **The community's Sunday.** "Lumen #13 · Island by u/name" in the feed, "chosen by the community" on the result card, the thank-you comment naming every builder | THE BEST ISLAND OF THE WEEK / becomes everyone's Sunday | Reddit-y, Daily Content | **Needs re-take (T4, Sun Dec 6)** | Walkthrough 05:55-06:45 (Lumen #6's thank-you comment): fallback only |
+| 9 | 0:52–0:56 | **Every night on one map.** The Archipelago scrolled, your medals; the Community tab | EVERY PAST ISLAND, ONE MAP | Daily Content | **Ready (T1)** | T1 02:26-02:41 (map), 02:43-02:50 (Community: u/SolariaHues' islands, ask). T4 may add the Sunday pick card |
+| 10 | 0:56–1:00 | **Any device.** Phone and desktop side by side, the same sky; "Lumen · A new island every night · r/lumen_game_dev" | A NEW ISLAND EVERY NIGHT / on any device | Polish | **Ready (T2 + T1)** | T2 00:28-01:01 Fullscreen, crop x 0-3164, y 380-2160; beside it T1's phone sky 01:38-01:56 (same night, same lanterns) |
 
-**In one line (Dec 3, after Maulik accepted the cursor and the lantern by "You"):** beats 1 and
-10 are ready from run 7. The rest come from four re-takes: T1 on Fri Dec 4 (beats 1-6 and 9), T2
-the Fullscreen desktop sky (beat 10), T3a and T3b the Builder ("Petal Crossing": build and test on
-Dec 4, publish Sunday after the pick), T4 Sunday Dec 6 (beats 8 and 9). Every beat keeps a
-fallback.
+**In one line (Dec 4, after T1, T2 and T3a):** beats 1-5, 9 and 10 are ready, beat 7 is ready up
+to "Ready to publish" and beat 6 has its board. Left: T5 today (See others' islands and Share,
+one minute), T6 Saturday (two phones, one sky: the shot that makes the shared sky obvious), T4
+and T3b on Sunday. Every beat keeps a fallback.
 
 ---
 
 ## Re-takes for Maulik: exact clickstreams
 
-**Order:** Fri Dec 4: T3a (any time), T1 (evening, with your brother), T2 (right after T1).
-Sun Dec 6: T4 (from 05:30 IST), then T3b.
+**Done Dec 4 (run 8):** T3a (Petal Crossing, build to "Ready to publish"), T1 (#11 Hoar Shallows,
+u/mohak2605 locking in mid-take), T2 (desktop Fullscreen, webcam off). Their clickstreams are in
+this file's history (commit c6e4325).
+
+**Still to record:** Fri Dec 4: T5 (any time). Sat Dec 5: T6 (from 05:30 IST, with your
+brother). Sun Dec 6: T4 (from 05:30 IST), then T3b.
 
 **Before every phone take:** Focus / Do Not Disturb on; the ring switch off silent (the chimes
 matter); Settings → Accessibility → Motion → **Reduce Motion off**; brightness full; the Reddit
-app signed in. Record on the iPhone (Control Center → long-press Screen Recording → Microphone
-off → Start Recording), or through iPhone Mirroring on the Mac with the webcam off and nothing
-over the phone. Tap slowly: about one second between taps. After each take, AirDrop the file to
-the Mac into `captures/2026-12-04-phone-video/` (or `-12-06-`) and tell either session.
+app signed in. Record on the iPhone itself (Control Center → long-press Screen Recording →
+Microphone off → Start Recording): run 8 shows how much sharper that is than iPhone Mirroring.
+Tap slowly: about one second between taps. After each take, AirDrop the file to the Mac (the
+Downloads folder is fine) and tell the video session its name; it files it under `captures/`.
 
 Columns and rows count from 1 at the top left of the island, as on the guide pictures: row 1 is
 the far edge on screen, column 1 the left. On an empty tile: 1 tap = "/" mirror, 2 taps = "\"
 mirror, 3 taps = prism.
 
-### T1 · Fri Dec 4, evening IST · #11 Hoar Shallows · with u/mohak2605 · beats 1-6, 9
+### T5 · Fri Dec 4, any time · #11, See others' islands and Share · beat 6
 
-Answer guide (kept out of the public repo): `captures/2026-12-04-retake-guide/t1-hoar-shallows.png`.
+About one minute, on the iPhone, alone. #11 is already solved, so this starts on the result card.
 
-Before you record (your brother, on his own phone):
-1. He opens r/lumen_game_dev → "Lumen #11 · Hoar Shallows" → **Light the lanterns**, and places
-   the five pieces from the guide.
-2. When "All lit · 5 pieces (par 5)" shows, he does **not** tap Lock in. He waits for your "now".
+1. Reddit app → r/lumen_game_dev → the #11 Hoar Shallows post → **See tonight's sky**. Wait for
+   the result card.
+2. Start the screen recording. Hold 2 s on the sky and the card.
+3. Tap **See others' islands**: hold 3 s on the list (your row says "same as u/mohak2605"; the
+   other rows are other players' boards).
+4. Tap one row that is not yours: their pieces show lit on your island. Hold 3 s.
+5. Tap **All islands** → **Back**.
+6. Tap **Share to comments**: hold 2 s while the button turns into "Shared · View comment". This
+   posts a real reply from your account under the post's "Lumen #11 results" comment (skip 6-7
+   if you would rather not).
+7. Tap **View comment**: the post's comments open at your reply. Hold 4 s, scroll up slowly to
+   the post for 2 s.
+8. Stop the recording.
 
-Recording:
-1. Start the screen recording. Open the Reddit app → r/lumen_game_dev; let today's pinned card
-   ("Lumen #11 · Hoar Shallows · Friday · Tricky") settle on screen. Hold 2 s.
-2. Tap **Light the lanterns**. The island opens: hold 2 s. (If a card appears, tap **Got it**; it
-   is cut.)
-3. Column 3, row 7: tap once ("/"), wait 1 s, tap again (it turns to "\"). Wait 1 s.
-4. Column 2, row 5: tap once. Wait 1 s.
-5. Say or message **"now"** to your brother. He taps **Lock in**. Within about 2 s the line above
-   the island reads "u/mohak2605 just lit Hoar Shallows" for 3 s and his lantern rises faintly:
-   do not tap until it has gone.
-6. Column 1, row 3: tap once. Wait 1 s.
-7. Column 6, row 6: tap once. Wait 1 s.
-8. Column 3, row 6: tap three times, one second apart (the third tap makes the prism and the
-   white light splits into colours). Hold 2 s.
-9. "All lit · 5 pieces (par 5)": hold 1 s, tap **Lock in**.
-10. Do not touch: night falls, the lanterns bloom with chimes, your lantern rises. Keep the sky
-    on screen **30-60 s** after the result card appears (a lantern may drift against "You": that
-    stays, Maulik's final call; the edit picks the cleanest frames).
-11. Tap the time line on the result card (dotted, e.g. "1:42 · #2 tonight") → Tonight's board:
-    hold 3 s → tap **All time**: hold 2 s → tap **Back**.
-12. Tap **See others' islands**: hold 3 s on the list → tap one other island's row (it is shown
-    lit on your island): hold 3 s → **All islands** → **Back**.
-13. Tap **Explore past islands**: hold 2 s → scroll down slowly for 5 s → tap **Community**
-    (top): hold 3 s → tap the back arrow.
-14. Stop the recording.
+### T6 · Sat Dec 5, from 05:30 IST · #12 Hush Meeting · two phones, one sky · beats 1, 3, 5
 
-If your brother cannot join, skip step 5: the take still covers beats 1-4, 6 and 9.
+The shot that shows what no screenshot can: your brother locks in on his phone, and your phone
+receives his lantern live; then you lock in and yours joins his sky. Shown side by side in the
+edit. Answer guide (kept out of the public repo, checked with the game's engine: all four
+lanterns lit): `captures/2026-12-04-retake-guide/t6-hush-meeting.png`. Send it to your brother.
 
-### T2 · Fri Dec 4, right after T1 · the desktop · beat 10
+Optional, and it makes the hook better: ask a few friends to play #12 earlier in the day. Every
+real player adds a lantern to the sky.
 
-1. On the Mac: turn the webcam bubble **off**; close the Claude window and other windows.
-2. Chrome → new window → **Cmd-Shift-B** (hides the bookmarks bar) → reddit.com/r/lumen_game_dev
-   → **Ctrl-Cmd-F** (full screen).
-3. **Cmd-Shift-5** → Record Entire Screen → Options: Microphone **None** → **Record**.
-4. On the Hoar Shallows card (you have solved it), click **See tonight's sky**. In the window's
-   size menu (top right), choose **Desktop**: hold 15 s.
-5. In the same menu choose **Fullscreen**: hold 30 s (the sky on the left, the result card on the
-   right). Do not click anything.
-6. Stop the recording (the stop button in the menu bar).
+Your brother, on his Android (before you start):
+1. Screen recorder: media sound on, microphone off, "show touches" off. Do Not Disturb on.
+2. He opens r/lumen_game_dev → "Lumen #12 · Hush Meeting · Saturday" → **Light the lanterns** and
+   places the six pieces from the guide.
+3. On "All lit · 6 pieces (par 6)" he does **not** tap Lock in. He starts his screen recording
+   and waits for your "now".
 
-### T3a · Fri Dec 4, any time · the Builder, build to test · beat 7
-
-Guides: `captures/2026-12-03-builder-guide/1-build.png` and `2-test.png`.
-
-1. Start the screen recording. On any post you have locked in, tap **Build an island** on the
-   result card.
-2. If the board shows an earlier island, tap **Clear** (bottom bar, labelled since v0.0.1.114)
-   and confirm if asked.
-3. Tap **Island** (top right) → World: **Blossom** (the pink and green circle) → Size: **7** →
-   Spare mirrors: **0** → **Done**.
-4. Tap **Name your island** → type **Petal Crossing** → Done on the keyboard.
-5. Tool **Sun** → column 1, row 3 (it shines right by itself).
-6. Tool **Lantern** → column 6, row 1, then tap it once more (red) → column 7, row 6, then tap it
-   three more times (blue) → column 5, row 7 (white; no more taps).
-7. Tool **Rock** → column 5, row 2 → column 6, row 5.
-8. Tool **Tree** → column 2, row 1 → column 4, row 4 → column 4, row 7.
-9. Tool **Water** → column 3, row 4.
-10. Tap **Check island**: hold on "Checking your island…" and then "Par 4 · Tricky" for 3 s.
-11. Tap **Test your island**. On the 3D island: column 3, row 3, three taps (prism); column 3,
-    row 1, one tap; column 5, row 3, two taps; column 3, row 6, two taps.
-12. "All lit · 4 pieces (par 4)" → **Lock in**. Night falls; the Builder comes back with "Lit
-    with 4 (par 4) · Tricky. Ready to publish.": hold 2 s.
-13. Stop the recording. **Do not tap Publish.**
+You, on the iPhone:
+1. Start the screen recording. Open r/lumen_game_dev; hold 2 s on the #12 card.
+2. Tap **Light the lanterns**: hold 2 s.
+3. Pieces 1 to 4 from the guide, one second between taps.
+4. Say **"now"**. He taps **Lock in** and then does not touch his phone (his night, his lantern
+   rising, his sky). On your phone, "u/mohak2605 just lit Hush Meeting" appears with a faint
+   lantern rising: do not tap until it has gone (about 3 s).
+5. Tap **Rotate** four times, one second apart: the island turns all the way round and stops
+   where it began.
+6. Pieces 5 and 6 (the two prisms, three taps each), one second apart: the white light splits
+   twice. Hold 2 s.
+7. "All lit · 6 pieces (par 6)": hold 1 s, tap **Lock in**. Do not touch for 30 s.
+8. Tell your brother to look: your lantern should appear in his sky within a few seconds. He
+   stops his recording 10 s after it does (if it never appears, tell Claude: that is a bug).
+9. Stop your recording. AirDrop yours; he sends his at full quality (Google Drive or a cable, not
+   WhatsApp, which shrinks it).
 
 ### T4 · Sun Dec 6, from 05:30 IST · #13, the community's Sunday · beats 8, 9
 
@@ -185,16 +168,17 @@ next week's running, so it does not compete with u/SolariaHues' islands.
 
 1. Start the screen recording. On any result card tap **Build an island**: Petal Crossing opens.
 2. If the button says **Check island**, tap it and wait for "Par 4 · Tricky".
-3. Tap **Test your island** → the same four pieces as T3a step 11 → **Lock in** → back to
-   "Ready to publish".
+3. Tap **Test your island** → the four pieces from `2-test.png`, in its order → **Lock in** →
+   back to "Ready to publish".
 4. Tap **Publish**: the panel shows the island's picture, "Petal Crossing", par and "Tricky", and
    "Posts to r/lumen_game_dev as an island by u/Dry_Promotion2506". Hold 2 s → tap **Publish**.
 5. Do not touch: night over the board, the lanterns bloom, a small lantern lifts away (about
    3 s), and the new post opens. Hold 3 s on the post and its picture.
 6. Stop the recording.
 
-**Permissions to ask (Dec 4-5):** u/SolariaHues (their islands in T1's Community tab and T4); any
-player whose name shows on T1's board or lists (or blur); u/ZunkyDev before quoting them.
+**Permissions to ask (Dec 4-5):** u/SolariaHues (their name and lantern in T1's sky and board,
+their islands in T1's Community tab, T5's list and likely T4); u/ZunkyDev before quoting them.
+T1's all-time board (ten strangers) stays out of the video.
 
 **Post titles with the difficulty label** are live (v0.0.1.112, Dec 3): T1's card reads "Lumen #11 ·
 Hoar Shallows · Friday · Tricky", T4's and T3b's posts carry their labels too. Posts made before
@@ -204,6 +188,10 @@ Dec 4 keep their old titles.
 
 ## What the captures are (full index in `docs/CAPTURES.md`)
 
+- **Run 8, Dec 4** (`captures/2026-12-04-phone-video/`: `t1-hoar-shallows-dec4.mp4`,
+  `t3a-petal-crossing-dec4.mp4`, native iPhone, 1290x2796; `t2-desktop-sky-dec4.mp4`, 3324x2160):
+  the main source, see the beat table. Phone crop for the game alone x 0-1290, y 360-2440.
+  **Never use** the first 3 s of either phone file (the side drawer lists personal subreddits).
 - **Run 7, Dec 3** (`captures/2026-12-03-phone-video/lumen-new-records-dec3.mp4`, 3:33, a Mac screen
   recording): fallback only, see beats 1, 2 and 10.
 - **Maulik's walkthrough, Nov 30** (`captures/2026-11-30-phone-video/walkthrough-nov30.mp4`, 14:37,
@@ -254,6 +242,11 @@ Quotes for captions or the write-up (r/Devvit, Nov 26-30; ask before naming the 
   run 7's beats 1 and 10) are unaffected. Before/after: `captures/2026-12-03-icons/before-after.png`.
 - Before any frame goes in: run it against the checklist (cursor, webcam, names, a lantern against
   "You"). Sky shots: step through every frame of the 4 s used.
+- **Sound (Dec 4):** run 8 carries the game's own sound (taps, the bloom chimes at T1
+  01:24-01:28), with silence between. Lay a quiet bed under it (calm, warm, no vocals, licensed
+  for YouTube), ducked under every chime and never louder than the game.
+- **Pace:** run 8 has long pauses while Maulik read the guides; cut them, and speed the Builder's
+  placing (T3a 00:44-01:30) to 3-4x. Keep every light change at real speed.
 - Export 1920x1080, 30 fps, H.264, under 60 s; a 1080x1920 cut for social if wanted.
 - History: the Nov 19-20 recordings `maulik playing the game.mov` and `c1 to c12 test.mp4` were
   never found; `lamp visibility.mp4` shows a webcam bubble (reference only). The busy-night bug
