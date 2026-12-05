@@ -343,6 +343,23 @@ Observation (not a bug): a first-time visitor on a Thursday-Saturday island meet
 the warm-up offer and up to three rule cards before tonight's island. A Monday island has none
 of these after the tutorial, which is why the judges' example post is a Monday (Lumen #14).
 
+**Dec 5, T6 take (Lumen #12), P0, fixed in code:** on a quiet night (under 10 lanterns) last
+night's lanterns are drawn faintly, and a player who had also played last night locked in
+live: their lantern stayed faint, as last night's, in everyone else's sky (one set of names for
+both nights in `skyfield.ts`; tests fed only new names). Now one lantern per player, tonight's
+beats last night's (`skyDraw` in `shared/skyspot.ts`, tested both orders); the returning
+player's bright lantern rises in a spread place while the faint copy fades over 1 s
+(`SKY.retireSeconds`); a "u/name" tag rides a live arrival for 3 s (`SKY.arrivalTagMs`); every
+name tag stays on screen (`tagSpot`, "u/Dry_" was cut); the in-play arrival lantern is 36 px,
+92%, at 0.3 of the width with a warm glow, shown when the gap above the island is at least 76
+px (measured: 87-92 px on a 430x701 phone, under 64 on small ones, which keep the line only).
+Local proof: `captures/2026-12-05-skyfix/` (before: the arrival stays faint; after: bright rise,
+fade, tag). Class audit: no other place merges two nights of players.
+- **H1 (Sunday #13 re-take, both phones):** each brother has the post open when the other locks
+  in: the other's lantern rises bright with "u/name" over it for 3 s, and no faint copy of them
+  stays. While still playing, the small lit lantern rises beside the hint line, clear of the
+  islets. Tap a lantern at the screen's edge: its name stays fully on screen.
+
 ## 2. Fixed in code, never confirmed on a phone
 
 | # | Test | How |

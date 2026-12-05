@@ -11,6 +11,7 @@ import {
   type PublicIsland,
 } from '../../shared/api';
 import type { ArrivalPath } from '../../shared/arrival';
+import { tagSpot } from '../../shared/skyspot';
 import { COPY, OTHERS, SKY, UI, VIEW } from '../../shared/config';
 import type { SkyNote } from '../../shared/skynote';
 import {
@@ -86,8 +87,13 @@ export type Hud = {
   ) => void;
   /** The small "You" label on the player's own lantern; null hides it. */
   you: (spot: { x: number; y: number } | null) => void;
-  /** A tapped lantern's name, shown beside it for a moment. */
+  /** A tapped lantern's name, shown beside it for a moment, always inside the screen. */
   nameTag: (text: string, x: number, y: number) => void;
+  /**
+   * The tag that rides a live arrival's lantern (Dec 5), called every frame like `you`: the
+   * name and where the lantern is now, or null to hide it.
+   */
+  arrivalTag: (text: string, spot: { x: number; y: number } | null) => void;
   hideResult: () => void;
   /**
    * Room the interface is taking at the top, the bottom and (landscape only) the right, in
@@ -464,14 +470,26 @@ export function createHud(
   const perfLine = element('pre', 'perf');
 
   const youLabel = element('span', 'sky-tag sky-you', COPY.you);
-  const nameLabel = element('span', 'sky-tag');
+  const nameLabel = element('span', 'sky-tag sky-name');
+  const arrivalLabel = element('span', 'sky-tag sky-name');
   let nameTimer = 0;
+  let arrivalX = -2;
+  let arrivalY = -2;
+  /** A tag beside a lantern, pulled in so it never leaves the screen (Dec 5: "u/Dry_"). */
+  const placeTag = (label: HTMLElement, x: number, y: number): void => {
+    const at = tagSpot(x, y, label.offsetWidth, label.offsetHeight, {
+      width: root.clientWidth,
+      height: root.clientHeight,
+    });
+    label.style.transform = `translate(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px)`;
+  };
   let youX = -2;
   let youY = -2;
 
   root.append(
     youLabel,
     nameLabel,
+    arrivalLabel,
     top,
     line,
     prompt,
@@ -816,13 +834,26 @@ export function createHud(
 
     nameTag(text, x, y) {
       nameLabel.textContent = text;
-      nameLabel.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      placeTag(nameLabel, x, y);
       nameLabel.classList.add('visible');
       window.clearTimeout(nameTimer);
       nameTimer = window.setTimeout(
         () => nameLabel.classList.remove('visible'),
         SKY.nameMs
       );
+    },
+
+    arrivalTag(text, spot) {
+      // Called every frame: touch the page only when the tag has really moved.
+      const x = spot === null ? -1 : Math.round(spot.x * 2);
+      const y = spot === null ? -1 : Math.round(spot.y * 2);
+      if (x === arrivalX && y === arrivalY && arrivalLabel.textContent === text)
+        return;
+      arrivalX = x;
+      arrivalY = y;
+      if (arrivalLabel.textContent !== text) arrivalLabel.textContent = text;
+      arrivalLabel.classList.toggle('visible', spot !== null);
+      if (spot !== null) placeTag(arrivalLabel, spot.x, spot.y);
     },
 
     perf(text) {

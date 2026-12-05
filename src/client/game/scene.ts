@@ -99,6 +99,13 @@ export type IslandView = {
   ) => { name: string; x: number; y: number; past: boolean } | null;
   /** Where the player's own lantern is on screen right now, or null. The object is reused. */
   youAt: () => { x: number; y: number } | null;
+  /**
+   * Where another player's sky lantern is on screen right now (canvas pixels, like youAt), or
+   * null: for the name tag that rides a live arrival (Dec 5). The object is reused.
+   */
+  skyTagAt: (name: string) => { x: number; y: number } | null;
+  /** Who the sky draws, for scripted checks (?perf=1). */
+  skyList: () => { name: string; faint: boolean; retired: boolean }[];
   /** Back to dusk, for another go. */
   dawn: () => void;
   /**
@@ -260,6 +267,8 @@ export function createIslandView(
   let veil = { from: 1, to: 1, at: 0 };
   let paused = false;
   const you = { x: 0, y: 0 };
+  const tagged = { x: 0, y: 0 };
+  const taggedAt = new Vector2();
   let yawFrom = 0;
   let yawTo = 0;
   let yawAt = -1;
@@ -661,6 +670,15 @@ export function createIslandView(
       you.y = ((1 - hit.y) / 2) * canvas.clientHeight;
       return you;
     },
+
+    skyTagAt(name) {
+      if (!skyField.where(name, camera, taggedAt)) return null;
+      tagged.x = ((taggedAt.x + 1) / 2) * canvas.clientWidth;
+      tagged.y = ((1 - taggedAt.y) / 2) * canvas.clientHeight;
+      return tagged;
+    },
+
+    skyList: () => skyField.list(),
 
     settle() {
       duskAtNightfall = 1;

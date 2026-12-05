@@ -28,6 +28,7 @@ import {
   nameHash,
   quietness,
   skySize,
+  skyDraw,
   skyLook,
   skySpot,
   spreadLook,
@@ -56,8 +57,10 @@ const VERTEX = /* glsl */ `
   attribute float aSeed;
   attribute float aBorn;
   attribute float aFaint;
+  attribute float aGone;
   attribute float aCell;
   uniform float uFaint;
+  uniform float uRetire;
   uniform float uTime;
   uniform float uSize;
   uniform float uNear;
@@ -106,7 +109,10 @@ const VERTEX = /* glsl */ `
     edge = 1.0 - (1.0 - edge) * (1.0 - uQuiet);
     // A lantern that has just arrived is larger for a few seconds.
     float fresh = 1.0 + 0.8 * exp(-max(0.0, uTime - aBorn) * 0.6);
-    vAlpha = edge * mix(uDay, 1.0, uNight) * mix(1.0, uFaint, aFaint);
+    // A faint lantern from last night whose player has just lit tonight's island fades out
+    // while their bright one rises (Dec 5: one lantern per player).
+    float kept = 1.0 - smoothstep(aGone, aGone + uRetire, uTime);
+    vAlpha = edge * mix(uDay, 1.0, uNight) * mix(1.0, uFaint, aFaint) * kept;
     vCell = aCell;
     vec4 seen = modelViewMatrix * vec4(p, 1.0);
     // Nearer lanterns are larger, within limits, so the sky has depth.
@@ -139,6 +145,10 @@ export type SkyField = {
   set: (lanterns: readonly SkyLantern[], past?: boolean) => void;
   /** One more lantern, as it happens. */
   add: (lantern: SkyLantern) => void;
+  /** Where a player's lantern is drawn now, in the camera's view coordinates, or null. */
+  where: (name: string, camera: Camera, out: Vector2) => boolean;
+  /** Who is drawn, for scripted checks (?perf=1): tonight's or last night's, and retired ones. */
+  list: () => { name: string; faint: boolean; retired: boolean }[];
   /** `yaw` is the camera's turn around the island; the field of lanterns turns with it. */
   update: (
     timeMs: number,
@@ -176,6 +186,9 @@ export function createSkyField(
   const seeds = new Float32Array(max);
   const born = new Float32Array(max);
   const faint = new Float32Array(max);
+  // When a slot was retired, in sky time; far in the future while it is shown.
+  const FOREVER = 1e9;
+  const gone = new Float32Array(max).fill(FOREVER);
   const cells = new Float32Array(max);
   for (let slot = 0; slot < max; slot++) cells[slot] = slot;
   const geometry = keeper.keep(new BufferGeometry());
@@ -183,10 +196,12 @@ export function createSkyField(
   const seedAttribute = new BufferAttribute(seeds, 1);
   const bornAttribute = new BufferAttribute(born, 1);
   const faintAttribute = new BufferAttribute(faint, 1);
+  const goneAttribute = new BufferAttribute(gone, 1);
   geometry.setAttribute('position', positionAttribute);
   geometry.setAttribute('aSeed', seedAttribute);
   geometry.setAttribute('aBorn', bornAttribute);
   geometry.setAttribute('aFaint', faintAttribute);
+  geometry.setAttribute('aGone', goneAttribute);
   geometry.setAttribute('aCell', new BufferAttribute(cells, 1));
   geometry.setDrawRange(0, 0);
 
@@ -299,6 +314,7 @@ export function createSkyField(
     uNight: { value: 0 },
     uDay: { value: SKY.dayOpacity },
     uFaint: { value: SKY.lastNightOpacity },
+    uRetire: { value: SKY.retireSeconds },
     uSheet: { value: sheetMap },
     uAloft: { value: 0 },
     uAimY: { value: 0 },
@@ -349,20 +365,48 @@ export function createSkyField(
     count: 0,
   };
   let nowSeconds = 0;
-  const names = new Set<string>();
+  /** Each player's one lantern: the slot that shows them now (Dec 5: never two at once). */
+  const slotOf = new Map<string, number>();
+  /** Slots faded out because their player's lantern was drawn again as tonight's. */
+  const retired = new Uint8Array(max);
+  let retiredCount = 0;
   /** Arrival order among tonight's lanterns, and among last night's (spread places, Nov 30). */
   let tonightCount = 0;
   let pastCount = 0;
 
   const place = (lantern: SkyLantern, fresh: boolean, past = false): void => {
-    // The player's own entry (from /api/sky or the realtime echo) is never drawn here: their
-    // lantern is the big one that rose from the island, labelled "You". (Same rule as
-    // othersInSky in shared/skyspot.ts, which is tested.)
-    if (names.has(lantern.u) || lantern.u === self) return;
-    names.add(lantern.u);
+    // One lantern per player, tonight's before last night's, never the viewer's own (theirs is
+    // the big one that rose from the island). The rule is skyDraw in shared/skyspot.ts, tested.
+    // Dec 5: a player drawn faintly from last night who locked in live stayed faint for
+    // everyone, because one set of names covered both nights.
+    const held = slotOf.get(lantern.u);
+    const action = skyDraw(
+      held === undefined ? undefined : faint[held] === 1 ? 'past' : 'tonight',
+      past,
+      lantern.u === self
+    );
+    if (action === 'skip') return;
     // Past the cap the oldest slot is reused, so the newest lanterns are always the ones shown.
     const slot = total % max;
     total++;
+    // Their faint copy fades out while the bright one rises (unless it is the slot reused).
+    if (action === 'replace' && held !== undefined && held !== slot) {
+      gone[held] = uniforms.uTime.value;
+      retired[held] = 1;
+      retiredCount++;
+      goneAttribute.needsUpdate = true;
+    }
+    // A reused slot forgets whoever it showed before.
+    const before = slotNames[slot];
+    if (before !== undefined && slotOf.get(before) === slot)
+      slotOf.delete(before);
+    if (retired[slot] === 1) {
+      retired[slot] = 0;
+      retiredCount--;
+    }
+    gone[slot] = FOREVER;
+    goneAttribute.needsUpdate = true;
+    slotOf.set(lantern.u, slot);
     // Tonight's first lanterns take spread places in arrival order, so a quiet sky never
     // bunches (Nov 30); last night's faint ones take the places from the far end of the list.
     // Past the list, where a lantern sits comes from the player's name.
@@ -413,7 +457,31 @@ export function createSkyField(
     add(lantern) {
       place(lantern, true);
     },
-    count: () => total,
+    where(name, camera, out) {
+      const slot = slotOf.get(name);
+      if (slot === undefined || !pointAt(slot, spot)) return false;
+      field.updateMatrixWorld();
+      field.localToWorld(spot).project(camera);
+      if (spot.z > 1 || Math.abs(spot.x) > 1 || Math.abs(spot.y) > 1)
+        return false;
+      out.set(spot.x, spot.y);
+      return true;
+    },
+    list() {
+      const shown = Math.min(total, max);
+      const out: { name: string; faint: boolean; retired: boolean }[] = [];
+      for (let slot = 0; slot < shown; slot++) {
+        const name = slotNames[slot];
+        if (name !== undefined)
+          out.push({
+            name,
+            faint: faint[slot] === 1,
+            retired: retired[slot] === 1,
+          });
+      }
+      return out;
+    },
+    count: () => Math.min(total, max) - retiredCount,
     pick(camera, x, y, reach, aspect) {
       field.updateMatrixWorld();
       let best: { name: string; x: number; y: number; past: boolean } | null =
@@ -422,7 +490,7 @@ export function createSkyField(
       const shown = Math.min(total, max);
       for (let slot = 0; slot < shown; slot++) {
         const name = slotNames[slot];
-        if (name === undefined) continue;
+        if (name === undefined || retired[slot] === 1) continue;
         if (!pointAt(slot, spot)) continue;
         field.localToWorld(spot).project(camera);
         if (spot.z > 1 || Math.abs(spot.x) > 1 || Math.abs(spot.y) > 1)
@@ -436,7 +504,8 @@ export function createSkyField(
     },
     update(timeMs, night, calm, pixelRatio, yaw, now) {
       field.rotation.y = yaw;
-      now.count = Math.min(total, max);
+      // Retired copies are not lanterns any more: they do not crowd the sky.
+      now.count = Math.min(total, max) - retiredCount;
       view = now;
       uniforms.uAloft.value = now.aloft;
       uniforms.uAimY.value = now.aimY;

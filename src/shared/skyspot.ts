@@ -163,6 +163,47 @@ export function skySpot(
   };
 }
 
+/** How a lantern already in the sky is drawn: as tonight's (bright) or last night's (faint). */
+export type SkyDrawn = 'tonight' | 'past';
+
+/**
+ * What the sky does with one more lantern (Dec 5, Lumen #12): one lantern per player, and
+ * tonight's always beats last night's. A player already drawn faintly from last night who lights
+ * tonight's island is drawn again as tonight's and their faint copy is retired ('replace');
+ * last night's never displaces tonight's; a repeat changes nothing; the viewer is never drawn
+ * (their own is the big lantern that rose from the island).
+ */
+export function skyDraw(
+  drawn: SkyDrawn | undefined,
+  past: boolean,
+  isViewer: boolean
+): 'add' | 'replace' | 'skip' {
+  if (isViewer) return 'skip';
+  if (drawn === undefined) return 'add';
+  if (drawn === 'past' && !past) return 'replace';
+  return 'skip';
+}
+
+/**
+ * Where a lantern's name tag goes (top left, CSS pixels): beside the lantern, pulled in so it
+ * never leaves the screen (Dec 5: "u/Dry_" was cut off at the right edge).
+ */
+export function tagSpot(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  view: { width: number; height: number }
+): { x: number; y: number } {
+  const edge = SKY.tagEdgePx;
+  const inside = (at: number, size: number, room: number): number =>
+    Math.max(edge, Math.min(at, room - edge - size));
+  return {
+    x: inside(x + SKY.tagOffsetX, width, view.width),
+    y: inside(y - SKY.tagOffsetY, height, view.height),
+  };
+}
+
 /**
  * The lanterns to draw for a viewer: everyone but themselves (their own is the big lantern that
  * rose from their island), each name once.

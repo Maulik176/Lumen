@@ -5,7 +5,10 @@ import {
   arrivalPhase,
   climbAt,
   othersInSky,
+  skyDraw,
   skyFade,
+  tagSpot,
+  type SkyDrawn,
   skyLook,
   skySize,
   skySpot,
@@ -200,5 +203,98 @@ describe('a quiet night is spread out, never bunched (Maulik, Nov 30)', () => {
   it('past the spread places, a lantern keeps its own look from its name', () => {
     const order = SKY.spreadSides.length + 3;
     expect(spreadLook('someone', order)).toEqual(skyLook('someone'));
+  });
+});
+
+/**
+ * Lumen #12, Dec 5 (T6): on a quiet night last night's lanterns are drawn faintly, and a player
+ * who had played last night locked in live: their lantern stayed faint, as last night's, in
+ * everyone else's sky. One lantern per player; tonight's always beats last night's.
+ */
+describe('one lantern per player in the sky, and tonight beats last night (Dec 5)', () => {
+  /** Feeds lanterns through the rule, as the sky does, and returns what is drawn. */
+  const draw = (
+    steps: readonly { names: readonly string[]; past: boolean }[],
+    self: string | null = 'me'
+  ): { drawn: Map<string, SkyDrawn>; retired: string[] } => {
+    const drawn = new Map<string, SkyDrawn>();
+    const retired: string[] = [];
+    for (const step of steps)
+      for (const name of step.names) {
+        const action = skyDraw(drawn.get(name), step.past, name === self);
+        if (action === 'replace') retired.push(name);
+        if (action !== 'skip') drawn.set(name, step.past ? 'past' : 'tonight');
+      }
+    return { drawn, retired };
+  };
+
+  it('a returning player who locks in live is drawn as tonight, and their faint copy is retired', () => {
+    const { drawn, retired } = draw([
+      { names: ['ana'], past: false },
+      { names: ['ben', 'cy'], past: true },
+      { names: ['ben'], past: false },
+    ]);
+    expect(drawn.get('ben')).toBe('tonight');
+    expect(retired).toEqual(['ben']);
+    expect([...drawn.keys()].sort()).toEqual(['ana', 'ben', 'cy']);
+  });
+
+  it('a live repeat of someone already drawn tonight changes nothing', () => {
+    const { drawn, retired } = draw([
+      { names: ['ana', 'ben'], past: false },
+      { names: ['ben'], past: false },
+    ]);
+    expect(drawn.get('ben')).toBe('tonight');
+    expect(retired).toEqual([]);
+  });
+
+  it('last night never overwrites tonight, whichever list comes first', () => {
+    for (const steps of [
+      [
+        { names: ['ana', 'ben'], past: false },
+        { names: ['ben', 'cy'], past: true },
+      ],
+      [
+        { names: ['ben', 'cy'], past: true },
+        { names: ['ana', 'ben'], past: false },
+      ],
+    ]) {
+      const { drawn } = draw(steps);
+      expect(drawn.get('ben')).toBe('tonight');
+      expect(drawn.get('cy')).toBe('past');
+      expect(drawn.size).toBe(3);
+    }
+  });
+
+  it('never draws the viewer, tonight or last night', () => {
+    const { drawn } = draw([
+      { names: ['me', 'ana'], past: true },
+      { names: ['me'], past: false },
+    ]);
+    expect(drawn.has('me')).toBe(false);
+  });
+});
+
+/** "u/Dry_" was cut off at the edge of Mohak's screen (Dec 5): a name tag stays on screen. */
+describe('a lantern name tag stays inside the screen', () => {
+  it('beside the lantern when there is room, pulled in at either edge, never past one', () => {
+    const view = { width: 360, height: 640 };
+    expect(tagSpot(100, 300, 80, 22, view)).toEqual({
+      x: 100 + SKY.tagOffsetX,
+      y: 300 - SKY.tagOffsetY,
+    });
+    for (const x of [-40, 0, 5, 180, 300, 355, 360, 420])
+      for (const width of [40, 120, 200]) {
+        const at = tagSpot(x, 300, width, 22, view);
+        expect(at.x, `${x}, ${width}`).toBeGreaterThanOrEqual(SKY.tagEdgePx);
+        expect(at.x + width, `${x}, ${width}`).toBeLessThanOrEqual(
+          view.width - SKY.tagEdgePx
+        );
+      }
+    for (const y of [-20, 0, 8, 700]) {
+      const at = tagSpot(100, y, 80, 22, view);
+      expect(at.y).toBeGreaterThanOrEqual(SKY.tagEdgePx);
+      expect(at.y + 22).toBeLessThanOrEqual(view.height - SKY.tagEdgePx);
+    }
   });
 });

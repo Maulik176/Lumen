@@ -682,10 +682,20 @@ function mountIsland(
   };
   if (lessons.length > 0) nextLesson();
 
+  /** A live arrival seen in the sky: its name tag rides the new lantern for a while (Dec 5). */
+  let arriving: { name: string; text: string; until: number } | null = null;
+
   /** Another player has just lit tonight's island. */
   const welcome = (lantern: SkyLantern): void => {
     if (disposed) return;
     view.addSky(lantern);
+    // In the sky (after Lock in): "u/name" rides their lantern as it rises.
+    if (state.phase === 'locked' && !paused && lantern.u !== rider.username)
+      arriving = {
+        name: lantern.u,
+        text: COPY.skyName.replace('{name}', lantern.u),
+        until: performance.now() + SKY.arrivalTagMs,
+      };
     // While the island is being played: a quiet line at the top and, with motion allowed, a
     // faint lantern rising through the empty sky above the island.
     if (state.phase === 'locked' || paused) return;
@@ -739,6 +749,11 @@ function mountIsland(
   let youFrame = 0;
   const followYou = (): void => {
     hud.you(view.youAt());
+    if (arriving !== null) {
+      const live = !paused && performance.now() < arriving.until;
+      hud.arrivalTag(arriving.text, live ? view.skyTagAt(arriving.name) : null);
+      if (!live) arriving = null;
+    }
     youFrame = requestAnimationFrame(followYou);
   };
   youFrame = requestAnimationFrame(followYou);
@@ -754,6 +769,10 @@ function mountIsland(
       lumenLockIn: () => void commit(),
       // Stands in for a realtime message: another player has just lit the island.
       lumenArrive: (name: string) => welcome({ u: name, s: 'plain', a: '' }),
+      // Who the sky draws now: tonight's, last night's, and retired copies (Dec 5 checks).
+      lumenSkyNames: () => view.skyList(),
+      // The empty sky an in-play arrival can rise through: under the bars, over the island.
+      lumenArrivalGap: () => ({ top: hud.insets().top, island: view.islandTop() }),
       // Where a tile's centre is on screen, for measuring tap sizes and checking card framing.
       lumenScreen: (x: number, y: number) => view.screenOf(x, y),
       lumenSize: { w: puzzle.width, h: puzzle.height },

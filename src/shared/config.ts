@@ -1653,16 +1653,36 @@ export const SKY = {
    * how far in from the side (share of the width), the space kept clear above and below it, and
    * the least gap that has room for it. Reduced motion: no lantern, the line only.
    */
-  arrivalPx: 22,
-  arrivalOpacity: 0.55,
+  /**
+   * Dec 5 (T6 take): at 22 px and 55% the lantern was a faint outline beside the corner islets
+   * and nobody saw it. Now a lit lantern, clear of the islets; a gap with no room to rise shows
+   * the line only.
+   */
+  arrivalPx: 36,
+  arrivalOpacity: 0.92,
   arrivalMs: 5200,
-  arrivalSide: 0.1,
+  arrivalSide: 0.3,
   arrivalClearPx: 6,
-  arrivalMinGapPx: 64,
+  arrivalMinGapPx: 76,
   /** At most this many such lanterns in the air at once. */
   arrivalMax: 3,
   /** A tapped lantern shows its player's name for this long; a tap counts within this many pixels. */
   nameMs: 2000,
+  /**
+   * A name tag beside a lantern (tapped, or riding a live arrival): this far right of the lantern
+   * and this far above it, and never closer than this to any edge of the screen (Dec 5: "u/Dry_"
+   * was cut off at the edge of a phone).
+   */
+  tagOffsetX: 10,
+  tagOffsetY: 30,
+  tagEdgePx: 8,
+  /** A live arrival in the sky view carries its "u/name" tag for this long (Dec 5). */
+  arrivalTagMs: 3000,
+  /**
+   * When a player from last night locks in live, their faint lantern fades out over this many
+   * seconds of sky time while their bright one rises (Dec 5: one lantern per player).
+   */
+  retireSeconds: 1,
   /**
    * A quiet night: with fewer lanterns than this, last night's are shown too, at this share of
    * full brightness and named "last night" when tapped. Real players only, never invented ones.
