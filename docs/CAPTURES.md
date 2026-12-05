@@ -371,6 +371,34 @@ every frame.
 | 01:44-01:48 | Build an island opens the Builder (signed out, its Check says "Sign in to check and share your island") |
 | 01:50-01:55 | Back to the card |
 
+## Run 10: Dec 5, 2026, T6 "two phones, one sky" (real Reddit, Lumen #12, v0.0.1.116)
+
+**`2026-12-05-phone-video/t6-maulik-iphone-dec5.mp4`** (2:20, iPhone, 1290x2796, 60 fps) and
+**`t6-mohak-android-dec5.mp4`** (2:11, Android, 864x1920, about 25 fps). Mohak's clock is about
+2 s behind Maulik's. **Failed: it found a P0 bug.** A player who also played last night never
+arrives bright in another player's sky. On a quiet night their lantern stays as last night's
+faint one (diagnosis and fix: the main session, brief from the video session, Dec 5). Re-take
+planned for Sunday #13 once the fix is live.
+
+| Phone, time | What |
+|---|---|
+| Maulik 00:00-00:06 | Reddit home and the side drawer: never use |
+| Maulik 00:07-00:12 | The feed card: "Lumen #12 · Hush Meeting · Saturday · Fiendish", "1 lantern lit tonight" |
+| Maulik 00:13-00:27 | The post opens; four mirrors placed |
+| Mohak 00:00-00:30 | His board already solved, "All lit · 6 pieces (par 6)"; Lock in at 00:30 |
+| Maulik 00:32-00:35 | "u/mohak2605 just lit Hush Meeting" (works). The small rising lantern is barely visible beside the top-right rock (flaw) |
+| Mohak 00:31-00:47 | Night, his lantern rises, card "1:57 · #1 tonight · 2 nights in a row". Phone notifications 00:37-00:44: never use |
+| Mohak 00:52-01:06 | Control centre on screen: never use |
+| Maulik 00:35-01:16 | Idle, waiting for the arrival line to clear (cut) |
+| Maulik 01:17-01:20 | Rotate: a full turn of the island |
+| Maulik 01:27-01:33 | Pieces 5 and 6 (two prisms): the white light splits into colours; "All lit · 6 pieces (par 6)" |
+| Maulik 01:46-01:59 | Lock in, night, the lanterns bloom, his lantern rises; "3 lanterns tonight. The faint ones are last night's." |
+| Maulik 01:59-02:19 | Card "1:32 · #1 tonight · 10 nights in a row". Mohak's lantern is faint in his sky (the bug) |
+| Mohak 01:44-02:10 | Maulik's lock-in never arrives: his lantern was already in Mohak's sky as last night's faint one, at the top-right edge. At 01:59.5 Mohak taps it and the tag is cut off at the screen edge (flaw) |
+
+Usable later only as fallback: Maulik 01:17-01:20 (rotate) and 01:27-01:33 (the prisms
+splitting the light) are clean.
+
 ---
 
 ## Verdict against the video checklist (Dec 3, updated Dec 4, video session)
@@ -390,4 +418,5 @@ Beat-by-beat verdicts and the re-takes that replace these are in `docs/VIDEO.md`
 | 6 (local fixes stills) | References only | Made-up names |
 | 7 (Dec 3, Mac screen recording) | **Phone sky 01:15-01:55: ready (beat 1). Desktop modal 02:38-02:59: ready (beat 10).** Fullscreen: not usable | Maulik accepted the cursor and the lantern by "You" (Dec 3), so the phone sky (crop x 2540-3320, y 430-2010) and the modal (cropped clear of the webcam) pass. Desktop Fullscreen: the webcam bubble sits over the sky in every frame; T2 replaces it |
 | 8 (Dec 4, T3a, T1, T2, T5) | **Ready: beats 1-6, 7 (to "Ready to publish"), 9, 10** | Native iPhone recordings and a webcam-free desktop. Cut the opening seconds of every phone take (personal side drawer, moderator view) and the idle stretches. u/SolariaHues agreed to appear (Dec 4); the all-time board (ten strangers) stays out. T5's comment shows 1:07 against the card's 1:08 (fixed in v0.0.1.116; keep them apart in the edit). README media and the Devpost gallery are made from this run (section above) |
+| 10 (Dec 5, T6 two phones) | Not for the sky beat; rotate and prisms as fallback | The sky shot failed on the P0 faint-sky bug (run 10). Re-take on Sunday #13 after the fix is live |
 | Walkthrough, Nov 30 | Fallback only | iPhone Mirroring: the cursor in most stretches, a ~440 px wide phone, the old bunched sky (never use its sky stretches), See others' islands without "(#1)". Crop about x 1190-1630, y 205-960: the earlier crop (y 45-1045) takes in the Claude window's text |
