@@ -6,11 +6,14 @@ Vite). It is an entry for Reddit's Game of the Day hackathon; submission closes 
 ## Where things stand (update at the end of every milestone)
 
 **Start here: Sat Dec 5, 2026 (Opus). Lumen is LIVE on r/lumen_game_dev since Nov 26. Live build
-v0.0.1.118 (tag `release-v0.0.1.118`). `LAUNCH.launched` is true: no dev clock, no clean-up, no
+v0.0.1.120 (tag `release-v0.0.1.120`). `LAUNCH.launched` is true: no dev clock, no clean-up, no
 test posts; every upload is live and goes only through `npm run release -- --yes`, after Maulik
 says "upload". Devpost closes Wed Dec 9, 07:30 IST (Dec 8, 6 pm PT); the plan is to submit Mon
 Dec 7 and keep editing until the deadline.**
-- **Live this week:** v0.0.1.118 (Dec 5): one lantern per player in the sky (`skyDraw` in
+- **Live this week:** v0.0.1.120 (Dec 5): the Sunday pick never locks in the generated
+  island because Reddit failed to give the votes: a run with no winner and unread scores
+  stores nothing ("not settled, will try again"), the half-hourly task retries, and Sunday's
+  post (`final: true`) is the last chance. v0.0.1.118 (Dec 5): one lantern per player in the sky (`skyDraw` in
   `shared/skyspot.ts`): a returning player who locks in live rises bright with a "u/name" tag
   (`SKY.arrivalTagMs`) while their faint copy from last night fades (`SKY.retireSeconds`); name
   tags stay on screen (`tagSpot`); the in-play arrival lantern is a lit 36 px lantern
@@ -27,7 +30,10 @@ Dec 7 and keep editing until the deadline.**
   `docs/SUBMISSION.md` and the final checklist. Only stage your own files: both sessions share
   this checkout.
 - **Pending, in order:**
-  1. **Sun Dec 6:** T6 re-take on #13 with both phones (= phone check H1 in TESTS-TO-RUN 1g:
+  1. **Sun Dec 6:** first read the log line "Sunday pick for day 13" (`npx devvit logs
+     lumen_game_dev lumen-game --since 12h`): only u/SolariaHues' three islands are in the
+     running (Serenity par 6, Glade par 4, Wonderland par 6; one had 3 votes on Dec 5, the
+     others 2); par 6 always clears the difficulty floor (60 from par alone). Then T6 re-take on #13 with both phones (= phone check H1 in TESTS-TO-RUN 1g:
      the other brother's lantern rises bright with "u/name", no faint copy left); T4 (the Sunday
      post); T3b publish Petal Crossing after the pick (test it again first: a passed test lasts
      24 h). The video session cuts the video (under 60 s, YouTube).
