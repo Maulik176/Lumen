@@ -76,6 +76,61 @@ daily levels come from the same editor. Built in two weeks.
 video; "Anonymous User" on every leaderboard entry; plain black caption bars that don't match
 his game.
 
+### The write-ups of all 14 winners (read Dec 5, before drafting Lumen's text)
+
+Read on devpost.com: the four named prizes in full, the ten Honorable Mentions by length and
+headings, plus ModDesk 98 in full. The judges' only public words are BridgeDit's (above); the
+results update names the Helper and Feedback awardees with no comments.
+
+| Project | Prize | Words | Video | Gallery | Headings |
+|---|---|---|---|---|---|
+| BridgeDit! | Best Daily Game | 405 | yes | 5 | Devpost standard; 7 feature sub-headings |
+| Sneakle | Best Use of GameMaker | 263 | no | 2 | Devpost standard |
+| SerpenTiles | Best Mobile Game Play | 322 | no | 11 | Own: Goal, Modes, Rules, Actions, "Reddit-Y" |
+| krawlings | Best Use of User Contributions | 488 | yes | 7 | Devpost standard |
+| Honorable Mentions (10) | $1k each | 66 to 1,621 | 6 of 10 | 0 to 10 | mostly Devpost standard |
+
+**What the text did, each seen in a winner:**
+
+1. **Short.** The four named prizes wrote 263 to 488 words. Length did not decide anything:
+   Honorable Mentions range from 66 to 1,621. About 350 words is right for Lumen.
+2. **A familiar game in the first lines.** Every named winner places itself next to something
+   judges know: Poly Bridge (BridgeDit), Boggle, Squaredle, Bananagrams, Battleship and Wordle
+   (Sneakle), the Chao garden in Sonic Adventure (krawlings), Papers, Please (ModDesk 98).
+   Lumen needs one such line.
+3. **The Reddit features named one by one.** SerpenTiles, the Best Mobile winner, has its own
+   "Reddit-Y" heading listing the daily discovery feed, a leaderboard per daily, sharing as a
+   post or comment with a snapshot, and a creation count in user flair. BridgeDit says it uses
+   Devvit's social features "all without ever leaving Reddit". Lumen has more of these than
+   any of them (shared sky with snoovatars, board, results thread, flair, community islands,
+   Sunday pick, Islandwright): give them their own heading, the "Reddity" criterion's words.
+4. **Daily content said plainly.** Sneakle: a daily puzzle, daily leaderboards, per-player and
+   per-puzzle stats, plus moderator tools (a queue of daily puzzles, editing postData). Lumen's
+   moderator menu (post today's island, exclude from the Sunday pick) earns one line too.
+5. **Player-made content as a story.** BridgeDit's "What we learned": the editor he needed for
+   his own daily levels became the players' feature. krawlings (User Contributions) embeds a
+   level editor and lets players "wave" at each other's pets with a comment. Sneakle's "What's
+   next" was a community puzzle builder, which Lumen already has, with a weekly vote.
+6. **One concrete feat.** BridgeDit: a 3D physics puzzle "in just 2 weeks". krawlings: its own
+   ray tracer in Rust and wasm to make comment GIFs, and Godot export templates shared with
+   other entrants. Lumen's: every one of 90 islands has a par proven minimal by an exact solver,
+   and the same solver checks every player's island before it can be published.
+7. **Honest about limits.** krawlings names an iPhone scrolling bug it could not test;
+   SerpenTiles calls its comment snapshot "buggy" and links the bug. Neither was punished.
+   Lumen's playtest-build note (below) belongs in the same plain tone.
+8. **Mobile and accessibility, said.** SerpenTiles' gallery shows the feed card, discovery,
+   leaderboard and settings, and its text mentions colour-blind-friendly tile sets. Lumen's
+   colour shapes (triangle, circle, square) and Reduce Motion path are worth a sentence.
+9. **Small "Built with" and links.** Three to five tags. "Try it out" is the subreddit, and for
+   krawlings also the app's developers.reddit.com page.
+
+**What not to copy:** feature headings in a mix of capitals and exclamation marks (Lumen's
+voice is calm), and the empty sections ("How we built it: lots of hard work").
+
+**What the winners did not do, that Lumen can:** none put a number on players or community
+content in the text. Lumen has real ones (players on the board, community islands and their
+makers, the first community Sunday). Ask Maulik for them before drafting.
+
 ---
 
 ## Lumen's plan
