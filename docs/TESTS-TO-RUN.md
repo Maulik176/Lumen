@@ -343,7 +343,7 @@ Observation (not a bug): a first-time visitor on a Thursday-Saturday island meet
 the warm-up offer and up to three rule cards before tonight's island. A Monday island has none
 of these after the tutorial, which is why the judges' example post is a Monday (Lumen #14).
 
-**Dec 5, T6 take (Lumen #12), P0, fixed in code:** on a quiet night (under 10 lanterns) last
+**Dec 5, T6 take (Lumen #12), P0, fixed and live in v0.0.1.118:** on a quiet night (under 10 lanterns) last
 night's lanterns are drawn faintly, and a player who had also played last night locked in
 live: their lantern stayed faint, as last night's, in everyone else's sky (one set of names for
 both nights in `skyfield.ts`; tests fed only new names). Now one lantern per player, tonight's

@@ -5,33 +5,61 @@ Vite). It is an entry for Reddit's Game of the Day hackathon; submission closes 
 
 ## Where things stand (update at the end of every milestone)
 
-**Start here: Mon Nov 30, 2026 (Opus). Lumen is LIVE on r/lumen_game_dev since Nov 26
-(launched with Lumen #3; days 1-2 never had posts). Live build v0.0.1.116 (tag
-`release-v0.0.1.116`, Dec 4: the shared reply writes the time like the card and board, one
-formatter; v0.0.1.114 drew the icons as the pieces with a word under every button; v0.0.1.112 put
-the difficulty label in post titles). Dec 4: the video session owns README.md (rebuilt with
-real captures, `docs/media/`) and the Devpost gallery; this session owns the Devpost text. `LAUNCH.launched` is true: no dev clock, no clean-up, no test posts; every
-upload is live and goes only through `npm run release -- --yes`, after Maulik says "upload".**
-Devpost is due Dec 7 (closes Dec 8, 6 pm PT). Real players and builders are in (u/SolariaHues
-has published 3 islands; ~10 on the all-time board; feedback on r/Devvit).
-- **Live since Nov 30 (v0.0.1.110):** the three fixes from his walkthrough (sky
-  lanterns spread on quiet nights, `SKY.spread*`; "same as u/name (#1)", `sameAsRank`; a
-  one-time prism rule card, plus the bottom bar no longer showing through rule cards). Commits
-  00e65d6, 089fa3f, ba9c6a0; 514 tests + 46 scale, types, lint, build, four-seat and Sunday
-  passes all pass (the seat pass parses row text: it needed the "(#N)" form too). Next: phone
-  checks F1-F3 and the How to play / sidebar edit in `docs/TESTS-TO-RUN.md` 1g. Local stills of
-  the fixes: `captures/2026-11-30-fixes/` (CAPTURES.md run 6). GitHub CI failed at random on
-  slow tests (5 s default): `vitest.config.ts` now sets `testTimeout` 30 s for every test.
-- **Dec 3, decided by Maulik:** keep Sunday's difficulty floor (55); leave the phone sky flaw
-  (on quiet nights a lantern can touch the side of "You", TESTS-TO-RUN 1g; the video is cut
-  around it); titles show Gentle/Tricky/Fiendish (live from Lumen #11). Builder take: "Petal
-  Crossing" (guides in `captures/2026-12-03-builder-guide/`, re-takes T1-T4 in `docs/VIDEO.md`).
-- **Dec 3:** no showcase island from Maulik (his call: u/SolariaHues' Wonderland par 6, Glade
-  par 4, Serenity par 6 are in this week's running, 2 votes each). How to play, sidebar and both
-  replies done. Recordings (`docs/VIDEO.md`): sky hook on a lit post (Dec 3), #11 Hoar Shallows
-  start to finish with his brother locking in mid-take (Fri Dec 4; a scheduled reminder fires at
-  18:00 IST), the laptop sky shot, Sunday #13 (Dec 6). Phone checks F1-F3 and E3, E6-E8 still
-  open in `docs/TESTS-TO-RUN.md` 1g.
+**Start here: Sat Dec 5, 2026 (Opus). Lumen is LIVE on r/lumen_game_dev since Nov 26. Live build
+v0.0.1.118 (tag `release-v0.0.1.118`). `LAUNCH.launched` is true: no dev clock, no clean-up, no
+test posts; every upload is live and goes only through `npm run release -- --yes`, after Maulik
+says "upload". Devpost closes Wed Dec 9, 07:30 IST (Dec 8, 6 pm PT); the plan is to submit Mon
+Dec 7 and keep editing until the deadline.**
+- **Live this week:** v0.0.1.118 (Dec 5): one lantern per player in the sky (`skyDraw` in
+  `shared/skyspot.ts`): a returning player who locks in live rises bright with a "u/name" tag
+  (`SKY.arrivalTagMs`) while their faint copy from last night fades (`SKY.retireSeconds`); name
+  tags stay on screen (`tagSpot`); the in-play arrival lantern is a lit 36 px lantern
+  (`SKY.arrival*`). v0.0.1.116: the shared reply writes the time like the card (one
+  `formatTime`). v0.0.1.114: icons drawn as the pieces, a word under every button (game and
+  Builder; the seat pass fails on any control without words). v0.0.1.112: post titles carry
+  Gentle/Tricky/Fiendish (`shared/titles.ts`). v0.0.1.110: quiet skies spread, "same as u/name
+  (#1)", one-time prism card. CI flakes fixed (`testTimeout` 30 s).
+- **Who does what (Maulik, Dec 3-4):** the session "Captures for the 1-minute Lumen video"
+  (`local_df8385c1-4de3-4f34-bb71-a41ba51ad966`) owns recordings, the video, `docs/VIDEO.md`,
+  `docs/CAPTURES.md`, README.md (rebuilt with real captures, `docs/media/`) and the Devpost
+  gallery (13 items, 3:2, in `captures/2026-12-04-devpost-gallery/`). Maulik sends recordings
+  there only. This session owns fixes, the Devpost text, `docs/TESTS-TO-RUN.md`,
+  `docs/SUBMISSION.md` and the final checklist. Only stage your own files: both sessions share
+  this checkout.
+- **Pending, in order:**
+  1. **Sun Dec 6:** T6 re-take on #13 with both phones (= phone check H1 in TESTS-TO-RUN 1g:
+     the other brother's lantern rises bright with "u/name", no faint copy left); T4 (the Sunday
+     post); T3b publish Petal Crossing after the pick (test it again first: a passed test lasts
+     24 h). The video session cuts the video (under 60 s, YouTube).
+  2. **Devpost text (this session; Maulik said "not yet" on Dec 4: ask again).** Name: Lumen.
+     Elevator pitch draft (200 max): "A new island every night: bend the light into every
+     lantern, send your own lantern up into one shared sky, and build islands for everyone to
+     play." About: about 350 words in Devpost's headings, one "What it does" heading per gallery
+     item in the gallery's order, the playtest-build note from SUBMISSION.md, proof (90 islands,
+     every par proven by the exact solver). Built with: devvit, devvit-web, reddit, three.js,
+     typescript, hono, vite, redis, webaudio, vitest. Try it out: r/lumen_game_dev, GitHub, the
+     app listing. Additional info: Best Daily Game; u/Dry_Promotion2506;
+     developers.reddit.com/apps/lumen-game; test post **Lumen #14 Sparrow Hearth** (copy its URL
+     after 05:30 IST Dec 7; why in SUBMISSION.md); ported: No, N/A. Thumbnail:
+     `content/brand/png/devpost-thumbnail-game-1500x1000.png`. Signed-out play passed on real
+     Reddit (Dec 4), so the text may say anyone can play. Ask Maulik for real numbers (players on
+     the all-time board, community islands and builders, busiest night).
+  3. Feedback survey (Feedback Awards, 5 x $200): Claude drafts answers from PLATFORM.md's
+     lessons; Maulik submits.
+  4. Maulik checks r/lumen_game_dev has fewer than 200 members (the rules' limit).
+  5. **Tue Dec 8:** cold judge test (private window, logged out, only the Devpost link), then
+     check the public project page shows the video and every link.
+  6. **After submission, kept pending (Maulik, Dec 5):** overlapping beams (u/Existing-Pea-327):
+     when two colours share a run of tiles, the top one hides the other (7 of 90 par answers, all
+     Friday or Saturday, e.g. #12, and #19 on Sat Dec 12). Maulik wants "a little space
+     indicating two lights": thin parallel lanes, or shift one colour's shape markers half a tile
+     on shared runs (about 2 h; lanes need care at mirror corners). Colours already ride at
+     different heights (`BEAM_HEIGHT` in `beams.ts`), which the camera hides. Reply drafted.
+  7. Phone checks still open in TESTS-TO-RUN 1g: H1, G1 (new icons), F2, F3, E3, E6-E8.
+- **Decisions (Dec 3-5):** keep Sunday's difficulty floor (55); the lantern that can touch "You"
+  on quiet phone skies stays (the video is cut around it); no showcase island from Maulik
+  (u/SolariaHues' Wonderland, Glade and Serenity are in this week's running); judges' example post
+  is #14; the rule-card pile-up for newcomers on Thursday-Saturday stays (judges get #14).
 - **Video:** `docs/VIDEO.md` has the storyboard, which shots used made-up players, and an index
   of Maulik's real walkthrough `captures/2026-11-30-phone-video/walkthrough-nov30.mp4` (crop to
   the phone, mute). Promotion drafts and log: `docs/PROMO.md` (r/GamesOnReddit: 2 posts a week;
