@@ -377,8 +377,8 @@ every frame.
 **`t6-mohak-android-dec5.mp4`** (2:11, Android, 864x1920, about 25 fps). Mohak's clock is about
 2 s behind Maulik's. **Failed: it found a P0 bug.** A player who also played last night never
 arrives bright in another player's sky. On a quiet night their lantern stays as last night's
-faint one (diagnosis and fix: the main session, brief from the video session, Dec 5). Re-take
-planned for Sunday #13 once the fix is live.
+faint one. Fixed in commit 4264d36 (run 11; not live until Maulik's upload). Re-take planned
+for Sunday #13 once the fix is live.
 
 | Phone, time | What |
 |---|---|
@@ -398,6 +398,22 @@ planned for Sunday #13 once the fix is live.
 
 Usable later only as fallback: Maulik 01:17-01:20 (rotate) and 01:27-01:33 (the prisms
 splitting the light) are clean.
+
+## Run 11: Dec 5, 2026, the sky fix, before and after (local stand-in, not Reddit)
+
+The main session's local proof for commit 4264d36: "one lantern per player; a returning player's
+live lantern rises bright". It is in `captures/2026-12-05-skyfix/`. Made-up names (`u/lB1`,
+`u/ab`), so these are proof only, not for the video. The phone check is H1 in
+`docs/TESTS-TO-RUN.md` 1g, done in the T6 re-take on Sunday #13 once the fix is live.
+
+| File | What |
+|---|---|
+| `before-faint-arrival-stays-faint.png` | Three frames, result card up: last night's player arrives live and nothing changes (the run 10 bug) |
+| `after-bright-rises-faint-fades-tag-rides.png` | Four frames: the player's bright lantern rises with "u/lB1" riding it, their faint copy fades out, and the tag goes after about 3 s |
+| `after-inplay-arrival-lantern.png` | The lantern that rises during play is now lit (36 px, warm glow) and clear of the corner islets, under "u/ab just lit Snow Terrace", at 430x701 and 430x932 |
+
+Limit: with less than about 76 px of sky above the island (small phones), the in-play lantern
+is skipped and only the line shows, as before.
 
 ---
 
