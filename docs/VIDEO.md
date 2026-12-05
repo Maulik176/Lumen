@@ -70,7 +70,7 @@ sky obvious), T4 and T3b on Sunday. Every beat keeps a fallback.
 **Dec 5:** T6 on #12 failed on a P0 bug: a player who also played last night stayed faint in
 the other phone's sky (CAPTURES.md run 10). Fixed and live in v0.0.1.118. Each account locks in
 once a night, and T4 also needs Maulik's lock in on #13, so the T6 re-take and T4 become one
-Sunday take (proposed; backup: T6 alone on Mon #14).
+Sunday take (Maulik agreed Dec 5; backup: T6 alone on Mon #14).
 
 ---
 
@@ -150,26 +150,54 @@ You, on the iPhone:
 9. Stop your recording. AirDrop yours; he sends his at full quality (Google Drive or a cable, not
    WhatsApp, which shrinks it).
 
-### T4 · Sun Dec 6, from 05:30 IST · #13, the community's Sunday · beats 8, 9
+### T4 + T6 · Sun Dec 6, from 05:30 IST · #13 · one take, two phones · beats 1, 3, 5, 8, 9
 
-First: ask u/SolariaHues (on Dec 4 or 5) whether their island, name and snoovatar may be in the
-video, since one of theirs is the likely winner. On Sunday morning, look at the pinned post: if it
-is the generated "Sleet Stair" (no community island qualified), stop and tell Claude.
+One take (Maulik, Dec 5): each account locks in once a night, and both shots need Maulik's lock
+in on #13. It also runs phone check H1 (`docs/TESTS-TO-RUN.md` 1g) for the v0.0.1.118 sky fix.
+u/SolariaHues agreed on Dec 4 to appear.
 
+**Maulik must not open #13's game before the take.** The clock starts when the island first
+appears, and the result card would show hours. The feed card alone is fine.
+
+First, look at the pinned post. If it is the generated "Lumen #13 · Sleet Stair" (no community
+island won), still record the take but skip steps 9 to 11. Its answer is in the chat (Dec 5),
+checked with the engine. Answers stay out of this public file.
+
+Your brother, on his Android, before you start:
+1. Do Not Disturb on **before** recording; never open the control centre during the take (on
+   Dec 5 his notifications and control centre were recorded). Screen recorder: media sound on,
+   microphone off, show touches off.
+2. r/lumen_game_dev → the pinned #13 post → **Light the lanterns** → solve it at par → on "All
+   lit" do **not** tap Lock in.
+3. Screenshot his solved board and send it to you: that is your answer.
+4. Start his recording and wait for your "now".
+
+You, on the iPhone:
 1. Start the screen recording. Reddit app → r/lumen_game_dev → the pinned "Lumen #13 · Island by
    u/<name>" card: hold 2 s.
-2. Tap **Light the lanterns** → solve it → "All lit" → **Lock in** → do not touch for 20 s
-   (night, blooms, your lantern rising).
-3. On the result card, hold 3 s on "Island by u/<name>, chosen by the community".
-4. Close the game (X, top left) → scroll down to the comments: the app's thank-you comment naming
-   this week's builders: scroll slowly, hold 4 s on it.
-5. Go back to the feed → open the winning island's own post ("Island by u/<name> · <island>") →
-   its comments → the app's "Chosen as Sunday's island" comment: hold 3 s.
-6. Back to #13 → **See tonight's sky** → **Explore past islands** → **Community**: hold 3 s on
-   the pick card at the top → back arrow.
-7. Stop the recording.
+2. **Light the lanterns**: hold 2 s.
+3. Place every piece but the last, from his screenshot, one second apart.
+4. Say **"now"**. He taps **Lock in**, then does not touch his phone. On yours: "u/mohak2605 just
+   lit <island>" and a small lit lantern rising beside the line. Do not tap for 4 s.
+5. **Rotate** four times, one second apart: a full turn.
+6. The last piece. "All lit": hold 1 s, **Lock in**. Do not touch for 30 s (night, blooms, your
+   lantern rising, the card).
+7. Your brother watches his sky: your lantern rises **bright** with "u/Dry_Promotion2506" over it
+   for 3 s, and no faint copy of you stays. Then he taps a lantern at the screen's edge (its name
+   must stay fully on screen) and stops recording 10 s later.
+8. In your sky: his lantern bright, not faint.
+9. On your result card, hold 3 s on "Island by u/<name>, chosen by the community".
+10. Close the game (X, top left) → scroll to the comments: the thank-you comment naming this
+    week's builders: scroll slowly, hold 4 s.
+11. Back to the feed → the winning island's own post → its comments → "Chosen as Sunday's
+    island": hold 3 s.
+12. Back to #13 → **See tonight's sky** → **Explore past islands** → **Community**: hold 3 s on
+    the pick card → back arrow.
+13. Stop the recording. AirDrop yours; he sends his at full quality (Google Drive or a cable).
 
-### T3b · Sun Dec 6, after T4 · publish Petal Crossing · beat 7
+If his lantern stays faint in your sky, or yours never rises in his: tell Claude (H1 fails).
+
+### T3b · Sun Dec 6, after T4 + T6 · publish Petal Crossing · beat 7
 
 A passing test lasts 24 hours, so it is tested again first. Publishing after the pick puts it in
 next week's running, so it does not compete with u/SolariaHues' islands.
