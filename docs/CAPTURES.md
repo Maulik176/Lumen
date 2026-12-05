@@ -377,8 +377,8 @@ every frame.
 **`t6-mohak-android-dec5.mp4`** (2:11, Android, 864x1920, about 25 fps). Mohak's clock is about
 2 s behind Maulik's. **Failed: it found a P0 bug.** A player who also played last night never
 arrives bright in another player's sky. On a quiet night their lantern stays as last night's
-faint one. Fixed in commit 4264d36 (run 11; not live until Maulik's upload). Re-take planned
-for Sunday #13 once the fix is live.
+faint one. Fixed in commit 4264d36 (run 11), live in v0.0.1.118 (Dec 5). Re-take planned for
+Sunday #13.
 
 | Phone, time | What |
 |---|---|
@@ -404,7 +404,7 @@ splitting the light) are clean.
 The main session's local proof for commit 4264d36: "one lantern per player; a returning player's
 live lantern rises bright". It is in `captures/2026-12-05-skyfix/`. Made-up names (`u/lB1`,
 `u/ab`), so these are proof only, not for the video. The phone check is H1 in
-`docs/TESTS-TO-RUN.md` 1g, done in the T6 re-take on Sunday #13 once the fix is live.
+`docs/TESTS-TO-RUN.md` 1g, done in the T6 re-take on Sunday #13 (the fix is live in v0.0.1.118).
 
 | File | What |
 |---|---|

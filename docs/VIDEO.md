@@ -64,8 +64,13 @@ only** (usable if the re-take fails, with the compromise named). Times are in ru
 | 10 | 0:56–1:00 | **Any device.** Phone and desktop side by side, the same sky; "Lumen · A new island every night · r/lumen_game_dev" | A NEW ISLAND EVERY NIGHT / on any device | Polish | **Ready (T2 + T1)** | T2 00:28-01:01 Fullscreen, crop x 0-3164, y 380-2160; beside it T1's phone sky 01:38-01:56 (same night, same lanterns) |
 
 **In one line (Dec 4, after T1, T2, T3a and T5):** beats 1-6, 9 and 10 are ready, beat 7 is
-ready up to "Ready to publish". Left: T6 Saturday (two phones, one sky: the shot that makes the
-shared sky obvious), T4 and T3b on Sunday. Every beat keeps a fallback.
+ready up to "Ready to publish". Left: T6 (two phones, one sky: the shot that makes the shared
+sky obvious), T4 and T3b on Sunday. Every beat keeps a fallback.
+
+**Dec 5:** T6 on #12 failed on a P0 bug: a player who also played last night stayed faint in
+the other phone's sky (CAPTURES.md run 10). Fixed and live in v0.0.1.118. Each account locks in
+once a night, and T4 also needs Maulik's lock in on #13, so the T6 re-take and T4 become one
+Sunday take (proposed; backup: T6 alone on Mon #14).
 
 ---
 
@@ -76,8 +81,8 @@ u/mohak2605 locking in mid-take), T2 (desktop Fullscreen, webcam off), T5 (See o
 Share, the comment). Their clickstreams are in
 this file's history (commit c6e4325).
 
-**Still to record:** Sat Dec 5: T6 (from 05:30 IST, with your brother). Sun Dec 6: T4 (from
-05:30 IST), then T3b.
+**Still to record:** Sun Dec 6, from 05:30 IST: T6 re-taken inside T4 on #13 (one take, with
+your brother; T6 failed on Dec 5, see run 10), then T3b.
 
 **Before every phone take:** Focus / Do Not Disturb on; the ring switch off silent (the chimes
 matter); Settings → Accessibility → Motion → **Reduce Motion off**; brightness full; the Reddit
@@ -109,6 +114,9 @@ About one minute, on the iPhone, alone. #11 is already solved, so this starts on
 8. Stop the recording.
 
 ### T6 · Sat Dec 5, from 05:30 IST · #12 Hush Meeting · two phones, one sky · beats 1, 3, 5
+
+**Failed Dec 5 (CAPTURES.md run 10); the bug is fixed in v0.0.1.118.** Re-take on Sunday #13
+as part of T4. The #12 clickstream below is kept for the record.
 
 The shot that shows what no screenshot can: your brother locks in on his phone, and your phone
 receives his lantern live; then you lock in and yours joins his sky. Shown side by side in the
