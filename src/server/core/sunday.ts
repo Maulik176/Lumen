@@ -113,6 +113,11 @@ export type PickOptions = {
   /** SUNDAY.pageSize unless given (tests use small pages to cross page edges). */
   pageSize?: number;
   log?: (line: string) => void;
+  /**
+   * Sunday's post is being made: the last chance, so the pick settles now even if some scores
+   * could not be read (the generated island rather than no post).
+   */
+  final?: boolean;
 };
 
 /** A post id as Reddit gives it: always with "t3_". */
@@ -202,6 +207,11 @@ export type Choice = {
   ranked: Candidate[];
   considered: number;
   reasons: string;
+  /**
+   * Islands whose score Reddit did not give this run (Dec 5). With no winner, the pick is not
+   * settled: those islands might have won, so nothing is stored and the next run tries again.
+   */
+  unread: number;
 };
 
 /** Does a published island still pass the check Publish ran, with the same par and pieces? */
@@ -254,6 +264,7 @@ export async function chooseWinner(
       ranked: [],
       considered: 0,
       reasons: 'community off',
+      unread: 0,
     };
   const { records, overflow } = await islandsInWindow(
     store,
@@ -299,6 +310,7 @@ export async function chooseWinner(
     })
   );
   const running: Candidate[] = [];
+  let unread = 0;
   /** Islands with their maker's vote only: in the running when no island reached `minScore`. */
   const quietOnes: Candidate[] = [];
   for (const { record, post, plays, stats } of read) {
@@ -312,6 +324,7 @@ export async function chooseWinner(
     );
     if (post === null) {
       note(reasons, 'score unreadable');
+      unread++;
       continue;
     }
     if (!post.live) {
@@ -360,12 +373,14 @@ export async function chooseWinner(
     ranked: rest,
     considered,
     reasons: describe(reasons),
+    unread,
   };
 }
 
 export type PickReport = {
   day: number;
-  outcome: 'community' | 'generated' | 'kept' | 'frozen' | 'busy';
+  /** `retry`: no winner yet and some scores unread, so nothing stored; the next run picks. */
+  outcome: 'community' | 'generated' | 'kept' | 'frozen' | 'busy' | 'retry';
   pick: SundayPick | null;
   line: string;
 };
@@ -422,6 +437,16 @@ export async function runPick(
     const dev = options.dev === true || existing?.dev === true;
     const window = dev ? { from: 0, to: nowMs + 1 } : pickWindow(day);
     const choice = await chooseWinner(store, reddit, day, window, options);
+    // Until Dec 5 a failed read of the votes stored "generated" for good, and every later run
+    // kept it. Not knowing the votes is not "nothing qualifies": leave no pick, so the
+    // half-hourly task tries again; Sunday's post (`final`) is the last chance and settles for
+    // the generated island if it must.
+    if (choice.winner === null && choice.unread > 0 && options.final !== true) {
+      const line = `Sunday pick for day ${day}: not settled, ${choice.unread} of ${choice.considered} scores unread, will try again (left out: ${choice.reasons})`;
+      log(line);
+      await store.del(KEYS.sundayPick(day));
+      return { day, outcome: 'retry', pick: null, line };
+    }
     const line = pickLine(day, choice);
     log(line);
     const base = {

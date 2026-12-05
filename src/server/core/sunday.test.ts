@@ -350,6 +350,78 @@ describe('safe to run any number of times', () => {
     expect(report?.outcome).toBe('community');
   });
 
+  // Until Dec 5 one failed read of the votes stored "generated" for good, and every later run
+  // kept it, so a Reddit hiccup at 20:00 UTC would cost the community its Sunday. Not knowing the votes
+  // is not "nothing qualifies": the run leaves no pick, the half-hourly task tries again, and
+  // only Sunday's post (the last chance) settles for the generated island.
+  it('votes unreadable: no pick is kept, and the next half-hourly run picks the community island', async () => {
+    const { store, reddit, one } = await ready();
+    const down: PickReddit = {
+      ...reddit,
+      readPosts: async () => {
+        throw new Error('Reddit 503');
+      },
+    };
+    const lines: string[] = [];
+    const first = await ensurePick(store, down, Date.UTC(2026, 10, 28, 20), {
+      ...options,
+      log: (line) => lines.push(line),
+    });
+    expect(first?.outcome).toBe('retry');
+    expect(await readPick(store, SUNDAY_6)).toBeNull();
+    expect(lines.join('\n')).toContain('will try again');
+    const next = await ensurePick(
+      store,
+      reddit,
+      Date.UTC(2026, 10, 28, 20, 30),
+      options
+    );
+    expect(next?.outcome).toBe('community');
+    expect((await readPick(store, SUNDAY_6))?.winner?.postId).toBe(one.postId);
+  });
+
+  it('a few votes unreadable but none of the readable islands qualify: still no pick kept', async () => {
+    const { store, reddit, scores, one } = await ready();
+    const other = await publishFrom(store, 7, maker('bo'), MIDWEEK + HOUR);
+    const half: PickReddit = {
+      ...reddit,
+      readPosts: async (ids, since) => {
+        const all = new Map(await reddit.readPosts(ids, since));
+        all.delete(one.postId);
+        return all;
+      },
+    };
+    scores.set(other.postId, -1);
+    const report = await runPick(
+      store,
+      half,
+      SUNDAY_6,
+      pickTime(SUNDAY_6),
+      options
+    );
+    expect(report.outcome).toBe('retry');
+    expect(await readPick(store, SUNDAY_6)).toBeNull();
+  });
+
+  it("Sunday's post is the last chance: votes still unreadable, the generated island stays", async () => {
+    const { store, reddit } = await ready();
+    const down: PickReddit = {
+      ...reddit,
+      readPosts: async () => {
+        throw new Error('Reddit 503');
+      },
+    };
+    const report = await runPick(
+      store,
+      down,
+      SUNDAY_6,
+      Date.UTC(2026, 10, 29, 0, 0),
+      { ...options, final: true }
+    );
+    expect(report.outcome).toBe('generated');
+    expect((await readPick(store, SUNDAY_6))?.winner).toBeNull();
+  });
+
   it('a pick that failed to comment or flair tries again on the next run', async () => {
     const { store, reddit, comments, flairs } = await ready();
     const failing: PickReddit = {
@@ -439,6 +511,40 @@ describe('once Sunday has its post, nothing changes it', () => {
     expect(
       await withdrawIfPicked(store, reddit, two.index, DAY * 999, options)
     ).toBeNull();
+    expect((await readPick(store, SUNDAY_6))?.winner?.index).toBe(two.index);
+  });
+
+  it('a withdrawal while the votes are unreadable leaves no pick; the half-hourly run picks the next island', async () => {
+    const store = memoryStore();
+    const { reddit, scores } = fakeReddit();
+    const one = await publishFrom(store, 6, maker('ana'), MIDWEEK);
+    const two = await publishFrom(store, 2, maker('ben'), MIDWEEK);
+    scores.set(one.postId, 5).set(two.postId, 4);
+    await runPick(store, reddit, SUNDAY_6, pickTime(SUNDAY_6), options);
+    await setIslandActive(store, one.postId, false);
+    const down: PickReddit = {
+      ...reddit,
+      readPosts: async () => {
+        throw new Error('Reddit 503');
+      },
+    };
+    const report = await withdrawIfPicked(
+      store,
+      down,
+      one.index,
+      pickTime(SUNDAY_6) + HOUR,
+      options
+    );
+    expect(report?.outcome).toBe('retry');
+    // Ana's withdrawn pick is not served while the next one is unknown.
+    expect(await readPick(store, SUNDAY_6)).toBeNull();
+    const next = await ensurePick(
+      store,
+      reddit,
+      pickTime(SUNDAY_6) + 2 * HOUR,
+      options
+    );
+    expect(next?.outcome).toBe('community');
     expect((await readPick(store, SUNDAY_6))?.winner?.index).toBe(two.index);
   });
 });

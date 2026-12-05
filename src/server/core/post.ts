@@ -197,9 +197,11 @@ export async function ensureDailyPost(
   // Sunday: the last chance for its pick if every Saturday run was missed. Never holds up the
   // post: a pick that fails leaves the generated island.
   if (isSunday(day) && COMMUNITY.enabled)
-    await runPick(store, pickReddit(), day, nowMs(), pickOptions()).catch(
-      (error: unknown) =>
-        console.error(`Sunday pick before the post failed: ${String(error)}`)
+    await runPick(store, pickReddit(), day, nowMs(), {
+      ...pickOptions(),
+      final: true,
+    }).catch((error: unknown) =>
+      console.error(`Sunday pick before the post failed: ${String(error)}`)
     );
   const postId = await createIslandPost(day);
   await store.set(KEYS.postForDay(day), postId);
