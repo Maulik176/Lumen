@@ -462,6 +462,32 @@ No notifications show in either take after 00:07.
 only at the half-hourly task. Maulik locked in about 40 s after his brother, so the comment kept
 "1 player" while the card said "2 lanterns". Never show the two side by side.
 
+## Run 13: Dec 6, 2026, T3b: publishing Petal Crossing (real Reddit, iPhone, v0.0.1.120)
+
+**`2026-12-06-phone-video/t3b-petal-crossing-dec6.mp4`** (1:19, iPhone, 1290x2796, 60 fps).
+
+- Petal Crossing is now a real post on r/lumen_game_dev (t3_1ye18y5, Dec 6 10:08 IST).
+- **Found a P1 (Maulik):** the new post's card shows the fallback drawing (flat tiles), not the
+  3D picture.
+- An iPhone publish sends no picture. The app logs show every uploaded picture was WebP from
+  another device; Safari on the iPhone can only make JPEG, and no JPEG has been sent since the
+  Nov 27 size limits.
+- The diagnosis went to the main session (Dec 6).
+
+| Time | What |
+|---|---|
+| 00:00-00:08 | Reddit home, the side drawer, the moderator's panel: never use |
+| 00:09-00:13 | The #13 Glade card, then his #13 result card under the sky |
+| 00:15-00:22 | The Builder: "Island Builder · Petal Crossing", "Par 4 · 3 mirrors and 1 prism · Tricky", Test your island |
+| 00:23-00:35 | The 3D test: the prism splits the light, three mirrors, "All lit · 4 pieces (par 4)" at 00:35 |
+| 00:42-00:46 | Lock in, night over the test board, the lanterns glow |
+| 00:47-00:51 | Back in the Builder: "Lit with 4 (par 4) · Tricky. Ready to publish." |
+| 00:52-00:58 | **The confirm panel:** the island, "Petal Crossing", "Posts to r/lumen_game_dev as an island by u/Dry_Promotion2506" |
+| 00:59-01:01 | Publishing... |
+| 01:02-01:05 | **The celebration:** "Your island is up.", night over the board, lanterns bloom, sparks rise, "Published" |
+| 01:06-01:07 | The subreddit and a loading screen as Reddit moves to the new post (cut) |
+| 01:08-01:18 | The new post: "Island by u/Dry_Promotion2506 · Petal Crossing · Tricky", his flair, the card with the fallback drawing (the P1), "Par 4 · Tricky · 3 lanterns", "Be the first to light it" |
+
 ---
 
 ## Verdict against the video checklist (Dec 3, updated Dec 4, video session)
@@ -483,4 +509,5 @@ Beat-by-beat verdicts and the re-takes that replace these are in `docs/VIDEO.md`
 | 8 (Dec 4, T3a, T1, T2, T5) | **Ready: beats 1-6, 7 (to "Ready to publish"), 9, 10** | Native iPhone recordings and a webcam-free desktop. Cut the opening seconds of every phone take (personal side drawer, moderator view) and the idle stretches. u/SolariaHues agreed to appear (Dec 4); the all-time board (ten strangers) stays out. T5's comment shows 1:07 against the card's 1:08 (fixed in v0.0.1.116; keep them apart in the edit). README media and the Devpost gallery are made from this run (section above) |
 | 10 (Dec 5, T6 two phones) | Not for the sky beat; rotate and prisms as fallback | The sky shot failed on the P0 faint-sky bug (run 10). Re-taken on Sunday #13 (run 12) |
 | 12 (Dec 6, T4 + T6 on #13) | **Ready: beats 5 (two phones), 8 (the community's Sunday), 9 (the Community view)**; beat 3 as a spare | Maulik keeps it despite the "D" seal (P2, small on screen). Crop the opening 7 s, the status bars and the stale results count. u/Historical_Air9079 may be shown (Maulik, Dec 6) |
+| 13 (Dec 6, T3b publish) | **Ready: the confirm panel and the celebration (beat 7).** The new post only if the picture can't be fixed in time | The post's card shows the fallback drawing, not the 3D picture (P1, sent to the main session). Cut 00:00-00:08 and 01:06-01:07 |
 | Walkthrough, Nov 30 | Fallback only | iPhone Mirroring: the cursor in most stretches, a ~440 px wide phone, the old bunched sky (never use its sky stretches), See others' islands without "(#1)". Crop about x 1190-1630, y 205-960: the earlier crop (y 45-1045) takes in the Claude window's text |
