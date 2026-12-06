@@ -498,7 +498,12 @@ only at the half-hourly task. Maulik locked in about 40 s after his brother, so 
 with game sound only (taps, the "All lit" chord, night and chimes, the celebration; no voice and
 no room noise).
 
-- Orchard Dusk is now a real post on r/lumen_game_dev: t3_1ye27m6, Dec 6 11:01 IST.
+- The island is now a real post on r/lumen_game_dev (t3_1ye27m6, Dec 6 11:01 IST), community
+  island 1000013.
+- **Typo (found by the main session, Dec 6; this session missed it at contact-sheet size):** the
+  name was typed **"Orchad Dusk"** (no second r). It shows in the Builder's name field in every
+  Builder frame, with iOS's red spelling dots under it, on the confirm panel, in the post title
+  and as the card's big title. A Reddit post title can't be edited.
 - **The card picture fix works.** The app log shows "Publish picture: form 1 of 2 (jpeg, 21231
   chars) uploaded" at 11:01:49, one second before the post. The new post's card shows the real 3D
   island.
@@ -565,5 +570,5 @@ Beat-by-beat verdicts and the re-takes that replace these are in `docs/VIDEO.md`
 | 10 (Dec 5, T6 two phones) | Not for the sky beat; rotate and prisms as fallback | The sky shot failed on the P0 faint-sky bug (run 10). Re-taken on Sunday #13 (run 12) |
 | 12 (Dec 6, T4 + T6 on #13) | **Ready: beats 5 (two phones), 8 (the community's Sunday), 9 (the Community view)**; beat 3 as a spare | Maulik keeps it despite the "D" seal (P2, small on screen). Crop the opening 7 s, the status bars and the stale results count. u/Historical_Air9079 may be shown (Maulik, Dec 6) |
 | 13 (Dec 6, T3b publish) | Spare for beat 7 (T7 replaces it) | The post's card shows the fallback drawing, not the 3D picture (P1, fixed in v0.0.1.124). Cut 00:00-00:08 and 01:06-01:07 |
-| 14 (Dec 6, T7 Orchard Dusk) | **Ready: beat 7 in full**, from placing to the new post with its 3D picture | Every frame from 00:11 to 01:54 passes the checklist. Cut 00:00-00:07 (personal) and 01:43-01:45 (loading); crop the status bar on the post |
+| 14 (Dec 6, T7, "Orchad Dusk") | **Beat 7 in full except the name:** placing to the new post with its 3D picture | The island name is misspelt "Orchad Dusk" in every Builder frame and on the post and card. Keep or re-take is Maulik's call. Otherwise every frame from 00:11 to 01:54 passes the checklist. Cut 00:00-00:07 (personal) and 01:43-01:45 (loading); crop the status bar on the post |
 | Walkthrough, Nov 30 | Fallback only | iPhone Mirroring: the cursor in most stretches, a ~440 px wide phone, the old bunched sky (never use its sky stretches), See others' islands without "(#1)". Crop about x 1190-1630, y 205-960: the earlier crop (y 45-1045) takes in the Claude window's text |
