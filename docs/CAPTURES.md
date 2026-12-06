@@ -492,6 +492,57 @@ only at the half-hourly task. Maulik locked in about 40 s after his brother, so 
 | 01:06-01:07 | The subreddit and a loading screen as Reddit moves to the new post (cut) |
 | 01:08-01:18 | The new post: "Island by u/Dry_Promotion2506 · Petal Crossing · Tricky", his flair, the card with the fallback drawing (the P1), "Par 4 · Tricky · 3 lanterns", "Be the first to light it" |
 
+## Run 14: Dec 6, 2026, T7: Orchard Dusk built and published from the iPhone (real Reddit, v0.0.1.124)
+
+**`2026-12-06-phone-video/t7-orchard-dusk-dec6.mov`**: 1:55 on the iPhone, 1290x2796, 60 fps,
+with game sound only (taps, the "All lit" chord, night and chimes, the celebration; no voice and
+no room noise).
+
+- Orchard Dusk is now a real post on r/lumen_game_dev: t3_1ye27m6, Dec 6 11:01 IST.
+- **The card picture fix works.** The app log shows "Publish picture: form 1 of 2 (jpeg, 21231
+  chars) uploaded" at 11:01:49, one second before the post. The new post's card shows the real 3D
+  island.
+- One change from the guide: an extra rock at the bottom-left corner (col 1, row 7, at 00:36).
+  It is harmless: the check still says par 3, Gentle.
+
+| Time | What |
+|---|---|
+| 00:00-00:07 | Reddit home, the side drawer, the moderator's panel: never use |
+| 00:07-00:10 | The #13 Glade card, then his #13 result card |
+| 00:11-00:24 | The Builder opens. Island panel: Blossom, size 7, spare 1, the name "Orchard Dusk" typed |
+| 00:28-00:57 | **Placing:** the sun (its light runs across at once), the rocks, water, trees, then lanterns red, green and blue, each tapped to its colour. The pace is slow: speed it up 3-4x |
+| 01:05-01:10 | **Check:** "Checking your island...", then "Par 3 · 3 mirrors and 1 prism · Gentle" |
+| 01:11-01:19 | **The 3D test:** the prism splits the light, a mirror turns each colour, and "All lit · 3 pieces (par 3)" shows at 01:19 |
+| 01:23-01:27 | Lock in, night over the test board, the lanterns glow |
+| 01:28-01:32 | Back in the Builder: "Lit with 3 (par 3) · Gentle. Ready to publish." |
+| 01:33-01:36 | **The confirm panel:** the island, "Orchard Dusk", "Posts to r/lumen_game_dev as an island by u/Dry_Promotion2506" |
+| 01:37-01:38 | Publishing... |
+| 01:39-01:42 | **The celebration:** "Your island is up.", night over the board, lanterns bloom, sparks rise, "Published" |
+| 01:43-01:45 | The subreddit, a loading screen, then the card's blank first frame: cut |
+| 01:46-01:51 | **The new post:** "Island by u/Dry_Promotion2506 · Orchard Dusk · Gentle", his flair, **the card with its 3D picture**, "Par 3 · Gentle · 3 lanterns", "Light the lanterns", "Be the first to light it". Crop off the status bar |
+| 01:52-01:54 | The pinned results comment: "Results for Orchard Dusk by u/Dry_Promotion2506. Be the first to light it, then share yours below" |
+
+## Android footage in HD (Dec 6, video session)
+
+`t6t4-mohak-android-dec6.mp4` (run 12) is 864x1920, about 24 fps, H.264 at 4.4 Mb/s.
+
+- **Resolution is not the problem.** In a 1080p frame a portrait phone is at most 1080 px tall,
+  so this footage is scaled down. In a 4K frame it is scaled up only 1.125x.
+- **The real weak points:**
+  - 24 fps, beside the iPhone's 60: the rising lantern would step.
+  - Faint compression blocks in the dark purple sky.
+  - Text a little softer than on the iPhone.
+- **Tested on the arrival shot (00:23.5-00:28.5)** with ffmpeg: motion interpolation to 60 fps
+  (`minterpolate` mci/aobmc/bidir), `deband`, a lanczos scale to 2160 tall and `cas=0.4`.
+  - Compared with a plain scale, the text and edges are crisper and the sky is smoother.
+  - Interpolation smears Maulik's lantern for 2 frames as it appears: his bright lantern pops in
+    where the faint copy was; it does not glide. In this shot the sky is still.
+  - So: **no interpolation for the arrival.** Repeat frames up to 60 fps, then deband, scale and
+    sharpen. Interpolate only shots with steady motion (the brother's lantern rising,
+    00:00-00:04), and check those frame by frame.
+- **The limit:** no tool adds detail the phone did not record. AI upscalers (Real-ESRGAN) are not
+  installed, and this shot doesn't need one.
+
 ---
 
 ## Verdict against the video checklist (Dec 3, updated Dec 4, video session)
@@ -513,5 +564,6 @@ Beat-by-beat verdicts and the re-takes that replace these are in `docs/VIDEO.md`
 | 8 (Dec 4, T3a, T1, T2, T5) | **Ready: beats 1-6, 7 (to "Ready to publish"), 9, 10** | Native iPhone recordings and a webcam-free desktop. Cut the opening seconds of every phone take (personal side drawer, moderator view) and the idle stretches. u/SolariaHues agreed to appear (Dec 4); the all-time board (ten strangers) stays out. T5's comment shows 1:07 against the card's 1:08 (fixed in v0.0.1.116; keep them apart in the edit). README media and the Devpost gallery are made from this run (section above) |
 | 10 (Dec 5, T6 two phones) | Not for the sky beat; rotate and prisms as fallback | The sky shot failed on the P0 faint-sky bug (run 10). Re-taken on Sunday #13 (run 12) |
 | 12 (Dec 6, T4 + T6 on #13) | **Ready: beats 5 (two phones), 8 (the community's Sunday), 9 (the Community view)**; beat 3 as a spare | Maulik keeps it despite the "D" seal (P2, small on screen). Crop the opening 7 s, the status bars and the stale results count. u/Historical_Air9079 may be shown (Maulik, Dec 6) |
-| 13 (Dec 6, T3b publish) | **Ready: the confirm panel and the celebration (beat 7).** The new post only if the picture can't be fixed in time | The post's card shows the fallback drawing, not the 3D picture (P1, sent to the main session). Cut 00:00-00:08 and 01:06-01:07 |
+| 13 (Dec 6, T3b publish) | Spare for beat 7 (T7 replaces it) | The post's card shows the fallback drawing, not the 3D picture (P1, fixed in v0.0.1.124). Cut 00:00-00:08 and 01:06-01:07 |
+| 14 (Dec 6, T7 Orchard Dusk) | **Ready: beat 7 in full**, from placing to the new post with its 3D picture | Every frame from 00:11 to 01:54 passes the checklist. Cut 00:00-00:07 (personal) and 01:43-01:45 (loading); crop the status bar on the post |
 | Walkthrough, Nov 30 | Fallback only | iPhone Mirroring: the cursor in most stretches, a ~440 px wide phone, the old bunched sky (never use its sky stretches), See others' islands without "(#1)". Crop about x 1190-1630, y 205-960: the earlier crop (y 45-1045) takes in the Claude window's text |

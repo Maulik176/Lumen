@@ -58,7 +58,7 @@ only** (usable if the re-take fails, with the compromise named). Times are in ru
 | 4 | 0:20–0:24 | **All lit.** "All lit · 5 pieces (par 5)", Lock in | ONE ANSWER A NIGHT / fewest pieces, then fastest | Polish | **Ready (T1)** | T1 01:11-01:24 |
 | 5 | 0:24–0:31 | **Night falls.** Lanterns bloom with chimes, your lantern lifts into the shared sky; "u/mohak2605 just lit Hoar Shallows" arrives live | NIGHT FALLS / your lantern joins everyone's | Delightful UX, Reddit-y | **Ready (T1 + run 12)** | T1 00:47-00:50 (live arrival, a small line and a faint lantern), 01:24-01:38 (night, chimes, the lift, the result card). T6 shows both phones side by side: one locks in, the other's sky receives it |
 | 6 | 0:31–0:37 | **Everyone else.** Tonight's board with snoovatars; See others' islands with "same as u/name (#1)", one island tapped and shown lit; the shared result in the comments | HOW DID THEY LIGHT IT? / see every other answer | Reddit-y | **Ready (T1 + T5)** | T1 01:57-02:05 (Tonight's board, 3 real players); T5 00:16-00:27 (See others' islands, "same as u/mohak2605 (#2) and 1 other", u/SolariaHues' answer shown lit), 00:31-00:35 (Share), 00:38-00:42 (the pinned results comment and Maulik's reply). u/SolariaHues gave their OK (Dec 4). The all-time board (02:06-02:19, ten strangers): leave out. T5's reply says 1:07, the card 1:08 (reported): never side by side |
-| 7 | 0:37–0:47 | **Build an island.** The Builder: place, Check (the light sweeps the board, par and label), test it in 3D; Publish and the celebration; the new post with "Island by u/name" and its picture | BUILD YOUR OWN ISLAND / the solver proves it, you light it first, then PUBLISH / it becomes a post with your name | Reddit-y, Delightful UX | **Ready to the celebration (T3a + run 13); the new post's card waits on the P1 picture fix** | T3a 00:22-00:32 (Blossom, size), 00:44-01:30 at 3-4x (placing), 01:30-01:39 (Check: sweep, "Par 4 · 3 mirrors and 1 prism · Tricky"), 01:40-01:55 (3D test, prism split, All lit), 01:58-02:07 (night, "Ready to publish"). T3b adds Publish, the celebration and the post |
+| 7 | 0:37–0:47 | **Build an island.** The Builder: place, Check (the light sweeps the board, par and label), test it in 3D; Publish and the celebration; the new post with "Island by u/name" and its picture | BUILD YOUR OWN ISLAND / the solver proves it, you light it first, then PUBLISH / it becomes a post with your name | Reddit-y, Delightful UX | **Ready (T7, run 14, Dec 6)** | **T7** 00:11-00:24 (the Builder opens, Blossom, size 7, "Orchard Dusk" typed), 00:28-00:57 at 3-4x (placing: the sun's light runs at once, lanterns tapped to their colours), 01:05-01:10 (Check: "Par 3 · 3 mirrors and 1 prism · Gentle"), 01:11-01:19 (3D test, prism split, "All lit · 3 pieces (par 3)"), 01:23-01:32 (night, "Ready to publish"), 01:33-01:36 (the confirm panel), 01:39-01:42 (the celebration), 01:46-01:51 (the new post "Island by u/Dry_Promotion2506 · Orchard Dusk · Gentle" with its 3D picture; crop the status bar), 01:52-01:54 (its results comment). Spares: T3a 00:22-00:32 (Blossom, size), 00:44-01:30 at 3-4x (placing), 01:30-01:39 (Check: sweep, "Par 4 · 3 mirrors and 1 prism · Tricky"), 01:40-01:55 (3D test, prism split, All lit), 01:58-02:07 (night, "Ready to publish"). T3b adds Publish, the celebration and the post |
 | 8 | 0:47–0:52 | **The community's Sunday.** "Lumen #13 · Island by u/name" in the feed, "chosen by the community" on the result card, the thank-you comment naming every builder | THE BEST ISLAND OF THE WEEK / becomes everyone's Sunday | Reddit-y, Daily Content | **Ready (run 12, Dec 6)** | Run 12 iPhone 00:08-00:12 (the #13 feed card "Island by u/SolariaHues"), 01:22-01:35 (card "chosen by the community"), 01:36-01:47 (the thank-you comment; crop out the results comment's stale "1 player") |
 | 9 | 0:52–0:56 | **Every night on one map.** The Archipelago scrolled, your medals; the Community tab | EVERY PAST ISLAND, ONE MAP | Daily Content | **Ready (T1)** | T1 02:26-02:41 (map), 02:43-02:50 (Community: u/SolariaHues' islands, OK given Dec 4). Run 12 02:10-02:16: the Community view with "Sunday's island · Dec 6 · Glade" on top |
 | 10 | 0:56–1:00 | **Any device.** Phone and desktop side by side, the same sky; "Lumen · A new island every night · r/lumen_game_dev" | A NEW ISLAND EVERY NIGHT / on any device | Polish | **Ready (T2 + T1)** | T2 00:28-01:01 Fullscreen, crop x 0-3164, y 380-2160; beside it T1's phone sky 01:38-01:56 (same night, same lanterns) |
@@ -77,6 +77,10 @@ bright in his brother's sky at the brother's 00:25.5-00:28, with "u/Dry_Promotio
 as Maulik locks in at his 01:08), 8 and 9 are ready. One P2 shows: that live lantern has a "D"
 seal, not Maulik's snoovatar (sent to the main session). Maulik keeps the take. Left: T3b.
 
+**Dec 6 (runs 13 and 14): every beat is ready.** T3b's new post had no 3D picture (P1, fixed in
+v0.0.1.124), so beat 7 was re-recorded in one take on a new island, Orchard Dusk (T7). Its
+post shows the 3D picture. Nothing is left to record.
+
 ---
 
 ## Re-takes for Maulik: exact clickstreams
@@ -86,7 +90,7 @@ u/mohak2605 locking in mid-take), T2 (desktop Fullscreen, webcam off), T5 (See o
 Share, the comment). Their clickstreams are in
 this file's history (commit c6e4325).
 
-**Still to record:** T7, beat 7 in full on a new island, once the card picture fix is live (Maulik chose this on Dec 6). T4 + T6 is done (run 12), T3b too (run 13, Dec 6).
+**Still to record:** nothing (Dec 6). T4 + T6 is done (run 12), T3b (run 13) and T7 (run 14) too.
 
 **Before every phone take:** Focus / Do Not Disturb on; the ring switch off silent (the chimes
 matter); Settings → Accessibility → Motion → **Reduce Motion off**; brightness full; the Reddit
@@ -217,7 +221,7 @@ next week's running, so it does not compete with u/SolariaHues' islands.
    3 s), and the new post opens. Hold 3 s on the post and its picture.
 6. Stop the recording.
 
-### T7 · after the card picture fix is live · build and publish Orchard Dusk · beat 7 in full
+### T7 · after the card picture fix is live · build and publish Orchard Dusk · beat 7 in full · done (run 14)
 
 Maulik chose this on Dec 6. An island published from an iPhone got no 3D picture on its card
 (run 13; the fix needs his "upload"). Petal Crossing's post can't get one afterwards, so beat 7
@@ -302,7 +306,15 @@ Quotes for captions or the write-up (r/Devvit, Nov 26-30; ask before naming the 
   for YouTube), ducked under every chime and never louder than the game.
 - **Pace:** run 8 has long pauses while Maulik read the guides; cut them, and speed the Builder's
   placing (T3a 00:44-01:30) to 3-4x. Keep every light change at real speed.
-- Export 1920x1080, 30 fps, H.264, under 60 s; a 1080x1920 cut for social if wanted.
+- **Export (Dec 6, "no compromises"):** master at 3840x2160, 60 fps (the iPhone records at 60,
+  so the light and the lantern rise stay smooth). Upload that master. YouTube encodes 4K uploads
+  with a better codec at a higher bitrate, so judges watching at 1080p see a sharper picture than
+  a 1080p upload gives. Keep it under 60 s. A 1080x1920 cut for social is optional.
+- **Android footage (run 12, 864x1920, about 24 fps):** repeat frames up to 60 fps, then
+  `deband`, a lanczos scale and `cas` sharpening. Interpolate (`minterpolate`) only stretches with
+  steady motion, and check those frame by frame: it smears a lantern that pops in (tested Dec 6,
+  CAPTURES.md "Android footage in HD").
+- **Desktop footage (T2):** its crop is 3164 px wide, so it is scaled up slightly to fill 4K.
 - History: the Nov 19-20 recordings `maulik playing the game.mov` and `c1 to c12 test.mp4` were
   never found; `lamp visibility.mp4` shows a webcam bubble (reference only). The busy-night bug
   found while recording on Nov 21 was fixed the same day (cbcd349).
