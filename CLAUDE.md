@@ -5,12 +5,18 @@ Vite). It is an entry for Reddit's Game of the Day hackathon; submission closes 
 
 ## Where things stand (update at the end of every milestone)
 
-**Start here: Sat Dec 5, 2026 (Opus). Lumen is LIVE on r/lumen_game_dev since Nov 26. Live build
-v0.0.1.122 (tag `release-v0.0.1.122`). `LAUNCH.launched` is true: no dev clock, no clean-up, no
+**Start here: Sun Dec 6, 2026 (Opus). Lumen is LIVE on r/lumen_game_dev since Nov 26. Live build
+v0.0.1.124 (tag `release-v0.0.1.124`). Code freeze from Dec 6 evening (Maulik: "focus on
+submission prep"): only a bug that breaks the judge path (#14, signed-out play, the feed card)
+gets fixed. `LAUNCH.launched` is true: no dev clock, no clean-up, no
 test posts; every upload is live and goes only through `npm run release -- --yes`, after Maulik
 says "upload". Devpost closes Wed Dec 9, 07:30 IST (Dec 8, 6 pm PT); the plan is to submit Mon
 Dec 7 and keep editing until the deadline.**
-- **Live this week:** v0.0.1.122 (Dec 6): a lantern keeps its player's snoovatar when the
+- **Live this week:** v0.0.1.124 (Dec 6): an island published from an iPhone gets its 3D card
+  picture (`client/game/picture.ts`: JPEG only where the browser can't make WebP, the smallest
+  picture made rather than none, `COMMUNITY.pictureWaitMs` 12 s; a publish with no picture logs
+  why). Found on T3b: Petal Crossing (iPhone) has a drawn card and keeps it. Confirm with the
+  video session's T7 publish (Orchard Dusk, from the iPhone). v0.0.1.122 (Dec 6): a lantern keeps its player's snoovatar when the
   phone sends none (`snoovatarFor` in `server/core/game.ts`: phone, stored picture,
   `reddit.getSnoovatarUrl` capped at `SKY.snoovatarLookupMs`, then the seal; also at Builder
   publish; found on Sunday #13, Maulik's live lantern showed "D"). v0.0.1.120 (Dec 5): the Sunday pick never locks in the generated
