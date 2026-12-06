@@ -62,6 +62,7 @@ import { askWarmUp, ruleCard } from './cards';
 import { loadOthers, othersSheet } from './others';
 import { openArchipelago } from './archipelago';
 import type { Rider } from './release';
+import { canMakeWebp, pictureForms } from './picture';
 import { createIslandView } from './scene';
 import { onTap } from './taps';
 import { runTrailer } from './trailer';
@@ -772,7 +773,10 @@ function mountIsland(
       // Who the sky draws now: tonight's, last night's, and retired copies (Dec 5 checks).
       lumenSkyNames: () => view.skyList(),
       // The empty sky an in-play arrival can rise through: under the bars, over the island.
-      lumenArrivalGap: () => ({ top: hud.insets().top, island: view.islandTop() }),
+      lumenArrivalGap: () => ({
+        top: hud.insets().top,
+        island: view.islandTop(),
+      }),
       // Where a tile's centre is on screen, for measuring tap sizes and checking card framing.
       lumenScreen: (x: number, y: number) => view.screenOf(x, y),
       lumenSize: { w: puzzle.width, h: puzzle.height },
@@ -970,34 +974,16 @@ async function snapshotIsland(
     await new Promise((resolve) =>
       window.setTimeout(resolve, COMMUNITY.pictureSettleMs)
     );
-    // WebP where the browser can make it (the form Reddit took on Nov 20), JPEG otherwise (an
-    // iPhone's, taken on Nov 26); each the best quality that fits the size Reddit has accepted.
-    const fit = (
-      size: { width: number; height: number },
-      limit: number
-    ): string | null => {
-      for (const type of ['image/webp', 'image/jpeg'] as const)
-        for (const quality of COMMUNITY.pictureQualities) {
-          const picture = view.capture(type, quality, size);
-          // A browser that cannot make this type answers with another one: try the next type.
-          if (!picture.startsWith(`data:${type};base64,`)) break;
-          if (picture.length <= limit) return picture;
-        }
-      return null;
-    };
-    const forms = [
-      fit(
-        { width: COMMUNITY.pictureWidth, height: COMMUNITY.pictureHeight },
-        COMMUNITY.pictureTargetChars
-      ),
-      fit(
-        {
-          width: COMMUNITY.pictureBackupWidth,
-          height: COMMUNITY.pictureBackupHeight,
-        },
-        COMMUNITY.pictureBackupChars
-      ),
-    ].filter((form): form is string => form !== null);
+    const webp = canMakeWebp(() => {
+      const probe = document.createElement('canvas');
+      probe.width = 1;
+      probe.height = 1;
+      return probe.toDataURL('image/webp');
+    });
+    const forms = pictureForms(
+      (type, quality, size) => view.capture(type, quality, size),
+      webp
+    );
     return forms.length > 0 ? forms : null;
   } catch {
     return null;

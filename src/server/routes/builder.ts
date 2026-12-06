@@ -198,6 +198,7 @@ builder.post('/publish', async (c) => {
       nowMs: nowMs(),
       picture: fields['picture'],
       pictures: fields['pictures'],
+      pictureNote: fields['pictureNote'],
     },
     {
       upload: async (dataUrl) =>

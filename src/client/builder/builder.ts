@@ -13,6 +13,7 @@ import type {
   BuilderDraftResponse,
   BuilderMineResponse,
   BuilderPublishResponse,
+  PictureNote,
   YourIsland,
 } from '../../shared/api';
 import {
@@ -750,14 +751,18 @@ export async function openBuilder(
     publishing = true;
     status = '';
     render();
-    // The picture if it is ready in time; the island goes out without one otherwise.
-    const picture =
+    // The picture if it is ready in time; the island goes out without one otherwise, and the
+    // server log says why (Dec 6).
+    const ready =
       snapshot !== null && snapshot.key === key
         ? await Promise.race([
             snapshot.picture,
-            wait(COMMUNITY.pictureWaitMs).then(() => null),
+            wait(COMMUNITY.pictureWaitMs).then(() => 'late' as const),
           ])
-        : null;
+        : ('not-started' as const);
+    const picture = Array.isArray(ready) ? ready : null;
+    const note: PictureNote | null =
+      ready === null ? 'none' : Array.isArray(ready) ? null : ready;
     const send = (
       withPicture: boolean
     ): Promise<BuilderPublishResponse | null> =>
@@ -766,6 +771,7 @@ export async function openBuilder(
         token: publishToken?.token,
         snoovatar: host.avatar,
         ...(withPicture && picture !== null ? { pictures: picture } : {}),
+        ...(note === null ? {} : { pictureNote: note }),
       });
     // The picture makes the request larger; if Reddit refuses the request itself, the island is
     // published without it (the same token, so a post that did go out is never made twice).

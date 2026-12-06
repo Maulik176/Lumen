@@ -604,6 +604,46 @@ describe('publishing an island', () => {
         expect((await readCommunity(store, 1))?.picture).toBe('');
       }
     });
+
+    it('Dec 6: a publish with no picture says why in the log (Petal Crossing went out silent)', async () => {
+      const cases: readonly [Record<string, unknown>, string][] = [
+        [{ pictureNote: 'late' }, 'not ready in time'],
+        [{ pictureNote: 'none' }, 'the device made none'],
+        [{ pictureNote: 'not-started' }, 'never started'],
+        [{}, 'nothing sent'],
+        [{ pictureNote: '<script>' }, 'nothing sent'],
+        [
+          { pictures: ['data:text/html;base64,PHNjcmlwdD4='] },
+          '1 sent, none usable',
+        ],
+      ];
+      for (const [fields, reason] of cases) {
+        const store = memoryStore();
+        await ready(store, twoMirrors());
+        const { fake } = poster();
+        const lines: string[] = [];
+        const spy = vi
+          .spyOn(console, 'log')
+          .mockImplementation((line: unknown) => lines.push(String(line)));
+        const answer = await publishIsland(
+          store,
+          ana,
+          {
+            draft: twoMirrors(),
+            token: 'token0001',
+            avatar: '',
+            nowMs: Date.UTC(2026, 10, 25, 12),
+            ...fields,
+          },
+          { poster: fake, daily: never, clock, upload: async () => HOSTED }
+        );
+        spy.mockRestore();
+        expect(answer).toMatchObject({ ok: true });
+        expect(lines).toContain(
+          `Publish picture: none from the device (${reason})`
+        );
+      }
+    });
   });
 });
 

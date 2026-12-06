@@ -1051,9 +1051,10 @@ export const COMMUNITY = {
    * ("unable to get media lease"); a 14 K WebP (Nov 20) and a ~25 K iPhone JPEG (Nov 26) were
    * accepted. So the device sends WebP where it can make it, JPEG otherwise, each kept under
    * `pictureTargetChars`, plus a smaller backup under `pictureBackupChars`; the server tries
-   * them in turn. Qualities are tried from the first down until a form fits.
+   * them in turn. Qualities are tried from the first down until a form fits. Dec 6: iOS Safari's
+   * JPEGs run larger than Chrome's at the same quality, so the steps go lower.
    */
-  pictureQualities: [0.82, 0.72, 0.62, 0.52, 0.42],
+  pictureQualities: [0.82, 0.72, 0.62, 0.52, 0.42, 0.34, 0.26],
   pictureTargetChars: 22_000,
   pictureBackupWidth: 720,
   pictureBackupHeight: 320,
@@ -1062,7 +1063,12 @@ export const COMMUNITY = {
   pictureForms: 2,
   /** The most the server accepts as one data URL (a guard, far above what devices send). */
   pictureMaxChars: 200_000,
-  pictureWaitMs: 4000,
+  /**
+   * After the Publish tap, how long the picture may still take (it starts when the confirm panel
+   * opens). Dec 6: 4 s was too short for an iPhone (the snapshot took 5-6 s on a Mac with JPEG
+   * only), so Petal Crossing went out with no picture.
+   */
+  pictureWaitMs: 12_000,
   /** How long the off-screen island is left for its first light to settle before the picture. */
   pictureSettleMs: 2600,
   /**

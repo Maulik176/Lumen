@@ -372,6 +372,22 @@ fade, tag). Class audit: no other place merges two nights of players.
   the Dec 6 case. **Confirm after upload:** the server log shows "Snoovatar: none usable from
   u/...'s phone" or "Snoovatar address refused" on the next Lock in that hits it, and the other
   phone sees the picture.
+- **E2 on the iPhone (the JPEG path), Sun Dec 6: FAIL, P1.** Maulik published Petal Crossing
+  from the iPhone (T3b): the post went out, but its card has no 3D picture (it draws the island
+  from its rows), and the server log said nothing about a picture. Cause, measured locally with
+  WebP refused as iOS Safari does: the snapshot takes 4.8-5.6 s on a Mac, longer on an iPhone,
+  and Publish waited only 4 s after the tap, then sent the island without a picture and without
+  a word. Each WebP attempt also cost a large PNG encode on Safari, and the JPEG steps fitted
+  Chrome's sizes with almost no room (11.9 K of 12 K). **Fixed Dec 6:** a 1x1 probe finds that
+  the browser can't make WebP and only JPEGs are tried (`canMakeWebp`, `pictureForms` in
+  `client/game/picture.ts`); lower quality steps (0.34, 0.26); if no form fits, the smallest
+  picture made is sent, never nothing; Publish waits up to 12 s (`COMMUNITY.pictureWaitMs`); a
+  publish with no picture logs why ("Publish picture: none from the device (not ready in time /
+  the device made none / never started / N sent, none usable)"). Tests: `picture.test.ts`
+  (3 failed before the fix), `community.test.ts` "says why". Petal Crossing keeps its drawn card
+  (a post's data is written once). **Re-check after upload:** publish a new island from the
+  iPhone; the card shows its 3D picture, and the log has "Publish picture: form 1 of N (jpeg, ...)
+  uploaded". The button may say "Publishing…" a few seconds longer than before: that is the wait.
 
 ## 2. Fixed in code, never confirmed on a phone
 

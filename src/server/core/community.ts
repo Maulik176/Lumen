@@ -19,6 +19,7 @@ import {
   type BuilderStatus,
   type CommunityCredit,
   type OtherIsland,
+  type PictureNote,
   type PostData,
   type PublishProblem,
   type YourIsland,
@@ -616,6 +617,31 @@ export async function uploadPicture(
   return '';
 }
 
+const PICTURE_NOTES: Record<PictureNote, string> = {
+  late: 'not ready in time',
+  none: 'the device made none',
+  'not-started': 'never started',
+};
+
+function isPictureNote(value: unknown): value is PictureNote {
+  return value === 'late' || value === 'none' || value === 'not-started';
+}
+
+/** Why a publish has no picture to upload, for the log (Dec 6: Petal Crossing's said nothing). */
+export function whyNoPicture(
+  pictures: unknown,
+  picture: unknown,
+  note: unknown
+): string {
+  const sent = Array.isArray(pictures)
+    ? pictures.length
+    : picture === undefined
+      ? 0
+      : 1;
+  if (sent > 0) return `${sent} sent, none usable`;
+  return isPictureNote(note) ? PICTURE_NOTES[note] : 'nothing sent';
+}
+
 /** A picture sent with a publish: a JPEG or WebP data URL under COMMUNITY.pictureMaxChars. */
 export function pictureData(value: unknown): string | null {
   if (typeof value !== 'string' || value.length > COMMUNITY.pictureMaxChars)
@@ -640,6 +666,8 @@ export async function publishIsland(
      * sizes Reddit has accepted, then a smaller one). Tried in order until one uploads.
      */
     pictures?: unknown;
+    /** Why the device sent no picture (a PictureNote), for the log only. */
+    pictureNote?: unknown;
   },
   deps: {
     poster: Poster;
@@ -720,10 +748,12 @@ export async function publishIsland(
   // The card's picture, uploaded before the post so the post's own data carries it. Each form
   // the device sent is tried in turn; if none uploads, the island goes out without one and its
   // card draws the island from its own layout (never another island's picture).
-  const picture = await uploadPicture(
-    pictureCandidates(input.pictures, input.picture),
-    deps.upload
-  );
+  const candidates = pictureCandidates(input.pictures, input.picture);
+  if (candidates.length === 0)
+    console.log(
+      `Publish picture: none from the device (${whyNoPicture(input.pictures, input.picture, input.pictureNote)})`
+    );
+  const picture = await uploadPicture(candidates, deps.upload);
 
   const index = await store.count(KEYS.communityNext);
   const record: CommunityRecord = {

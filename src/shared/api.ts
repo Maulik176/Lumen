@@ -557,6 +557,13 @@ export type BuilderTestResponse =
         'signed-out' | 'not-checked' | 'changed' | 'bad-pieces' | 'not-lit';
     };
 
+/**
+ * Why a publish carries no card picture, sent by the Builder so the server log can say (Dec 6):
+ * 'late' not ready within COMMUNITY.pictureWaitMs of the tap, 'none' the device made none,
+ * 'not-started' the picture was never started for this island.
+ */
+export type PictureNote = 'late' | 'none' | 'not-started';
+
 export type PublishProblem =
   | 'signed-out'
   | 'not-tested'
