@@ -470,9 +470,13 @@ only at the half-hourly task. Maulik locked in about 40 s after his brother, so 
 - **Found a P1 (Maulik):** the new post's card shows the fallback drawing (flat tiles), not the
   3D picture.
 - An iPhone publish sends no picture. The app logs show every uploaded picture was WebP from
-  another device; Safari on the iPhone can only make JPEG, and no JPEG has been sent since the
-  Nov 27 size limits.
-- The diagnosis went to the main session (Dec 6).
+  another device. The main session measured the cause (Dec 6): on a browser that cannot make
+  WebP, like Safari, the picture takes 5-6 s even on a Mac. Two large encodes are wasted on the
+  WebP attempt, before the JPEG steps. Publish waits only 4 s after the tap, then posts without
+  a picture and logs nothing.
+- The fix is in progress (skip WebP where it can't be made, wait longer, always send the smallest
+  picture made, log when none arrives). Petal Crossing's post can't be given a picture
+  afterwards: the card reads the post's own data, written once at Publish.
 
 | Time | What |
 |---|---|
