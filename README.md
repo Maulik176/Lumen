@@ -220,8 +220,8 @@ Then open `http://localhost:5199/game.html?day=7` (`&calm=1` for reduced motion,
 | `npm run hero` | Re-render the stock feed card pictures (needs `npm run debug` running) |
 | `npm run day-cards` | Re-render every daily island's card picture (needs `npm run debug` running) |
 
-`HANDOFF.md` has the full tool list, a tuning guide for `src/shared/config.ts`, and what is
-left. `PLATFORM.md` records what Devvit really allows, as tested.
+`HANDOFF.md` has the full tool list and a tuning guide for `src/shared/config.ts`.
+`PLATFORM.md` records what Devvit really allows, as tested.
 
 ## Built with
 
