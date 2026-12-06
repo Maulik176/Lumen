@@ -70,7 +70,8 @@ Dec 7 and keep editing until the deadline.**
      on shared runs (about 2 h; lanes need care at mirror corners). Colours already ride at
      different heights (`BEAM_HEIGHT` in `beams.ts`), which the camera hides. Reply drafted.
   7. Phone checks still open in TESTS-TO-RUN 1g: H1, G1 (new icons), F2, F3, E3, E6-E8.
-- **Decisions (Dec 3-5):** keep Sunday's difficulty floor (55); the lantern that can touch "You"
+- **Decisions (Dec 3-6):** T7's island "Orchad Dusk" (typo, title can't be edited) is kept in the
+  video (Maulik, Dec 6: "Keep it"); keep Sunday's difficulty floor (55); the lantern that can touch "You"
   on quiet phone skies stays (the video is cut around it); no showcase island from Maulik
   (u/SolariaHues' Wonderland, Glade and Serenity are in this week's running); judges' example post
   is #14; the rule-card pile-up for newcomers on Thursday-Saturday stays (judges get #14).
