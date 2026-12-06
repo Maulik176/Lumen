@@ -44,7 +44,7 @@ headings, so these match it.
 <!-- ABOUT START -->
 ## Inspiration
 
-If you have turned a mirror to throw sunlight across a Zelda temple, you know how to play Lumen. Those puzzles are solved alone; here, every night ends in one shared sky.
+We wanted a daily puzzle whose ending is shared. Every night a tiny floating island waits at dusk; when its last lantern catches, night falls, and your own lantern rises into one sky the whole subreddit watches fill up.
 
 ## What it does
 
@@ -94,7 +94,7 @@ Lanes of their own for two colours sharing a path, so neither hides the other.
 Start with [Lumen #14, Sparrow Hearth]([[TEST_POST_URL]]). Tonight's island is always the top post of [r/lumen_game_dev](https://www.reddit.com/r/lumen_game_dev/).
 <!-- ABOUT END -->
 
-**Word count: 458 words of text, plus 28 in Devpost's fixed headings (486 in all).** Counted on
+**Word count: 465 words of text, plus 28 in Devpost's fixed headings (493 in all).** Counted on
 the text above with links, list marks and bold stripped; each placeholder counts as one word, so
 the real numbers add three or four. That is the top of the brief's 350 to 450 and inside the
 named winners' 263 to 488. If Maulik wants nearer 425, the cheapest cut is "What's next" (15
@@ -107,15 +107,12 @@ node -e "const t=require('fs').readFileSync('docs/DEVPOST.md','utf8').split('<!-
 
 ### Notes on the choices
 
-**The comparison: Zelda's sunlight-and-mirror rooms.** Lesson 2: every named winner put itself
-next to a game the judges know, in its first lines (Poly Bridge, Wordle, Sonic's Chao
-garden). Lumen's voice never says "laser", "level" or "beam puzzle", and PROMPT.md W1
-warns that a "mirrors and lasers" picture reads as a clone of an old genre. Turning a mirror to
-throw sunlight across a temple is the calm, warm version of the same mechanic, and most judges
-have done it. Passed over: Monument Valley (right mood, different mechanic), Wordle (every daily
-entry says it, and it says nothing about the play), Portal 2 and laser games (the words Lumen
-avoids). The comparison opens the About text; the shared sky is in its second sentence and in
-the pitch above it, as W1 asks ("the text description opens with the shared sky").
+**No comparison game (Maulik, Dec 6: "we are not copying anyone").** Lesson 2 says every named
+winner set itself next to a game judges know. Lumen doesn't: naming another game invites "a copy
+of X", and Lumen's hook is its own. The opening says what Lumen is for instead, in SPEC.md's
+words (the island waiting at dusk, the moment the last lantern catches) and PROMPT.md's one-line
+recap (one sky the whole subreddit watches fill up). "Bend the light" in the next section makes
+the play clear without a comparison.
 
 **How the gallery maps to "What it does".** One bullet per gallery picture, in the gallery's
 order, each opening with that picture's headline in sentence case, so a judge flicking the
@@ -211,7 +208,7 @@ gallery and video are scored separately).
 
 | Criterion | Score | Why |
 |---|---|---|
-| Delightful UX | 8 | The Zelda line and "Bend the light" make the play clear in seconds; "Lock in, and night falls" and the lantern carrying your snoovatar up give the payoff. Text can't make anyone feel nightfall: the cover GIF and the video must. |
+| Delightful UX | 8 | The opening (the last lantern catches, your lantern rises) and "Bend the light" make the play clear in seconds; "Lock in, and night falls" and the lantern carrying your snoovatar up give the payoff. Text can't make anyone feel nightfall: the cover GIF and the video must. |
 | Polish | 8 | Proven par on all 90 islands, the server's own clock, 525 tests, 500-player nights and a plain playtest note read as finished, careful work. A judge may still wonder about bugs; "What's next" names one honestly. |
 | Reddity | 9 | Its own heading in the criterion's own word, six lines naming Reddit's features one by one, players' islands as posts, votes picking Sunday, Islandwright. A 10 once the real numbers and the first community Sunday are filled in. |
 | Daily / recurring content | 8 | A new island every night, five worlds, a Gentle-to-Fiendish week, a player's island on Sundays, a map of past nights. A count of nights or players in Accomplishments makes it concrete. |
@@ -236,8 +233,8 @@ playtest note moved under Challenges.
 
 | # | Lesson | Met? |
 |---|---|---|
-| 1 | Short (about 350; named winners 263 to 488) | Met, at the top: 458 words of text, 486 with headings |
-| 2 | A familiar game in the first lines | Met: Zelda's sunlight-and-mirror rooms, first sentence |
+| 1 | Short (about 350; named winners 263 to 488) | Met, at the top: 465 words of text, 493 with headings |
+| 2 | A familiar game in the first lines | Not used, by decision (Maulik, Dec 6): the opening says what Lumen is for |
 | 3 | Reddit features named one by one, under their own heading | Met: "What makes it Reddity", six lines, nine features |
 | 4 | Daily content said plainly, plus moderator tools | Met: "A new island every night", Gentle Monday to Fiendish Saturday, the map of past nights; mod tools in the Reddity list |
 | 5 | Player-made content as a story | Met: cut Nov 14, back Nov 19 as the most important feature, the first player-made Sunday (needs `[[SUNDAY_13_WINNER]]`) |
@@ -257,9 +254,7 @@ playtest note moved under Challenges.
 2. **Sunday #13.** If the pick (Sat Dec 5, 20:00 UTC = Sun Dec 6, 01:30 IST) chose a player's
    island, fill `[[SUNDAY_13_WINNER]]` as "u/name's Island Name" (u/SolariaHues may be named).
    If it chose the generated island again, delete that sentence: nothing else depends on it.
-3. **The Zelda line.** Happy to name a Nintendo series in the first sentence? A fallback with no
-   brand: "If you have ever angled a mirror to throw sunlight across a wall, you know how to play
-   Lumen." It is weaker: no shared picture in the judge's head.
+3. **The comparison game: settled (Dec 6).** None; the opening is Lumen's own.
 4. **"Two weeks after the first commit."** The first commit is Nov 12 and launch was Nov 26. It
    is our "in just 2 weeks" (BridgeDit's feat) and says nothing about who built Lumen or how.
    Keep, or drop?
@@ -275,7 +270,7 @@ playtest note moved under Challenges.
    Honorable Mentions ($1k), Devvit Helper (6 x $500) and Feedback Awards (5 x $200); there is no
    User Contributions or Mobile prize. Lumen enters Best Daily Game (not ported); Honorable
    Mentions need no entry. The feedback survey (Feedback Awards) is a separate task.
-9. **Length.** 458 words of text sits at the top of the brief's range. Drop "What's next" (and
+9. **Length.** 465 words of text sits at the top of the brief's range. Drop "What's next" (and
    the mod tools line, if you must) if you want it shorter; both are named under the word count.
 
 ---
@@ -291,7 +286,7 @@ Line numbers are for the tree at commit `5b91e7a` (Dec 5). "Run" means a run in
 | Bend the light into every lantern (pitch) | `src/shared/config.ts:398` (`previewGoal`) |
 | Send your own lantern up into one shared sky; one sky, shared with everyone who lit tonight's island | `src/client/game/release.ts:1-4`; `README.md:39-40, 101-103`; run 8, T1 01:30-01:37 |
 | Build islands for the whole subreddit to play | `src/shared/config.ts:158` ("Posts to r/{sub} as an island by u/{name}"); run 8, T3a |
-| You know how to play from a mirror turning sunlight | `README.md:70` ("Tap grass to place a mirror. It turns the light by a quarter.") |
+| A tiny floating island waits at dusk; the last lantern catches, night falls, your lantern rises into one sky the subreddit watches fill up | `SPEC.md:51-53` (pitch and feeling); `PROMPT.md:9-12` (one-line recap); `src/client/game/release.ts:1-4` |
 | A new island every night, right in the post | `devvit.json:140-142` (cron `0 0 * * *`); `src/shared/config.ts:1308-1310` (`dayOne` Nov 24, 90 days); `:299` ("Light the lanterns" on the card) |
 | Five worlds | `src/shared/config.ts:725` (`BIOMES`: moss, snow, blossom, dune, autumn) |
 | Gentle on Monday to Fiendish by Saturday | `src/shared/config.ts:1025-1026` (labels from 70 and 94); `content/puzzles.json`: all 12 Mondays Gentle, all 13 Saturdays Fiendish (computed Dec 5); `src/shared/titles.ts` (label in every post title) |
