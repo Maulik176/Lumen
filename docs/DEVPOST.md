@@ -6,8 +6,8 @@ Placeholders in double brackets wait for Maulik's real numbers and links; nothin
 invented. Sources: `docs/SUBMISSION.md` ("The write-ups of all 14 winners", "The example post for
 judges", "A note for judges") and `docs/CAPTURES.md` ("Made from run 8": the 13 gallery items).
 
-Placeholders: `[[PLAYERS_ALL_TIME]]`, `[[COMMUNITY_ISLANDS]]`, `[[BUILDERS]]`, `[[BUSIEST_NIGHT]]`,
-`[[VIDEO_URL]]`, `[[TEST_POST_URL]]`.
+Placeholders: `[[VIDEO_URL]]`, `[[TEST_POST_URL]]`. The Accomplishments numbers were read from the
+live game on Sun Dec 6 evening (section 9); refresh them on submission day.
 
 ---
 
@@ -79,7 +79,7 @@ Devvit Web, Three.js, Hono and Redis; every model built in code, every sound syn
 
 ## Accomplishments that we're proud of
 
-Live since Nov 26, two weeks after the first commit: [[PLAYERS_ALL_TIME]] players, [[COMMUNITY_ISLANDS]] islands by [[BUILDERS]] builders, [[BUSIEST_NIGHT]] lanterns on the busiest night. On Dec 6, u/SolariaHues' Glade became the first player-made Sunday.
+Live since Nov 26, two weeks after the first commit. In its first 11 nights, 19 players hit par, the daily island was solved 51 times, and 9 islands were published from the Builder, five of them by u/SolariaHues. On Dec 6, u/SolariaHues' Glade became the first player-made Sunday.
 
 ## What we learned
 
@@ -247,10 +247,11 @@ playtest note moved under Challenges.
 
 ## 8. Open questions for Maulik
 
-1. **Real numbers** for Accomplishments: players on the all-time board (`[[PLAYERS_ALL_TIME]]`),
-   community islands published (`[[COMMUNITY_ISLANDS]]`) and their makers (`[[BUILDERS]]`), and
-   the busiest night's lantern count (`[[BUSIEST_NIGHT]]`). Drop any that is too small to help;
-   the sentence reads without it.
+1. **Real numbers: filled in Dec 6** from the live game (section 9): 19 players on the all-time
+   board (players who hit par at least once), 51 ranked solves of nights #3-#13, 9 islands from
+   the Builder (u/SolariaHues 5, Maulik 4). Dropped: the busiest night (7 lanterns, launch night
+   #3: too small to help) and a builder count (2, one of them us). Sunday #13 was still being
+   played (2 solves so far): re-run the snippet on submission day and update 11 nights / 19 / 51.
 2. **Sunday #13: settled.** The pick chose Glade by u/SolariaHues (score 3, par 4), filled in.
 3. **The comparison game: settled (Dec 6).** None; the opening is Lumen's own.
 4. **"Two weeks after the first commit."** The first commit is Nov 12 and launch was Nov 26. It
@@ -318,6 +319,7 @@ Line numbers are for the tree at commit `5b91e7a` (Dec 5). "Run" means a run in
 | Playtest build, as the hackathon asks; Reddit posts players' shares and islands from the app's account; Lumen names the player in every line; no Journeys recorded | `docs/SUBMISSION.md:203-216`; `README.md:182`. Precisely: "for everyone but the developer" (his own posts show his name), so true of every judge and player |
 | Live since Nov 26 | `CLAUDE.md:8`; commit `8b4d0bc` (Nov 26, "Launch: dev tools off") |
 | Two weeks after the first commit | first commit `e6f8226`, Nov 12, 2026 ("Scaffold Lumen from Reddit's Devvit Three.js template") |
+| 11 nights, 19 players hit par, 51 solves, 9 islands from the Builder (5 by u/SolariaHues) | Read Dec 6 evening IST from the live game's own API (Maulik, Chrome console in the game's frame; read-only): `/api/leaderboard?scope=alltime` total 19; `/api/leaderboard?day=N` totals for #3-#13: 7, 2, 6, 5, 6, 4, 4, 6, 4, 5, 2 (sum 51; #1-#2 were before launch, 0); `/api/community` lists 8 islands plus Glade (the Sunday pick, 1000009): Maulik's Hollow, Sunset, Prism Hollow, Serenity, Glade, Wonderland, Snowy river, Petal Crossing, Orchad Dusk (1000005-1000013). Live log: 5 "Builder publish" lines Nov 29-Dec 6 match |
 | On Dec 6, u/SolariaHues' Glade became the first player-made Sunday | Live log Dec 6 01:31 IST: "Sunday pick for day 13: Glade by u/SolariaHues (score 3, par 4; 3 islands considered)". The Nov 29 Sunday was the generated island (`CLAUDE.md`, "Done Nov 26-29") |
 | Builder cut on Nov 14 to protect the daily game | commit `2779c72` (Nov 14, 07:43 IST: "Island Builder and Sunday pick are cut; Sundays use generated islands"); `PROMPT.md:262` (the cut line: Builder first; the Shared Night Sky never) |
 | Back on Nov 19 as Lumen's most important feature | commit `980f6b2` (approved Nov 16); commit `e1f0fed` (Nov 19, "Island Builder, phase 1"); `BUILDER_PLAN.md:28` |

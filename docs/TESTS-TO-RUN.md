@@ -388,6 +388,11 @@ fade, tag). Class audit: no other place merges two nights of players.
   (a post's data is written once). **Re-check after upload:** publish a new island from the
   iPhone; the card shows its 3D picture, and the log has "Publish picture: form 1 of N (jpeg, ...)
   uploaded". The button may say "Publishing…" a few seconds longer than before: that is the wait.
+  **Re-check Sun Dec 6, v0.0.1.124, iPhone: PASS (server side).** Maulik published the video
+  session's T7 island from the iPhone at 11:01 IST: "Publish picture: form 1 of 2 (jpeg, 21231
+  chars) uploaded" (the JPEG path, first try, under the 22 K target). The card itself is seen in
+  the T7 recording. Its name went out as "Orchad Dusk" (typed on the phone; a post title can't be
+  edited).
 
 ## 2. Fixed in code, never confirmed on a phone
 
