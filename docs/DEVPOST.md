@@ -237,7 +237,7 @@ playtest note moved under Challenges.
 | 2 | A familiar game in the first lines | Not used, by decision (Maulik, Dec 6): the opening says what Lumen is for |
 | 3 | Reddit features named one by one, under their own heading | Met: "What makes it Reddity", six lines, nine features |
 | 4 | Daily content said plainly, plus moderator tools | Met: "A new island every night", Gentle Monday to Fiendish Saturday, the map of past nights; mod tools in the Reddity list |
-| 5 | Player-made content as a story | Met: cut Nov 14, back Nov 19 as the most important feature, the first player-made Sunday (needs `[[SUNDAY_13_WINNER]]`) |
+| 5 | Player-made content as a story | Met: cut Nov 14, back Nov 19 as the most important feature, the first player-made Sunday (Glade by u/SolariaHues, Dec 6) |
 | 6 | One concrete feat | Met: one exact solver proves all 90 pars and checks every player's island; live two weeks after the first commit |
 | 7 | Honest about limits | Met: the playtest note in plain words; the shared-path flaw in "What's next" |
 | 8 | Mobile and accessibility said | Met: "phone first", a shape on every colour, Reduce Motion |
@@ -251,9 +251,7 @@ playtest note moved under Challenges.
    community islands published (`[[COMMUNITY_ISLANDS]]`) and their makers (`[[BUILDERS]]`), and
    the busiest night's lantern count (`[[BUSIEST_NIGHT]]`). Drop any that is too small to help;
    the sentence reads without it.
-2. **Sunday #13.** If the pick (Sat Dec 5, 20:00 UTC = Sun Dec 6, 01:30 IST) chose a player's
-   island, fill `[[SUNDAY_13_WINNER]]` as "u/name's Island Name" (u/SolariaHues may be named).
-   If it chose the generated island again, delete that sentence: nothing else depends on it.
+2. **Sunday #13: settled.** The pick chose Glade by u/SolariaHues (score 3, par 4), filled in.
 3. **The comparison game: settled (Dec 6).** None; the opening is Lumen's own.
 4. **"Two weeks after the first commit."** The first commit is Nov 12 and launch was Nov 26. It
    is our "in just 2 weeks" (BridgeDit's feat) and says nothing about who built Lumen or how.
@@ -320,7 +318,7 @@ Line numbers are for the tree at commit `5b91e7a` (Dec 5). "Run" means a run in
 | Playtest build, as the hackathon asks; Reddit posts players' shares and islands from the app's account; Lumen names the player in every line; no Journeys recorded | `docs/SUBMISSION.md:203-216`; `README.md:182`. Precisely: "for everyone but the developer" (his own posts show his name), so true of every judge and player |
 | Live since Nov 26 | `CLAUDE.md:8`; commit `8b4d0bc` (Nov 26, "Launch: dev tools off") |
 | Two weeks after the first commit | first commit `e6f8226`, Nov 12, 2026 ("Scaffold Lumen from Reddit's Devvit Three.js template") |
-| On Dec 6, a player-made island was the first player-made Sunday | Not yet: `[[SUNDAY_13_WINNER]]` waits for the pick (`CLAUDE.md:33-36`). The Nov 29 Sunday was the generated island (`CLAUDE.md`, "Done Nov 26-29"), so Dec 6 would be the first |
+| On Dec 6, u/SolariaHues' Glade became the first player-made Sunday | Live log Dec 6 01:31 IST: "Sunday pick for day 13: Glade by u/SolariaHues (score 3, par 4; 3 islands considered)". The Nov 29 Sunday was the generated island (`CLAUDE.md`, "Done Nov 26-29") |
 | Builder cut on Nov 14 to protect the daily game | commit `2779c72` (Nov 14, 07:43 IST: "Island Builder and Sunday pick are cut; Sundays use generated islands"); `PROMPT.md:262` (the cut line: Builder first; the Shared Night Sky never) |
 | Back on Nov 19 as Lumen's most important feature | commit `980f6b2` (approved Nov 16); commit `e1f0fed` (Nov 19, "Island Builder, phase 1"); `BUILDER_PLAN.md:28` |
 | u/SolariaHues asked which way a prism splits colours; a card shows it | `src/shared/config.ts:349-351` (comment names u/SolariaHues, Nov 30); `src/shared/rules.ts:4`; commit `ba9c6a0` |
