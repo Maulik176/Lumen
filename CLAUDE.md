@@ -6,11 +6,14 @@ Vite). It is an entry for Reddit's Game of the Day hackathon; submission closes 
 ## Where things stand (update at the end of every milestone)
 
 **Start here: Sat Dec 5, 2026 (Opus). Lumen is LIVE on r/lumen_game_dev since Nov 26. Live build
-v0.0.1.120 (tag `release-v0.0.1.120`). `LAUNCH.launched` is true: no dev clock, no clean-up, no
+v0.0.1.122 (tag `release-v0.0.1.122`). `LAUNCH.launched` is true: no dev clock, no clean-up, no
 test posts; every upload is live and goes only through `npm run release -- --yes`, after Maulik
 says "upload". Devpost closes Wed Dec 9, 07:30 IST (Dec 8, 6 pm PT); the plan is to submit Mon
 Dec 7 and keep editing until the deadline.**
-- **Live this week:** v0.0.1.120 (Dec 5): the Sunday pick never locks in the generated
+- **Live this week:** v0.0.1.122 (Dec 6): a lantern keeps its player's snoovatar when the
+  phone sends none (`snoovatarFor` in `server/core/game.ts`: phone, stored picture,
+  `reddit.getSnoovatarUrl` capped at `SKY.snoovatarLookupMs`, then the seal; also at Builder
+  publish; found on Sunday #13, Maulik's live lantern showed "D"). v0.0.1.120 (Dec 5): the Sunday pick never locks in the generated
   island because Reddit failed to give the votes: a run with no winner and unread scores
   stores nothing ("not settled, will try again"), the half-hourly task retries, and Sunday's
   post (`final: true`) is the last chance. v0.0.1.118 (Dec 5): one lantern per player in the sky (`skyDraw` in
