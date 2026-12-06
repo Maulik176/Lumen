@@ -86,7 +86,7 @@ u/mohak2605 locking in mid-take), T2 (desktop Fullscreen, webcam off), T5 (See o
 Share, the comment). Their clickstreams are in
 this file's history (commit c6e4325).
 
-**Still to record:** nothing, unless the card picture is fixed in time: then one new island published from the iPhone, for the post with its picture (beat 7's last second). T4 + T6 is done (run 12), T3b too (run 13, Dec 6).
+**Still to record:** T7, beat 7 in full on a new island, once the card picture fix is live (Maulik chose this on Dec 6). T4 + T6 is done (run 12), T3b too (run 13, Dec 6).
 
 **Before every phone take:** Focus / Do Not Disturb on; the ring switch off silent (the chimes
 matter); Settings → Accessibility → Motion → **Reduce Motion off**; brightness full; the Reddit
@@ -216,6 +216,19 @@ next week's running, so it does not compete with u/SolariaHues' islands.
 5. Do not touch: night over the board, the lanterns bloom, a small lantern lifts away (about
    3 s), and the new post opens. Hold 3 s on the post and its picture.
 6. Stop the recording.
+
+### T7 · after the card picture fix is live · build and publish Orchard Dusk · beat 7 in full
+
+Maulik chose this on Dec 6. An island published from an iPhone got no 3D picture on its card
+(run 13; the fix needs his "upload"). Petal Crossing's post can't get one afterwards, so beat 7
+is re-recorded in one take on a new island, Orchard Dusk: build, Check, Test, Publish, and the
+new post with its picture. The island is a 7x7 Blossom with a sun, three coloured lanterns and a
+prism to place, par 3. Gentle, one answer (exact solver and the server's own check, Dec 6). It
+takes about 20 s to place.
+
+The guide pictures are in `captures/2026-12-06-builder-guide/` (`1-build.png`, `2-test.png`). They
+are kept out of the repo because they hold the answer. The clickstream was sent in the chat.
+Record only after the main session says the fix is live. T3a and run 13 stay as spares.
 
 **Permissions:** u/SolariaHues said yes (Dec 4, asked by Maulik): their name, lantern and
 islands may be in the video (T1's sky, board and Community tab, T5's list, T4). Still to ask:
