@@ -61,7 +61,69 @@ export type Effects = {
     /** The player made a Sunday pick: their flair keeps "Islandwright" (E7). */
     islandwright: boolean;
   }) => Promise<void>;
+  /**
+   * Reddit's own lookup of a player's snoovatar (`reddit.getSnoovatarUrl`), the last fallback
+   * when the phone sent none and none is stored (Dec 6). May be slow to learn a new avatar.
+   */
+  snoovatarOf?: (username: string) => Promise<string | undefined>;
 };
+
+/** Where a refused address came from, for the log: host and first folder only. */
+function addressShape(value: string): string {
+  try {
+    const url = new URL(value);
+    return `${url.protocol}//${url.host}/${url.pathname.split('/')[1] ?? ''}/... (${value.length} chars)`;
+  } catch {
+    return `not an address (${value.length} chars)`;
+  }
+}
+
+/**
+ * The picture a player's lantern carries (Dec 6). First the address their phone sent, if it is
+ * on Reddit's image host; else the last picture stored for them; else Reddit's own lookup; else
+ * '' (the seal with their first letter). On Dec 6 a phone sent none for a player with a
+ * snoovatar, and the sky showed his letter to everyone else. Never fails: a lookup that throws
+ * leaves the seal.
+ */
+export async function snoovatarFor(
+  store: Store,
+  username: string,
+  sent: unknown,
+  lookUp?: (username: string) => Promise<string | undefined>
+): Promise<string> {
+  const fresh = cleanSnoovatar(sent);
+  if (fresh !== '') return fresh;
+  if (typeof sent === 'string' && sent !== '')
+    console.log(
+      `Snoovatar address refused for u/${username}: ${addressShape(sent)}`
+    );
+  const [stored] = await store
+    .hMGet(KEYS.avatars, [username])
+    .catch((): (string | null)[] => []);
+  const kept = cleanSnoovatar(stored);
+  if (kept !== '') {
+    console.log(
+      `Snoovatar: none usable from u/${username}'s phone; the stored one is used`
+    );
+    return kept;
+  }
+  if (lookUp === undefined) return '';
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const looked = cleanSnoovatar(
+    await Promise.race([
+      lookUp(username).catch(() => undefined),
+      new Promise<undefined>((done) => {
+        timer = setTimeout(() => done(undefined), SKY.snoovatarLookupMs);
+      }),
+    ])
+  );
+  clearTimeout(timer);
+  if (looked !== '')
+    console.log(
+      `Snoovatar: none usable from u/${username}'s phone; Reddit's lookup is used`
+    );
+  return looked;
+}
 
 const MS_PER_DAY = 86_400_000;
 
@@ -500,7 +562,12 @@ export async function lockIn(
   const lantern: SkyLantern = {
     u: player.username,
     s: style,
-    a: cleanSnoovatar(input.snoovatar),
+    a: await snoovatarFor(
+      store,
+      player.username,
+      input.snoovatar,
+      effects.snoovatarOf
+    ),
   };
 
   const writes: Promise<unknown>[] = [

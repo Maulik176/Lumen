@@ -39,6 +39,9 @@ unless it says "docs".
 **Build:** on a ranked solve the client sends its own `context.snoovatar` with the submission.
 The server accepts it only if it is an `https://i.redd.it/snoovatar/` URL, stores it with the sky
 lantern and leaderboard row, and falls back to `reddit.getSnoovatarUrl` and then to the glyph.
+(The fallbacks were only built on Dec 6, after a live lantern showed a letter for a player with
+a snoovatar: `snoovatarFor` in `server/core/game.ts` tries the phone's address, then the stored
+picture, then `getSnoovatarUrl` with a short time cap.)
 Other players' lanterns load that URL directly as a texture. Budget: a 380 x 501 PNG per lantern
 is too much for 300 lanterns, so the sky draws snoovatars only for the nearest few (count in
 `config.ts`), downscaled into one shared atlas, and glyphs or plain lanterns for the rest.

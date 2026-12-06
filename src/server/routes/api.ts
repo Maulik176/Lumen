@@ -132,6 +132,8 @@ async function body(request: {
 
 /** After a ranked solve: flair and the sky broadcast. Both are decoration and may fail quietly. */
 const effects: Effects = {
+  // Dec 6: the last fallback for a lantern's picture when the phone sent none.
+  snoovatarOf: (username) => reddit.getSnoovatarUrl(username),
   async onRanked({ player, result, lantern, islandwright }) {
     await Promise.allSettled([
       realtime.send(skyChannel(result.day), lantern),

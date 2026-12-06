@@ -444,7 +444,7 @@ How the work is laid out (so a fresh session can continue):
   `difficulty.ts` counts "prism used as a turn" as its own factor.
 - **Decoys** are misleading paths, never lanterns that must stay dark.
 - **Reduced motion** is a first-class path: the calm nightfall and release must be as beautiful
-  as the full version. Maulik's own phone has Reduce Motion on.
+  as the full version. (Maulik's own phone has Reduce Motion off: corrected Dec 6.)
 - **Testing devices:** iPhone now; Android arrives before Milestone 4. Until then also test in
   desktop Chrome with 4x CPU slowdown.
 

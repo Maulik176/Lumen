@@ -5,7 +5,6 @@
 import { Hono } from 'hono';
 import { context, media, reddit } from '@devvit/web/server';
 import {
-  cleanSnoovatar,
   type BuilderCheckResponse,
   type BuilderDraftResponse,
   type BuilderMineResponse,
@@ -29,6 +28,7 @@ import {
   startTest,
   takeCheckTurn,
 } from '../core/community';
+import { snoovatarFor } from '../core/game';
 import { resultsComment } from '../core/post';
 import { KEYS, redisStore as store } from '../core/store';
 import { whoIsAsking } from './api';
@@ -184,7 +184,17 @@ builder.post('/publish', async (c) => {
     {
       draft: fields['draft'],
       token: fields['token'],
-      avatar: cleanSnoovatar(fields['snoovatar']),
+      // The maker's picture on the card: the phone's address, else the stored one, else Reddit's
+      // lookup (the Dec 6 gap the sky had, here too).
+      avatar:
+        player === null
+          ? ''
+          : await snoovatarFor(
+              store,
+              player.username,
+              fields['snoovatar'],
+              (name) => reddit.getSnoovatarUrl(name)
+            ),
       nowMs: nowMs(),
       picture: fields['picture'],
       pictures: fields['pictures'],

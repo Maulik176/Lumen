@@ -1638,6 +1638,12 @@ export const SKY = {
   sheetColumns: 20,
   /** Snoovatars are fetched for at most this many lanterns a night; the rest show a letter seal. */
   snoovatarLoads: 60,
+  /**
+   * At Lock in, when the phone sent no usable snoovatar and none is stored, Reddit's own lookup
+   * gets this long before the lantern goes up with the letter seal (Dec 6). Players with no
+   * snoovatar ask every time, so it must stay short.
+   */
+  snoovatarLookupMs: 700,
   dayOpacity: 0.3,
   /** Portrait lanterns: ring distance, heights, size in tiles. */
   portraitRing: 13,

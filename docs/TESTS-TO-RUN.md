@@ -359,6 +359,19 @@ fade, tag). Class audit: no other place merges two nights of players.
   in: the other's lantern rises bright with "u/name" over it for 3 s, and no faint copy of them
   stays. While still playing, the small lit lantern rises beside the hint line, clear of the
   islets. Tap a lantern at the screen's edge: its name stays fully on screen.
+  **Result Sun Dec 6 (iPhone + Android, #13 Glade): PASS on the sky fix, one new P2.** Maulik's
+  faint #12 lantern (with his picture) faded as his live one rose; the "u/Dry_Promotion2506" tag
+  stayed on screen. **P2:** his live lantern rose on his brother's phone with a "D" seal, not his
+  snoovatar. Cause: the server's only source for a lantern's picture was the address the phone
+  sent at Lock in; PLATFORM.md promised fallbacks (the stored picture, Reddit's lookup) that were
+  never built, so a phone that sent none (or a refused shape) showed the letter to everyone. The
+  path had never run live before: every earlier live arrival was an account with no snoovatar.
+  **Fixed Dec 6** (`snoovatarFor` in `server/core/game.ts`, used at Lock in and at Builder
+  publish): the phone's address, else the stored picture, else `reddit.getSnoovatarUrl` (capped at
+  `SKY.snoovatarLookupMs`), else the seal; a refused address is logged by shape. Five tests replay
+  the Dec 6 case. **Confirm after upload:** the server log shows "Snoovatar: none usable from
+  u/...'s phone" or "Snoovatar address refused" on the next Lock in that hits it, and the other
+  phone sees the picture.
 
 ## 2. Fixed in code, never confirmed on a phone
 

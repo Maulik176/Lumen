@@ -27,6 +27,7 @@ import {
   saveProgress,
   sharedCommentOf,
   skyCount,
+  snoovatarFor,
 } from './game';
 import { KEYS, type Store } from './store';
 import { memoryStore } from './memory-store';
@@ -734,6 +735,119 @@ describe('the Android sky report (Nov 16)', () => {
       'https://i.redd.it/snoovatar/avatars/dry.png'
     );
     expect(sky.lanterns[1]?.a).toBe('');
+  });
+});
+
+// Dec 6, Sunday #13 on two phones: Maulik's live lantern rose with a "D" seal on his brother's
+// phone, while his faint lantern from #12 carried his picture. The phone sent no address at
+// Lock in, and the server's only source was that address (PLATFORM.md promised a fallback to the
+// stored picture and to Reddit's lookup; it was never built).
+describe('the Dec 6 sky: the picture when the phone sends none', () => {
+  const dry: Player = { userId: 't2_dry', username: 'Dry_Promotion2506' };
+  const picture = 'https://i.redd.it/snoovatar/avatars/dry.png';
+  const DAY = 24 * HOUR;
+
+  it('night two keeps the picture night one stored, in the sky and in the live message', async () => {
+    const { store, input } = setup();
+    const sent: string[] = [];
+    const effects: Effects = {
+      onRanked: async ({ lantern }) => {
+        sent.push(lantern.a);
+      },
+    };
+    await recordStart(store, dry, 1, DAY_ONE);
+    await lockIn(
+      store,
+      dry,
+      input(1, DAY_ONE + HOUR, { snoovatar: picture }),
+      effects
+    );
+    await recordStart(store, dry, 2, DAY_ONE + DAY);
+    await lockIn(store, dry, input(2, DAY_ONE + DAY + HOUR), effects);
+    expect((await readSky(store, 2)).lanterns[0]?.a).toBe(picture);
+    expect(sent).toEqual([picture, picture]);
+  });
+
+  it('an address in a shape the server refuses falls back to the stored picture, never to the refused one', async () => {
+    const { store, effects, input } = setup();
+    await recordStart(store, dry, 1, DAY_ONE);
+    await lockIn(
+      store,
+      dry,
+      input(1, DAY_ONE + HOUR, { snoovatar: picture }),
+      effects
+    );
+    await recordStart(store, dry, 2, DAY_ONE + DAY);
+    await lockIn(
+      store,
+      dry,
+      input(2, DAY_ONE + DAY + HOUR, {
+        snoovatar: 'https://evil.example/x.png',
+      }),
+      effects
+    );
+    expect((await readSky(store, 2)).lanterns[0]?.a).toBe(picture);
+  });
+
+  it("with nothing sent and nothing stored, Reddit's own lookup gives the picture, and it is kept", async () => {
+    const { store, input } = setup();
+    const effects: Effects = {
+      onRanked: async () => undefined,
+      snoovatarOf: async (name) =>
+        name === dry.username ? picture : undefined,
+    };
+    await recordStart(store, dry, 1, DAY_ONE);
+    await lockIn(store, dry, input(1, DAY_ONE + HOUR), effects);
+    expect((await readSky(store, 1)).lanterns[0]?.a).toBe(picture);
+    expect(await snoovatarFor(store, dry.username, undefined)).toBe(picture);
+  });
+
+  it('a lookup that fails or answers a foreign host leaves the seal, and the Lock in still counts', async () => {
+    const { store, input } = setup();
+    const failing: Effects = {
+      onRanked: async () => undefined,
+      snoovatarOf: async () => {
+        throw new Error('Reddit 503');
+      },
+    };
+    await recordStart(store, dry, 1, DAY_ONE);
+    const outcome = await lockIn(store, dry, input(1, DAY_ONE + HOUR), failing);
+    expect(outcome.ok).toBe(true);
+    expect((await readSky(store, 1)).lanterns[0]?.a).toBe('');
+    const foreign: Effects = {
+      onRanked: async () => undefined,
+      snoovatarOf: async () => 'https://evil.example/x.png',
+    };
+    await recordStart(store, ana, 1, DAY_ONE);
+    await lockIn(store, ana, input(1, DAY_ONE + HOUR), foreign);
+    expect((await readSky(store, 1)).lanterns[1]?.a).toBe('');
+  });
+
+  it('a lookup that never answers holds Lock in up for SKY.snoovatarLookupMs at most', async () => {
+    const { store, input } = setup();
+    const hanging: Effects = {
+      onRanked: async () => undefined,
+      snoovatarOf: () => new Promise<undefined>(() => undefined),
+    };
+    await recordStart(store, dry, 1, DAY_ONE);
+    const started = performance.now();
+    const outcome = await lockIn(store, dry, input(1, DAY_ONE + HOUR), hanging);
+    expect(outcome.ok).toBe(true);
+    expect(performance.now() - started).toBeLessThan(
+      SKY.snoovatarLookupMs + 1500
+    );
+    expect((await readSky(store, 1)).lanterns[0]?.a).toBe('');
+  });
+
+  it('a player with no snoovatar anywhere keeps the seal with their first letter', async () => {
+    const { store, input } = setup();
+    const effects: Effects = {
+      onRanked: async () => undefined,
+      snoovatarOf: async () => undefined,
+    };
+    await recordStart(store, dry, 1, DAY_ONE);
+    await lockIn(store, dry, input(1, DAY_ONE + HOUR), effects);
+    expect((await readSky(store, 1)).lanterns[0]?.a).toBe('');
   });
 });
 
