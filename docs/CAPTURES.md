@@ -425,8 +425,8 @@ The recordings are **`2026-12-06-phone-video/t6t4-maulik-iphone-dec6.mp4`** and
 | iPhone | 2:17 | 1290x2796 | 60 fps |
 | Android | 1:37 | 864x1920 | about 24 fps |
 
-- The brother played on his second account, whose lantern shows an "H" seal (the account has no
-  snoovatar).
+- The brother played on his second account, u/Historical_Air9079 (Maulik agreed Dec 6 that it may
+  be shown). Its lantern shows an "H" seal: the account has no snoovatar.
 - His Android clock runs about 40 s behind Maulik's.
 - **H1 (the v0.0.1.118 sky fix) passed on real phones.** On the brother's phone, Maulik's
   faint copy from last night fades as his bright lantern rises, and the "u/Dry_Promotion2506"
@@ -441,7 +441,7 @@ The recordings are **`2026-12-06-phone-video/t6t4-maulik-iphone-dec6.mp4`** and
 | Maulik 00:08-00:12 | **The feed card:** "Lumen #13 · Glade · Sunday · Gentle · Island by u/SolariaHues", the card's picture, "Be the first to light it tonight". Crop off the status bar and Mod Tools |
 | Maulik 00:13-00:15 | Loading (cut) |
 | Maulik 00:16-00:26 | Placing: "Bend the light into the lantern", a mirror, "Tap it again to turn it", the prism splits the light; "All lit" at 00:26 |
-| Maulik 00:32-00:35 | **The live arrival during play:** "u/H… just lit Glade", and his lit lantern with its "H" glows above the island and fades by 00:36 (the 36 px fix reads on the phone) |
+| Maulik 00:32-00:35 | **The live arrival during play:** "u/Historical_Air9079 just lit Glade", and his lit lantern with its "H" glows above the island and fades by 00:36 (the 36 px fix reads on the phone) |
 | Maulik 00:36-00:57 | Idle, waiting for the line to clear (cut) |
 | Maulik 00:58-01:03 | Keep refining, then Rotate |
 | Maulik 01:08-01:22 | Lock in, night falls through a red dusk, the lanterns bloom, his lantern lifts and the camera follows it up; "2 lanterns tonight" |
@@ -482,5 +482,5 @@ Beat-by-beat verdicts and the re-takes that replace these are in `docs/VIDEO.md`
 | 7 (Dec 3, Mac screen recording) | **Phone sky 01:15-01:55: ready (beat 1). Desktop modal 02:38-02:59: ready (beat 10).** Fullscreen: not usable | Maulik accepted the cursor and the lantern by "You" (Dec 3), so the phone sky (crop x 2540-3320, y 430-2010) and the modal (cropped clear of the webcam) pass. Desktop Fullscreen: the webcam bubble sits over the sky in every frame; T2 replaces it |
 | 8 (Dec 4, T3a, T1, T2, T5) | **Ready: beats 1-6, 7 (to "Ready to publish"), 9, 10** | Native iPhone recordings and a webcam-free desktop. Cut the opening seconds of every phone take (personal side drawer, moderator view) and the idle stretches. u/SolariaHues agreed to appear (Dec 4); the all-time board (ten strangers) stays out. T5's comment shows 1:07 against the card's 1:08 (fixed in v0.0.1.116; keep them apart in the edit). README media and the Devpost gallery are made from this run (section above) |
 | 10 (Dec 5, T6 two phones) | Not for the sky beat; rotate and prisms as fallback | The sky shot failed on the P0 faint-sky bug (run 10). Re-taken on Sunday #13 (run 12) |
-| 12 (Dec 6, T4 + T6 on #13) | **Ready: beats 5 (two phones), 8 (the community's Sunday), 9 (the Community view)**; beat 3 as a spare | Maulik keeps it despite the "D" seal (P2, small on screen). Crop the opening 7 s, the status bars and the stale results count. Check that the brother's second account may be named before using the arrival line |
+| 12 (Dec 6, T4 + T6 on #13) | **Ready: beats 5 (two phones), 8 (the community's Sunday), 9 (the Community view)**; beat 3 as a spare | Maulik keeps it despite the "D" seal (P2, small on screen). Crop the opening 7 s, the status bars and the stale results count. u/Historical_Air9079 may be shown (Maulik, Dec 6) |
 | Walkthrough, Nov 30 | Fallback only | iPhone Mirroring: the cursor in most stretches, a ~440 px wide phone, the old bunched sky (never use its sky stretches), See others' islands without "(#1)". Crop about x 1190-1630, y 205-960: the earlier crop (y 45-1045) takes in the Claude window's text |
