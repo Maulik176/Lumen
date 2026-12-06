@@ -159,28 +159,29 @@ u/SolariaHues agreed on Dec 4 to appear.
 **Maulik must not open #13's game before the take.** The clock starts when the island first
 appears, and the result card would show hours. The feed card alone is fine.
 
-First, look at the pinned post. If it is the generated "Lumen #13 · Sleet Stair" (no community
-island won), still record the take but skip steps 9 to 11. Its answer is in the chat (Dec 5),
-checked with the engine. Answers stay out of this public file.
+#13 is u/SolariaHues' **Glade** (par 4, Gentle; pick confirmed by Maulik's screenshots, Dec 6).
+Answer guide, checked with the engine (par 4, one answer, the last piece a prism):
+`captures/2026-12-06-retake-guide/t6-t4-glade.png`, sent in the chat. Answers stay out of this
+public file.
 
 Your brother, on his Android, before you start:
 1. Do Not Disturb on **before** recording; never open the control centre during the take (on
    Dec 5 his notifications and control centre were recorded). Screen recorder: media sound on,
    microphone off, show touches off.
-2. r/lumen_game_dev → the pinned #13 post → **Light the lanterns** → solve it at par → on "All
-   lit" do **not** tap Lock in.
-3. Screenshot his solved board and send it to you: that is your answer.
-4. Start his recording and wait for your "now".
+2. r/lumen_game_dev → the pinned #13 post → **Light the lanterns** → the four pieces from the
+   guide → on "All lit · 4 pieces (par 4)" do **not** tap Lock in.
+3. Start his recording and wait for your "now".
 
 You, on the iPhone:
 1. Start the screen recording. Reddit app → r/lumen_game_dev → the pinned "Lumen #13 · Island by
    u/<name>" card: hold 2 s.
 2. **Light the lanterns**: hold 2 s.
-3. Place every piece but the last, from his screenshot, one second apart.
+3. Pieces 1, 2 and 3 from the guide, one second apart.
 4. Say **"now"**. He taps **Lock in**, then does not touch his phone. On yours: "u/mohak2605 just
    lit <island>" and a small lit lantern rising beside the line. Do not tap for 4 s.
 5. **Rotate** four times, one second apart: a full turn.
-6. The last piece. "All lit": hold 1 s, **Lock in**. Do not touch for 30 s (night, blooms, your
+6. Piece 4, the prism (three taps): the light splits, red up, blue down and round. "All lit":
+   hold 1 s, **Lock in**. Do not touch for 30 s (night, blooms, your
    lantern rising, the card).
 7. Your brother watches his sky: your lantern rises **bright** with "u/Dry_Promotion2506" over it
    for 3 s, and no faint copy of you stays. Then he taps a lantern at the screen's edge (its name
@@ -189,8 +190,8 @@ You, on the iPhone:
 9. On your result card, hold 3 s on "Island by u/<name>, chosen by the community".
 10. Close the game (X, top left) → scroll to the comments: the thank-you comment naming this
     week's builders: scroll slowly, hold 4 s.
-11. Back to the feed → the winning island's own post → its comments → "Chosen as Sunday's
-    island": hold 3 s.
+11. Scroll up to the stickied "Results for Lumen #13 · Glade" comment → tap its link to Glade's
+    own post → its comments → "Chosen as Sunday's island": hold 3 s → back.
 12. Back to #13 → **See tonight's sky** → **Explore past islands** → **Community**: hold 3 s on
     the pick card → back arrow.
 13. Stop the recording. AirDrop yours; he sends his at full quality (Google Drive or a cable).
