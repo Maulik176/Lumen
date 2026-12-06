@@ -7,7 +7,7 @@ invented. Sources: `docs/SUBMISSION.md` ("The write-ups of all 14 winners", "The
 judges", "A note for judges") and `docs/CAPTURES.md` ("Made from run 8": the 13 gallery items).
 
 Placeholders: `[[PLAYERS_ALL_TIME]]`, `[[COMMUNITY_ISLANDS]]`, `[[BUILDERS]]`, `[[BUSIEST_NIGHT]]`,
-`[[VIDEO_URL]]`, `[[TEST_POST_URL]]`, `[[SUNDAY_13_WINNER]]`.
+`[[VIDEO_URL]]`, `[[TEST_POST_URL]]`.
 
 ---
 
@@ -79,7 +79,7 @@ Devvit Web, Three.js, Hono and Redis; every model built in code, every sound syn
 
 ## Accomplishments that we're proud of
 
-Live since Nov 26, two weeks after the first commit: [[PLAYERS_ALL_TIME]] players, [[COMMUNITY_ISLANDS]] islands by [[BUILDERS]] builders, [[BUSIEST_NIGHT]] lanterns on the busiest night. On Dec 6, [[SUNDAY_13_WINNER]] became the first player-made Sunday.
+Live since Nov 26, two weeks after the first commit: [[PLAYERS_ALL_TIME]] players, [[COMMUNITY_ISLANDS]] islands by [[BUILDERS]] builders, [[BUSIEST_NIGHT]] lanterns on the busiest night. On Dec 6, u/SolariaHues' Glade became the first player-made Sunday.
 
 ## What we learned
 

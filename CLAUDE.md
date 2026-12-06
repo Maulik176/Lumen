@@ -30,10 +30,9 @@ Dec 7 and keep editing until the deadline.**
   `docs/SUBMISSION.md` and the final checklist. Only stage your own files: both sessions share
   this checkout.
 - **Pending, in order:**
-  1. **Sun Dec 6:** first read the log line "Sunday pick for day 13" (`npx devvit logs
-     lumen_game_dev lumen-game --since 12h`): only u/SolariaHues' three islands are in the
-     running (Serenity par 6, Glade par 4, Wonderland par 6; one had 3 votes on Dec 5, the
-     others 2); par 6 always clears the difficulty floor (60 from par alone). Then T6 re-take on #13 with both phones (= phone check H1 in TESTS-TO-RUN 1g:
+  1. **Sun Dec 6:** the first community Sunday worked: "Sunday pick for day 13: Glade by
+     u/SolariaHues (score 3, par 4; 3 islands considered)" at 01:31 IST; the thank-you comment
+     hit a 5 s rate limit once and went through 3 s later. Then T6 re-take on #13 with both phones (= phone check H1 in TESTS-TO-RUN 1g:
      the other brother's lantern rises bright with "u/name", no faint copy left); T4 (the Sunday
      post); T3b publish Petal Crossing after the pick (test it again first: a passed test lasts
      24 h). The video session cuts the video (under 60 s, YouTube).
