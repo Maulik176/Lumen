@@ -77,3 +77,31 @@ the hackathon pages we've read show, Reddit hasn't run yet. Pick one, or write y
 ## 4. How did you hear about the hackathon? (required)
 
 **A post on reddit** (Maulik, Dec 7: "I heard about it from a subreddit itself").
+
+---
+
+## Page 2: Developer Experience
+
+### How satisfied are you with the developer experience? (1-5, required)
+
+**4** (Maulik's choice, Dec 7).
+
+### Why did you choose this rating?
+
+Page 1 covered what the platform can do; this answer is about the day-to-day tooling.
+
+> Four, because the loop from code to a live post is short and the template got us running in
+> an hour. One point lost to tooling we had to build ourselves:
+> 1. **No local runtime.** Redis, realtime, the scheduler and the Reddit API only exist on Reddit,
+>    so we wrote our own in-memory stand-in to run the server code locally and test with fake
+>    crowds. An official local emulator (or mocks in the SDK) would save every team that work.
+> 2. **No way to test a daily game's calendar.** Cron jobs fire only on real time, so we built our
+>    own dev clock and mod-menu triggers to post "tomorrow" today. A "run this scheduled job now"
+>    button, or a simulated date for a playtest install, would help every daily game.
+> 3. **Playtest uploads on every file change.** Vite empties its output folder while rebuilding,
+>    and one upload went out without a page. We now build to a staging folder and copy only a
+>    checked build. An upload-on-command mode, or an upload that refuses a missing entry page,
+>    would prevent it.
+> 4. **The CLI login expires within hours**, and the docs site refuses automated readers, so AI
+>    coding assistants can't read it (the devvit-docs repo on GitHub worked). An llms.txt or a
+>    docs bundle would help.
