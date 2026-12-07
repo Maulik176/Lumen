@@ -115,10 +115,6 @@ Lumen went live on Nov 26, two weeks after my first commit. In 12 nights, 19 peo
 
 I cut the Island Builder on Nov 14 to protect the daily game and brought it back five days later. It became the most important part: on Reddit, players make things too. They shaped the details as well: u/SolariaHues asked which way a prism splits colours, so a card shows it, and a player puzzled by my icons is why every button has a word.
 
-## What's next
-
-When two colours share the same tiles, the top one hides the other. I'll give them separate lanes once judging is over.
-
 ## Try it
 
 Start with [Lumen #14, Sparrow Hearth](https://www.reddit.com/r/lumen_game_dev/comments/1yeosfq/lumen_14_sparrow_hearth_monday_gentle/). Tonight's island is always the top post of [r/lumen_game_dev](https://www.reddit.com/r/lumen_game_dev/).
