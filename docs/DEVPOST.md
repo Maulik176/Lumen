@@ -6,7 +6,9 @@ Placeholders in double brackets wait for Maulik's real numbers and links; nothin
 invented. Sources: `docs/SUBMISSION.md` ("The write-ups of all 14 winners", "The example post for
 judges", "A note for judges") and `docs/CAPTURES.md` ("Made from run 8": the 13 gallery items).
 
-Placeholder left: `[[VIDEO_URL]]`. The Accomplishments numbers were read from the live game on
+**Rewritten Mon Dec 7 evening in a plain, human voice** (Maulik: the first version read as
+AI-written). Same facts, no bold taglines or slogan-shaped bullets, one real bug story under
+Challenges, 500 words. Placeholder left: `[[VIDEO_URL]]`. The Accomplishments numbers were read from the live game on
 Mon Dec 7 afternoon (section 9).
 
 ---
@@ -19,7 +21,7 @@ fill in what's ready now and add the last two links when they come.
 | # | Field | Answer | Who | State (Dec 7) |
 |---|---|---|---|---|
 | 1 | Project name | Lumen (section 1) | Maulik pastes | Ready |
-| 2 | Elevator pitch | Section 1 (177 characters) | Maulik pastes | Ready |
+| 2 | Elevator pitch | Section 1 (178 characters) | Maulik pastes | Ready |
 | 3 | Thumbnail (3:2, 5 MB max) | `content/brand/png/devpost-thumbnail-game-1500x1000.png` (Nov 17) or the new one being made | Video session / Maulik | Being redone |
 | 4 | About the project | Section 2, between the markers | Maulik pastes | Ready |
 | 5 | Built with | Section 3 | Maulik types | Ready |
@@ -27,7 +29,7 @@ fill in what's ready now and add the last two links when they come.
 | 7 | Image gallery (13, in order) | `captures/2026-12-04-devpost-gallery/` 01-13, all 3:2, under 5 MB (cover GIF 2.7 MB) | Maulik uploads | Ready |
 | 8 | Video demo link | Public YouTube link, 0:58 | Video session / Maulik | Rendering done; upload pending |
 | 9 | Additional info: category, username, app listing, test post, subreddit, ported | Section 6 | Maulik pastes | Ready |
-| 10 | Feedback survey (separate Google form) | `docs/FEEDBACK-SURVEY.md` | Maulik | Page 1 drafted; three answers are his |
+| 10 | Feedback survey (separate Google form) | `docs/FEEDBACK-SURVEY.md` | Maulik | Pages 1-4 drafted (rewritten Dec 7 evening); scores on pages 3-4 are his |
 
 Before pressing Submit: the video is **public**, and the #14 link opens the post. The subreddit
 has 12 members (checked Dec 7; the limit is 200). After: the cold judge
@@ -40,17 +42,18 @@ page shows the video and every link.
 
 **Name:** Lumen
 
-**Elevator pitch (my pick), 177 of 200 characters:**
+**Elevator pitch (my pick, Dec 7 evening), 178 of 200 characters:**
 
-> A daily 3D light puzzle inside a Reddit post: bend the light into every lantern, send your own lantern up into one shared sky, and build islands for the whole subreddit to play.
+> A new 3D light puzzle every night, right in a Reddit post. Light every lantern, watch yours float up into a sky shared with everyone who solved it, and build islands for the sub.
 
-Why: the judges wrote last year's winning blurb by repeating BridgeDit's tagline, and they opened
-it by naming the genre ("3D cozy bridge building puzzle game"). This sentence hands them the same
-shape in one breath: what it is (a daily 3D light puzzle), where it lives (a Reddit post), the
-play ("bend the light into every lantern", the game's own line on the feed card), the shared sky,
-and players building islands for the subreddit.
+Why: plain words, the way a person says it, and still the shape judges liked in last year's
+winning blurb: the genre first (a 3D light puzzle), where it lives (a Reddit post), the payoff
+(your lantern in a shared sky) and players building islands.
 
 **Alternates:**
+
+- 177 characters (the earlier pick, more polished):
+  > A daily 3D light puzzle inside a Reddit post: bend the light into every lantern, send your own lantern up into one shared sky, and build islands for the whole subreddit to play.
 
 - 146 characters (the CLAUDE.md draft; says "every night" best, but has no genre word):
   > A new island every night: bend the light into every lantern, send your own lantern up into one shared sky, and build islands for everyone to play.
@@ -69,61 +72,62 @@ headings; these use them in the first person (Maulik built Lumen alone).
 <!-- ABOUT START -->
 ## Inspiration
 
-I wanted a daily puzzle whose ending is shared. Every night a tiny floating island waits at dusk; when its last lantern catches, night falls, and your own lantern rises into one sky the whole subreddit watches fill up.
+I wanted a daily puzzle where finishing isn't the end. When you light the last lantern on tonight's island, night falls and your lantern floats up into a sky shared with everyone who solved it.
 
 ## What it does
 
-- **One sky, shared** with everyone who lit tonight's island.
-- **A new island every night, right in the post.** Five worlds, Gentle on Monday to Fiendish by Saturday. Anyone can play.
-- **Bend the light.** Tap to place a mirror, again to turn it, once more for a prism.
-- **Never alone on the island.** "u/name just lit Hoar Shallows" arrives as you play.
-- **Lock in, and night falls.** The lanterns bloom, and yours carries your snoovatar up.
-- **Tonight's board, and how they lit it.** Fewest pieces, then fastest; tap a top island to see it lit.
-- **Build your own island.** The solver proves it and sets par; you light it, then publish it.
-- **Sunday belongs to the players.** The week's best-voted island can become everyone's Sunday.
-- **Every past island, one map,** to play for practice.
-- **Every island is proven:** par, the fewest pieces that light it, is the true minimum.
-- **On any device,** phone first, with a shape on every colour and a calm path for Reduce Motion.
+A new island every night, played right in the post. Tap a tile to drop a mirror, again to turn it, a third time for a prism, and light every lantern. Par is the fewest pieces it can be done in. Mondays are gentle; Saturdays are hard.
+
+Lock in and night falls, the lanterns bloom, and yours rises with your snoovatar. Other players' lanterns drift in while you play.
+
+Also in there:
+
+- a nightly board; open the top islands to see how people lit them
+- an Island Builder: the server proves your island and sets its par, you light it, then it's posted
+- the week's best-voted player island can become Sunday's
+- a map of every past island
+- five worlds, shapes for colour-blind players, and a calm version for Reduce Motion
 
 ## What makes it Reddity
 
-- **Realtime:** lanterns arrive live.
-- **Snoovatars** on lanterns and the board.
-- **Comments:** a stickied results thread; Share replies there, only on your tap.
-- **Flair:** medal, streak, and Islandwright for Sunday's maker.
-- **Posts and votes:** players' islands are posts; votes pick Sunday; builders are thanked by name.
-- **Scheduler, pins, mod tools:** tonight's island posts and pins itself; mods can exclude an island from Sunday.
+- realtime for the live lanterns
+- snoovatars on lanterns and the board
+- a stickied results comment; Share replies there, only when you tap
+- flair for medals, streaks, and "Islandwright" for Sunday's maker
+- player islands are posts, upvotes pick Sunday, and Sunday's post thanks every builder
+- scheduled posts and pins; mods can keep an island out of Sunday
 
 ## How I built it
 
-Devvit Web, Three.js, Hono and Redis; every model built in code, every sound synthesised. The server re-traces every answer and keeps its own clock. One exact solver proves all 90 pars and checks every player's island before publishing. 537 tests, including 500-player nights.
+Devvit Web, Three.js, Hono and Redis. Every model is built in code and every sound is synthesised. The server re-traces every answer and keeps its own clock. An exact solver proved par for all 90 islands and checks every island players build. 537 tests, including 500-player nights.
 
 ## Challenges I ran into
 
-**A note for judges: Lumen is a playtest build,** as the hackathon asks. So Reddit posts players' shares and islands from the app's account (Lumen names the player in every line) and records no Devvit Journeys.
+Before launch, a real player went missing from "See others' islands" because they'd placed exactly my board: two of my features disagreed about what a row meant. Now every list is tested from every player's seat.
+
+A note for judges: Lumen is a playtest build, as the hackathon asks, so Reddit posts players' shares and islands from the app's account. That's why every line names the player. No Journeys are recorded either.
 
 ## Accomplishments that I'm proud of
 
-Live since Nov 26, two weeks after the first commit. In its first 12 nights, 19 players hit par, the daily island was solved 55 times, and 9 islands were published from the Builder, five of them by u/SolariaHues. On Dec 6, u/SolariaHues' Glade became the first player-made Sunday.
+Lumen went live on Nov 26, two weeks after my first commit. In 12 nights, 19 people hit par, the daily island was solved 55 times, and 9 islands were published with the Builder, five by u/SolariaHues. On Dec 6 their Glade became the first Sunday island made by a player. Small numbers, but real ones.
 
 ## What I learned
 
-I cut the Island Builder on Nov 14 to protect the daily game. It came back on Nov 19 as Lumen's most important feature: on Reddit, players make content too. Players shaped the rest: u/SolariaHues asked which way a prism splits colours, so a card shows it; icons that puzzled a player now have words.
+I cut the Island Builder on Nov 14 to protect the daily game and brought it back five days later. It became the most important part: on Reddit, players make things too. They shaped the details as well: u/SolariaHues asked which way a prism splits colours, so a card shows it, and a player puzzled by my icons is why every button has a word.
 
 ## What's next
 
-Lanes of their own for two colours sharing a path, so neither hides the other.
+When two colours share the same tiles, the top one hides the other. I'll give them separate lanes once judging is over.
 
 ## Try it
 
 Start with [Lumen #14, Sparrow Hearth](https://www.reddit.com/r/lumen_game_dev/comments/1yeosfq/lumen_14_sparrow_hearth_monday_gentle/). Tonight's island is always the top post of [r/lumen_game_dev](https://www.reddit.com/r/lumen_game_dev/).
 <!-- ABOUT END -->
 
-**Word count (Dec 7): 482 words of text, plus 28 in Devpost's fixed headings.** Counted on the
-text above with links, list marks and bold stripped. That is above the brief's 350 to 450 and
-just inside the named winners' 263 to 488. If Maulik wants nearer 425, the cheapest cut is "What's next" (15
-words plus its heading; open question 5); the "Scheduler, pins, mod tools" line (17) is next, but
-it carries lesson 4's moderator tools. Re-count after filling the placeholders:
+**Word count (Dec 7 evening): 500 words of text, plus Devpost's fixed headings.** Counted on the
+text above with links, list marks and bold stripped. That is a little over the named winners' 263
+to 488. To get under 488, the cheapest cuts are "What's next" (21 words plus its heading; open
+question 5) or "Small numbers, but real ones." (5). Re-count after any edit:
 
 ```
 node -e "const t=require('fs').readFileSync('docs/DEVPOST.md','utf8').split('<!-- ABOUT START -->')[1].split('<!-- ABOUT END -->')[0].split('\n').filter(l=>!l.startsWith('#')).join('\n').replace(/\]\([^)]*\)/g,']').replace(/^\s*-\s+/gm,'').replace(/[*\[\]\x60>]/g,' ');console.log(t.split(/\s+/).filter(Boolean).length)"
@@ -138,33 +142,16 @@ words (the island waiting at dusk, the moment the last lantern catches) and PROM
 recap (one sky the whole subreddit watches fill up). "Bend the light" in the next section makes
 the play clear without a comparison.
 
-**How the gallery maps to "What it does".** One bullet per gallery picture, in the gallery's
-order, each opening with that picture's headline in sentence case, so a judge flicking the
-gallery and reading the list sees the same story. Thirteen pictures, eleven bullets: 02 + 03 and
-07 + 08 share a bullet each, because each pair is one moment (the card in the feed and what's on
-it; the board and the islands behind it).
+**What it does no longer mirrors the gallery headlines** (Dec 7 evening). The first version had one
+bold, slogan-shaped bullet per gallery picture ("**Bend the light.**", "**Never alone on the
+island.**"), which read as machine-written. Now it says what you do in plain sentences, and the
+gallery (`captures/2026-12-04-devpost-gallery/` 01-13) carries the picture-by-picture story on
+its own.
 
-| Gallery (`captures/2026-12-04-devpost-gallery/`) | Bullet in "What it does" |
-|---|---|
-| 01 ONE SKY, SHARED (cover GIF) | One sky, shared |
-| 02 A NEW ISLAND EVERY NIGHT + 03 PLAYS RIGHT IN THE POST | A new island every night, right in the post |
-| 04 BEND THE LIGHT | Bend the light |
-| 05 NEVER ALONE ON THE ISLAND | Never alone on the island |
-| 06 LOCK IN, AND NIGHT FALLS | Lock in, and night falls |
-| 07 TONIGHT'S BOARD + 08 HOW DID THEY LIGHT IT? | Tonight's board, and how they lit it |
-| 09 BUILD YOUR OWN ISLAND | Build your own island |
-| 10 SUNDAY BELONGS TO THE PLAYERS | Sunday belongs to the players |
-| 11 EVERY PAST ISLAND, ONE MAP | Every past island, one map |
-| 12 EVERY ISLAND IS PROVEN | Every island is proven |
-| 13 ON ANY DEVICE | On any device |
-
-If a later take replaces a gallery item (CAPTURES.md names three candidates: a share in the
-results thread, two phones under one sky, Sunday's community post), change the matching bullet
-the same day.
-
-**The playtest note sits under "Challenges we ran into"**, opening with "A note for judges" in
-bold. A heading of its own cost words, and the constraint is a real one we built around (every
-line names the player because Reddit posts from the app's account).
+**Challenges has one real story** (the player who went missing because they placed the same board
+as Maulik, Nov 20) and then the playtest note for judges, without bold. The card picture saga
+(Reddit's unstated upload limit, then iPhones sending no picture, fixed Dec 6) was cut for length;
+it is in the feedback survey instead.
 
 **Left out on purpose** (true, but each costs words a tired judge won't spend; the README and
 the gallery carry most of them): streak lantern styles at 3, 7, 14 and 30 nights and the
@@ -183,7 +170,7 @@ forty rows (the fix is behind "500-player nights").
 
 Five, not the ten in CLAUDE.md's draft. Lesson 9: the winners kept "Built with" to three to five
 tags. `reddit` and `devvit-web` repeat `devvit` on a Reddit hackathon; `vite`, `vitest` and
-`hono` are tools a judge doesn't score (Hono is named in "How we built it"). `webaudio` stays
+`hono` are tools a judge doesn't score (Hono is named in "How I built it"). `webaudio` stays
 because it carries a claim: every sound is synthesised, there are no audio files.
 
 ---
@@ -217,7 +204,7 @@ because it carries a claim: every sound is synthesised, there are no audio files
 
 **Any free-text box for judges** (if the form has one; it repeats the About note, with why #14):
 
-> Lumen #14, Sparrow Hearth is a gentle first visit: the four-island tutorial, then a two-sun island with mirrors only. Tonight's island is always the top post of r/lumen_game_dev. Anyone can play, signed in or not; signed out, islands play for practice, and signing in ranks you. Lumen is a playtest build, as the hackathon asks: Reddit posts players' shares and islands from the app's account, so every line Lumen writes names the player, and Reddit records no Devvit Journeys for playtest builds.
+> Start with Lumen #14, Sparrow Hearth. It's a gentle one: a short tutorial, then an island with two suns and only mirrors. Tonight's island is always the top post in r/lumen_game_dev. You can play signed out (it counts as practice); sign in to be ranked. Lumen is a playtest build, as the hackathon asks, so Reddit posts players' shares and islands from the app's account. That's why every line Lumen writes names the player, and why no Journeys are recorded.
 
 Why #14 (`docs/SUBMISSION.md`, "The example post for judges"): during judging (Dec 9-16) every
 daily post is a past night and plays as practice, and #14 is the gentlest first visit, with no
@@ -226,6 +213,11 @@ warm-up offer and no rule cards before the island.
 ---
 
 ## 7. Judge read
+
+**Done on the earlier, polished version (Dec 6-7).** The Dec 7 evening rewrite keeps every fact
+and section, so the scores still hold; the quoted lines below are from the earlier text. The
+rewrite also folds "Every island is proven" into "Par is the fewest pieces it can be done in" and
+"An exact solver proved par for all 90 islands".
 
 Read as a judge with 40 entries to get through, scoring only what the text conveys (the game,
 gallery and video are scored separately).
@@ -274,7 +266,7 @@ playtest note moved under Challenges.
 1. **Real numbers: refreshed Dec 7** from the live game (section 9): 19 players on the all-time
    board (players who hit par at least once), 55 ranked solves of nights #3-#14, 9 islands from
    the Builder (u/SolariaHues 5, Maulik 4). Dropped: the busiest night (7 lanterns, launch night
-   #3: too small to help) and a builder count (2, one of them us). #14 was still being played (2
+   #3: too small to help) and a builder count (2, one of them Maulik). #14 was still being played (2
    solves): if submitting late on Dec 8, re-run the snippet and update 12 nights / 19 / 55.
 2. **Sunday #13: settled.** The pick chose Glade by u/SolariaHues (score 3, par 4), filled in.
 3. **The comparison game: settled (Dec 6).** None; the opening is Lumen's own.
@@ -291,7 +283,7 @@ playtest note moved under Challenges.
    Honorable Mentions ($1k), Devvit Helper (6 x $500) and Feedback Awards (5 x $200); there is no
    User Contributions or Mobile prize. Lumen enters Best Daily Game (not ported); Honorable
    Mentions need no entry. The feedback survey (Feedback Awards) is a separate task.
-9. **Length.** 465 words of text sits at the top of the brief's range. Drop "What's next" (and
+9. **Length.** 500 words of text (Dec 7 evening) sits just above the winners' range. Drop "What's next" (and
    the mod tools line, if you must) if you want it shorter; both are named under the word count.
 
 ---
@@ -347,6 +339,9 @@ Line numbers are for the tree at commit `5b91e7a` (Dec 5). "Run" means a run in
 | Back on Nov 19 as Lumen's most important feature | commit `980f6b2` (approved Nov 16); commit `e1f0fed` (Nov 19, "Island Builder, phase 1"); `BUILDER_PLAN.md:28` |
 | u/SolariaHues asked which way a prism splits colours; a card shows it | `src/shared/config.ts:349-351` (comment names u/SolariaHues, Nov 30); `src/shared/rules.ts:4`; commit `ba9c6a0` |
 | Icons that puzzled a player now have words | commit `bd64850` (Dec 3: a player's feedback, "a word under every button", the seat pass fails on a control without words) |
+| Before launch a real player went missing from See others' islands because they placed the same board as Maulik; two features disagreed about what a row meant; now every list is tested from every seat | `CLAUDE.md` "Nov 20 evening, the missing stranger" (Blossom Island #3; Phase 2's grouping of identical boards against the list's "don't show me twice" filter); quality rule 1, `src/server/core/accounted.test.ts` (every seat) |
+| Mondays are gentle; Saturdays are hard | as "Gentle on Monday to Fiendish by Saturday" above |
+| Other players' lanterns drift in while you play | `src/shared/arrival.ts`; `src/shared/config.ts` `skyLine`; run 8, T1 00:47-00:50 |
 | Lanes for two colours sharing a path (planned) | `CLAUDE.md` pending item 6 (after judging ends Dec 16, reported by a player) |
 | Lumen #14, Sparrow Hearth: a gentle first visit; two suns, mirrors only | `content/puzzles.json` day 14: Monday, blossom, par 2, score 42.3 (Gentle), two white suns, 0 prisms, no fixed mirrors or water; `src/shared/rules.ts:23-27` (so no rule cards); `docs/SUBMISSION.md:191-201` |
 | Tonight's island is always the top post | `src/shared/config.ts:1178-1180` (`PINS.top: true`, pinned in slot 1); `docs/SUBMISSION.md:199` |

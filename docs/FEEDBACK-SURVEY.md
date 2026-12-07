@@ -1,135 +1,135 @@
-# Developer Feedback Survey: draft answers (Mon Dec 7, 2026)
+# Developer Feedback Survey: draft answers (rewritten Mon Dec 7, 2026)
 
 The survey enters Lumen for the Feedback Awards (5 x $200). It is optional, and separate from the
 Devpost form. Maulik submits it from his own Google account; Claude only drafts the answers.
 
 - Link (from the hackathon page, "What to submit"): https://forms.gle/dW45UgK6SctevE756
-- Page 1 holds four questions. The later pages open only after page 1 is answered: paste them
-  here and Claude drafts those too.
-- Every fact below comes from `PLATFORM.md`, `docs/TESTS-TO-RUN.md` or the live logs. Nothing is
-  made up. Change anything that doesn't match your own view: the score and the source are yours.
+- Every fact comes from `PLATFORM.md`, `docs/TESTS-TO-RUN.md` or the live logs. Change anything
+  that doesn't match your own view: the scores are yours.
+- **Rewritten Dec 7 evening (Maulik: the first drafts read as AI, repetitive).** Now each page
+  covers different problems, nothing is said twice, and the answers read like a person typing:
+  plain sentences, no bold, no "problem + fix" pattern on every line, one short list in the whole
+  survey (page 3). Edit freely in your own words: anything that sounds more like you is better.
+
+Where each problem is now, so nothing repeats:
+
+| Page | Covers |
+|---|---|
+| 1 Why 8 | What worked; playtest vs published; the upload size limit; no way to see your own data |
+| 2 Developer experience | No local runtime; testing a daily schedule; playtest uploading on every save; CLI login |
+| 3 Documentation | Undocumented limits (channel names, expanded view, sessionStorage, cron, Journeys); docs blocked to AI tools |
+| 4 Community and support | The r/Devvit feedback request; known-issues list (the sign-out error) |
 
 ---
 
-## 1. How likely are you to recommend Reddit's Developer Platform to another dev? (1-10, required)
+## Page 1
 
-**8** (Maulik, Dec 7: kept the suggestion). The core worked: Three.js, realtime, snoovatars,
-flair, the scheduler and media uploads all held up on a live subreddit since Nov 26. The points
-lost are the rough edges in the next answer.
+### How likely are you to recommend Reddit's Developer Platform to another dev? (1-10)
 
-## 2. Why or why not?
+**8** (Maulik, Dec 7).
 
-> Devvit Web let me, building alone, ship a live daily 3D game in two weeks: Three.js, Hono and Redis
-> just worked, realtime reached a second phone in 0.2-0.4 s, snoovatars loaded as WebGL textures,
-> flair and the scheduler did what the docs say, and media.upload took a data URL straight from a
-> canvas. Lumen (r/lumen_game_dev) used all of them on real players.
+### Why or why not?
+
+> I built a full 3D game that runs inside a Reddit post, on my own, in about two weeks, and most
+> of the platform did what it said it would. Three.js, Hono and Redis worked out of the box. The
+> moment that sold me was locking in on one phone and seeing my lantern turn up on a second phone
+> a fraction of a second later.
 >
-> What cost me days, each with a fix I'd suggest:
-> 1. **Playtest builds behave differently from published ones, silently.** runAs: 'USER' posts as
->    the app for everyone but the owner, and Journeys answer "not recorded for playtest". I found
->    both by testing. A banner in the docs, or a dev-only log line when the fallback happens,
->    would save every hackathon team the same hunt.
-> 2. **media.upload has an unwritten size limit.** A JPEG data URL of about 40,000 characters
->    failed with "unable to get media lease", while 10,000-22,000 went through. I now cap at
->    22,000 and send a smaller backup. Please document the limit, or return an error that names it.
-> 3. **After a Reddit sign-out and back in, user actions fail** ("refresh token does not exist")
->    until the Reddit app is reopened. canRunAsUser exists but is experimental. A stable check,
->    and a documented message to show players, would help.
-> 4. **Post scores can come back unreadable.** Lumen's Sunday pick ranks players' islands by votes;
->    on Dec 5 some scores didn't come back, so I had to build retries. An upvote from a related
->    account also seemed not to count, which may be right but is invisible. A note on both would help anyone
->    building "the community chooses".
-> 5. **No way to look at your own app's live data.** To read my own player counts I pasted a
->    script into the browser console inside the game's frame. A read-only Redis viewer (or
->    `devvit redis get`) in the CLI or on developers.reddit.com would be a big help.
-> 6. **Small traps:** a realtime channel name with a hyphen throws synchronously and stops the
->    module; sessionStorage written in the feed view is gone in the expanded view on iOS; the
->    expanded view's size can't be chosen; the CLI login expires within hours; `devvit logs` keeps
->    about a week; a comment hit a 5-second rate limit once (RESOURCE_EXHAUSTED). Each is one line
->    in the docs.
+> It's an 8 and not higher because the things that cost me the most time weren't written down
+> anywhere. Playtest builds behave differently from published ones without telling you: runAs:
+> 'USER' quietly posts as the app for everyone except the owner, and Journeys just aren't
+> recorded. I only found both by testing. Media uploads have a size limit nobody mentions. A
+> picture of about 40,000 characters failed with "unable to get media lease" and I worked out
+> what fits by trial and error. And there's no way to look at your own app's data. To check how
+> many people had played I ended up pasting a script into the browser console inside my game's
+> iframe.
 
-## 3. If we ran another Hackathon, what would you like the category to be? (required)
+### If we ran another Hackathon, what would you like the category to be?
 
-Maulik (Dec 7): "something reddit hasn't done already". Player-made content is out: last winter's
-Daily Games hackathon already had a "Best Use of User Contributions" prize. Three that, as far as
-the hackathon pages read so far show, Reddit hasn't run yet. Pick one, or write your own:
+Live together (Maulik, Dec 7). Paste:
 
-**A. Live together: chosen (Maulik, Dec 7).** Paste this:
+> Live together: apps for the moments when a whole subreddit is online at once, like a match
+> thread, a finale, a launch or an AMA, where everyone does something in the same few seconds and
+> sees everyone else doing it. Reddit already has the crowd in the room for those, and realtime is
+> fast enough (under half a second phone to phone in my game). I'd love to see what people build.
 
-> Live together: apps for the moments a whole subreddit shares at once, like a match thread, a
-> finale, a launch or an AMA. Everyone in the thread acts in the same few seconds and sees each
-> other do it, using realtime. Reddit is where people gather when something happens; no other
-> platform has the crowd already in the room. I built Lumen's shared sky on realtime and it
-> reached a second phone in under half a second, so the platform is ready for it.
+### How did you hear about the hackathon?
 
-**B. Subreddit vs subreddit:**
-
-> Subreddit vs subreddit: apps where communities play, build or compete against each other, not
-> just within themselves. Today an app's data lives inside one install, so this would also push
-> Devvit to support shared state across subreddits.
-
-**C. Welcome the newcomer:**
-
-> Welcome the newcomer: apps that help a subreddit greet, teach and keep its new members, like a
-> playable rules tour, a first-week quest or a buddy system. Every community needs one, and
-> moderators would install it.
-
-## 4. How did you hear about the hackathon? (required)
-
-**A post on reddit** (Maulik, Dec 7: "I heard about it from a subreddit itself").
+**A post on reddit** (Maulik, Dec 7).
 
 ---
 
 ## Page 2: Developer Experience
 
-### How satisfied are you with the developer experience? (1-5, required)
+### How satisfied are you with the developer experience? (1-5)
 
-**4** (Maulik's choice, Dec 7).
+**4** (Maulik, Dec 7).
 
 ### Why did you choose this rating?
 
-Page 1 covered what the platform can do; this answer is about the day-to-day tooling.
+> Getting from code to a real post is quick, and the three.js template had me running in about an
+> hour. What I missed most was a way to run things locally. Redis, realtime, the scheduler and the
+> Reddit API only exist on Reddit, so I wrote my own in-memory stand-in for them just to run my
+> server on my laptop and test it with fake crowds.
+>
+> Daily games have it worse because cron only fires on real time. To see tomorrow's island
+> I built my own dev clock and some mod menu items that post it now. A "run this job now" button
+> in playtest would help anyone making a daily game.
+>
+> Playtest also uploads on every save, and early on one upload went out in the middle of a Vite
+> rebuild, so the post was missing its feed page. I now build to a separate folder and only copy
+> over a build that passes a check. Smaller thing: the CLI login expiring every few hours.
 
-> Four, because the loop from code to a live post is short and the template got me running in
-> an hour. One point lost to tooling I had to build myself:
-> 1. **No local runtime.** Redis, realtime, the scheduler and the Reddit API only exist on Reddit,
->    so I wrote my own in-memory stand-in to run the server code locally and test with fake
->    crowds. An official local emulator (or mocks in the SDK) would save every developer that work.
-> 2. **No way to test a daily game's calendar.** Cron jobs fire only on real time, so I built my
->    own dev clock and mod-menu triggers to post "tomorrow" today. A "run this scheduled job now"
->    button, or a simulated date for a playtest install, would help every daily game.
-> 3. **Playtest uploads on every file change.** Vite empties its output folder while rebuilding,
->    and one upload went out without a page. I now build to a staging folder and copy only a
->    checked build. An upload-on-command mode, or an upload that refuses a missing entry page,
->    would prevent it.
-> 4. **The CLI login expires within hours**, and the docs site refuses automated readers, so AI
->    coding assistants can't read it (the devvit-docs repo on GitHub worked). An llms.txt or a
->    docs bundle would help.
+---
 
 ## Page 3: Documentation
 
-### How satisfied are you with the devvit documentation? (1-5, required)
+### How satisfied are you with the devvit documentation? (1-5)
 
-**Your call.** My suggestion: **3**. The docs got Lumen started fast, but many limits were only
-found by testing on Reddit.
+**Your call.** Suggested: **3**.
 
 ### Why did you choose this rating?
 
-> Three. The quickstart and the three.js template had me running in an hour, and the
-> devvit-docs repo on GitHub is easy to search. But most of what cost me time was undocumented,
-> and I learned it by testing on Reddit. Each would be one line in the docs:
-> 1. Realtime channel names accept only letters, digits and underscores; a hyphen throws
->    synchronously and stops the module.
-> 2. Cron is not exactly-once: in ten one-minute firings one was skipped. A daily game has to
->    catch up on its own.
-> 3. The expanded view is not full screen (Reddit's bars take about 230 px of a 932 px phone),
->    and requestExpandedMode accepts only a title, so the app can't choose its size.
-> 4. sessionStorage written in the feed view is gone in the expanded view on iOS; localStorage
->    carries.
-> 5. Limits with no numbers: media.upload's size, the comment rate limit (RESOURCE_EXHAUSTED,
->    5 seconds).
-> 6. Journeys: journeyInteraction needs actionDetails even when empty, and the ready-made
->    telemetry router is Express only, so a Hono app writes its own routes.
-> 7. What changes in a playtest build: runAs: 'USER' posts as the app, and Journeys are not
->    recorded.
-> A "Limits and gotchas" page with these would save every new developer a week.
+> Getting started was easy. The quickstart and the template were enough, and searching the
+> devvit-docs repo on GitHub was often quicker than the site. Where I struggled was limits and
+> edge cases, which I mostly found by testing on Reddit:
+>
+> - realtime channel names can't have a hyphen (it throws synchronously and stops the module)
+> - the expanded view isn't full screen (Reddit's bars take about 230 px of a 932 px phone) and
+>   I can't pick its size
+> - sessionStorage set in the feed view is gone in the expanded view on iOS
+> - cron can skip a run (one in ten in my test), so a daily game has to catch up by itself
+> - journeyInteraction needs actionDetails even when it's empty, and the telemetry router only
+>   comes for Express, so on Hono I wrote my own routes
+>
+> One page of limits and gotchas would cover most of it. Also, the docs site blocks AI coding
+> assistants, and a lot of people code with one now. An llms.txt would fix that.
+
+---
+
+## Page 4: Community and Tech Support
+
+### How satisfied are you with support in our communities? (1-5)
+
+**Your call.** Suggested: **4**.
+
+### Why did you choose this rating?
+
+> The Create Feedback Request tool on r/Devvit was the best part. I posted Lumen with it on launch
+> day and other developers were playing within a day or two. One of them found a real bug (after
+> a player-made island there was no way back to the menu without leaving the post) and I fixed it
+> the next day. Another, u/SolariaHues, kept coming back, built five islands and made the first
+> Sunday island chosen by players' votes.
+>
+> What I'd add is a public list of known platform issues. After signing out of Reddit and back in,
+> sharing failed with "refresh token does not exist" until the Reddit app was reopened, and I
+> couldn't tell whether it was my code or a known bug.
+
+Before pasting, check one thing only you know: if you asked for help on the Devvit Discord or
+r/Devvit during the build, add a sentence on how that went (there is no record of it in the repo).
+If you never asked, the answer is fine as it is.
+
+Facts: the feedback request (Nov 26, `docs/PROMO.md`); the missing way back, reported Nov 28 and
+built Nov 29 (`docs/TESTS-TO-RUN.md`, "Nov 28, P1" and "Nov 29, decided by Maulik and built");
+u/SolariaHues' five islands and Glade, Sunday #13 (`docs/DEVPOST.md` section 9); the sign-out error
+(`PLATFORM.md` line 77, `CLAUDE.md` "Fix after the test session" item 3).

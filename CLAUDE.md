@@ -43,7 +43,9 @@ in his voice says "I", never "we/our/us"** (Dec 7).**
   1. **Devpost text: final in `docs/DEVPOST.md`.** Section 0 is the field-by-field checklist
      (who pastes what). Everything is filled (the #14 link, numbers read Dec 7: 12 nights,
      19 players hit par, 55 solves, 9 islands from the Builder, 5 by u/SolariaHues; first
-     person; 482 words) except `[[VIDEO_URL]]`. Open questions settled by default (no answer
+     person; 482 words) except `[[VIDEO_URL]]`. **Rewritten Dec 7 evening in a plain, human
+     voice** (Maulik: the first read as AI slop): no bold taglines, one real bug story, 500 words;
+     new pitch (178 characters). Open questions settled by default (no answer
      from Maulik): "two weeks after the first commit" and "What's next" kept, no team line,
      only u/Dry_Promotion2506 on the form. If submitting late on Dec 8, refresh the numbers
      (below).
@@ -55,7 +57,9 @@ in his voice says "I", never "we/our/us"** (Dec 7).**
   3. **Feedback survey** (Google form https://forms.gle/dW45UgK6SctevE756, one per entrant,
      judged on "completeness, viability, and potential impact"): Maulik is filling it from
      `docs/FEEDBACK-SURVEY.md`. Drafted: page 1 (8/10; Live together as the next category; heard
-     from a Reddit post), page 2 developer experience (4/5), page 3 documentation (suggested 3/5).
+     from a Reddit post), page 2 developer experience (4/5), page 3 documentation (suggested 3/5), page 4 community and support (suggested 4/5;
+     Maulik adds a line if he ever asked Discord or r/Devvit for help). All rewritten Dec 7 evening
+     so each page covers different problems and reads like a person, not a list of fixes.
      Maulik sends each next page as a screenshot; Claude drafts it in the same file. Every fact
      comes from PLATFORM.md or the logs. Submit by the deadline.
   4. **Submit on Devpost** once the video link is in. Then **Tue Dec 8:** cold judge test
