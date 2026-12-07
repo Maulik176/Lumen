@@ -54,7 +54,7 @@ Maulik (Dec 7): "something reddit hasn't done already". Player-made content is o
 Daily Games hackathon already had a "Best Use of User Contributions" prize. Three that, as far as
 the hackathon pages we've read show, Reddit hasn't run yet. Pick one, or write your own:
 
-**A. Live together (my pick):**
+**A. Live together: chosen (Maulik, Dec 7).** Paste this:
 
 > Live together: apps for the moments a whole subreddit shares at once, like a match thread, a
 > finale, a launch or an AMA. Everyone in the thread acts in the same few seconds and sees each
