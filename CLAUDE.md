@@ -8,7 +8,8 @@ Vite). It is an entry for Reddit's Game of the Day hackathon; submission closes 
 **Start here: Sun Dec 6, 2026 (Opus). Lumen is LIVE on r/lumen_game_dev since Nov 26. Live build
 v0.0.1.124 (tag `release-v0.0.1.124`). Code freeze from Dec 6 evening (Maulik: "focus on
 submission prep"): only a bug that breaks the judge path (#14, signed-out play, the feed card)
-gets fixed. `LAUNCH.launched` is true: no dev clock, no clean-up, no
+gets fixed. **No uploads until judging ends on Wed Dec 16** (Maulik, Dec 7: "Yes, freeze to Dec
+16"; rules: judges may open the game any time Dec 9-16), except such a judge-path fix. `LAUNCH.launched` is true: no dev clock, no clean-up, no
 test posts; every upload is live and goes only through `npm run release -- --yes`, after Maulik
 says "upload". Devpost closes Wed Dec 9, 07:30 IST (Dec 8, 6 pm PT); the plan is to submit Mon
 Dec 7 and keep editing until the deadline.**
@@ -63,7 +64,7 @@ Dec 7 and keep editing until the deadline.**
   4. Maulik checks r/lumen_game_dev has fewer than 200 members (the rules' limit).
   5. **Tue Dec 8:** cold judge test (private window, logged out, only the Devpost link), then
      check the public project page shows the video and every link.
-  6. **After submission, kept pending (Maulik, Dec 5):** overlapping beams (u/Existing-Pea-327):
+  6. **After judging ends Dec 16, kept pending (Maulik, Dec 5; moved past judging Dec 7):** overlapping beams (u/Existing-Pea-327):
      when two colours share a run of tiles, the top one hides the other (7 of 90 par answers, all
      Friday or Saturday, e.g. #12, and #19 on Sat Dec 12). Maulik wants "a little space
      indicating two lights": thin parallel lanes, or shift one colour's shape markers half a tile

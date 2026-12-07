@@ -41,7 +41,7 @@ description, images, and video." A project wins at most one prize.
 | Optional: public repository | github.com/Maulik176/Lumen | Met |
 | Optional: feedback survey ("completeness, viability, and potential impact"; "actionable comments ... bug reports, user interface improvements, suggested integrations"; one per entrant) | `docs/FEEDBACK-SURVEY.md` (page 1 drafted) | Maulik submits by the deadline |
 
-**Recommendation from the rules (Dec 7, needs Maulik's yes):** no uploads from submission until
+**Decided (Maulik, Dec 7: "Yes, freeze to Dec 16"):** no uploads from submission until
 judging ends on Dec 16, except a fix for something that breaks the judge path. Judges may open
 the game at any time between Dec 9 and 16, and a change during judging could break what they
 score. That moves the overlapping-beams fix (CLAUDE.md pending item 6) to after Dec 16.
