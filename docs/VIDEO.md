@@ -5,7 +5,7 @@ Lumen is live on r/lumen_game_dev; Devpost closes Dec 8, 6 pm PT.
 Maulik's bar, Dec 3: "I don't want any compromises in the video... if BridgeDit can win, why
 can't we." Every frame used is checked against the list below, frame by frame, before it goes in.
 
-**v4, the final cut (Dec 7 evening):** `captures/2026-12-07-video/renders/lumen-v4-4k60.mp4` (58.0 s,
+**v4, the final cut (Dec 7 evening), on YouTube: https://youtu.be/QFJajQA6c0c (public, uploaded by Maulik).** `captures/2026-12-07-video/renders/lumen-v4-4k60.mp4` (58.0 s,
 3840x2160, 60 fps, 157 MB, -14.1 LUFS, -3.2 dBTP). Maulik's v3 notes are all met:
 - Motion graphics: the lantern at the top of the Lumen L flies through the film as a guide and
   becomes the cursor on every real tap.

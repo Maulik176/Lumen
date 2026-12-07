@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://www.reddit.com/r/lumen_game_dev/"><b>Play tonight's island on r/lumen_game_dev</b></a>
+  &nbsp;·&nbsp; <a href="https://youtu.be/QFJajQA6c0c"><b>Watch the 1-minute film</b></a>
   &nbsp;·&nbsp; <a href="#how-to-play">How to play</a>
   &nbsp;·&nbsp; <a href="#build-your-own-island">Build an island</a>
   &nbsp;·&nbsp; <a href="#how-it-uses-reddit">How it uses Reddit</a>
