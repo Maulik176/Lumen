@@ -15,6 +15,39 @@ Contributions.
 
 ---
 
+## This year's official rules, checked Mon Dec 7 (Maulik pasted them; redditgameofday2026.devpost.com/rules)
+
+Dates: submissions and the feedback survey close **Tue Dec 8, 6:00 pm PT (Wed Dec 9, 07:30 IST)**.
+Judging runs **Dec 9-16**, and winners are announced around Dec 17. After the deadline the Devpost
+submission can't be changed. Judging has two stages: first a pass/fail check that the project fits
+the theme and uses Devvit. Then four equally weighted criteria: Delightful UX, Polish, Reddity, Daily
+Content. Ties go to the higher Delightful UX score first, then Polish, Reddity, Daily Content.
+"Judges are not required to test the Project and may choose to judge based solely on the text
+description, images, and video." A project wins at most one prize.
+
+| Requirement (the rules' words, shortened) | Lumen | State |
+|---|---|---|
+| Project built on Reddit's Developer Platform, Devvit Web | Devvit Web 0.15, Three.js | Met |
+| Text description of features and functionality | `docs/DEVPOST.md` | Ready; video link and #14 link to fill |
+| Video under one minute, showing it working on its device, public on YouTube/Vimeo/... | Video session, 59 s plan, phone footage | Being cut; must be **public**, and under 1:00 as YouTube shows it |
+| Only materials we own or hold a licence for, in the game and the video | Game: own code, OFL font, synthesised sound, Reddit's own snoovatars. Video: music bed must be licensed | Game met; video music to record in `docs/VIDEO.md` |
+| App listing link | developers.reddit.com/apps/lumen-game | Met |
+| Detailed README.md in the root: the game and how to play | `README.md` ("How to play", line 53) | Met |
+| Demo post: the test subreddit and a post running the game; subreddit public | r/lumen_game_dev (public); Lumen #14 Sparrow Hearth (posted 05:38 IST Dec 7) | Copy #14's link |
+| The post "in a public subreddit with less than 200 members" | r/lumen_game_dev | **Maulik to check the count** |
+| Free and without restriction for judges **until the Judging Period ends (Dec 16)** | Live since Nov 26; 90 islands run to Feb 2027 | Keep it live and unchanged through Dec 16 (below) |
+| New project, or significantly updated during the event | First commit Nov 12 (the event opened Nov 11) | Met |
+| English | All materials | Met |
+| Optional: public repository | github.com/Maulik176/Lumen | Met |
+| Optional: feedback survey ("completeness, viability, and potential impact"; "actionable comments ... bug reports, user interface improvements, suggested integrations"; one per entrant) | `docs/FEEDBACK-SURVEY.md` (page 1 drafted) | Maulik submits by the deadline |
+
+**Recommendation from the rules (Dec 7, needs Maulik's yes):** no uploads from submission until
+judging ends on Dec 16, except a fix for something that breaks the judge path. Judges may open
+the game at any time between Dec 9 and 16, and a change during judging could break what they
+score. That moves the overlapping-beams fix (CLAUDE.md pending item 6) to after Dec 16.
+
+---
+
 ## What the winners did
 
 ### BridgeDit! Cosy Bridge-Building (Best Daily Game) — studied Nov 16
