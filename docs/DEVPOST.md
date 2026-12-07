@@ -8,7 +8,7 @@ judges", "A note for judges") and `docs/CAPTURES.md` ("Made from run 8": the 13 
 
 **Rewritten Mon Dec 7 evening in a plain, human voice** (Maulik: the first version read as
 AI-written). Same facts, no bold taglines or slogan-shaped bullets, one real bug story under
-Challenges, 500 words. Placeholder left: `[[VIDEO_URL]]`. The Accomplishments numbers were read from the live game on
+Challenges, 500 words. No placeholders left: the video is https://youtu.be/QFJajQA6c0c (Dec 7). The Accomplishments numbers were read from the live game on
 Mon Dec 7 afternoon (section 9).
 
 ---
@@ -27,7 +27,7 @@ fill in what's ready now and add the last two links when they come.
 | 5 | Built with | Section 3 | Maulik types | Ready |
 | 6 | Try it out links | Section 4 | Maulik pastes | Ready |
 | 7 | Image gallery (13, in order) | `captures/2026-12-04-devpost-gallery/` 01-13, all 3:2, under 5 MB (cover GIF 2.7 MB) | Maulik uploads | Ready |
-| 8 | Video demo link | Public YouTube link, 0:58 | Video session / Maulik | Rendering done; upload pending |
+| 8 | Video demo link | https://youtu.be/QFJajQA6c0c | Maulik pastes | Ready: public, 0:58 (checked Dec 7) |
 | 9 | Additional info: category, username, app listing, test post, subreddit, ported | Section 6 | Maulik pastes | Ready |
 | 10 | Feedback survey (separate Google form) | `docs/FEEDBACK-SURVEY.md` | Maulik | Pages 1-4 drafted (rewritten Dec 7 evening); scores on pages 3-4 are his |
 
@@ -185,7 +185,11 @@ because it carries a claim: every sound is synthesised, there are no audio files
 
 ## 5. Video
 
-`[[VIDEO_URL]]` (YouTube, under 60 seconds; the video session is cutting it, `docs/VIDEO.md`).
+https://youtu.be/QFJajQA6c0c
+
+Uploaded by Maulik on Dec 7. Checked the same evening: public (not unlisted or private) and
+58 seconds long. Title: "Lumen: bend the light, light the sky. A daily 3D puzzle on Reddit". Made
+by the video session (`docs/VIDEO.md`; render `captures/2026-12-07-video/renders/lumen-v3-4k60.mp4`).
 
 ---
 

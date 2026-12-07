@@ -43,16 +43,16 @@ in his voice says "I", never "we/our/us"** (Dec 7).**
   1. **Devpost text: final in `docs/DEVPOST.md`.** Section 0 is the field-by-field checklist
      (who pastes what). Everything is filled (the #14 link, numbers read Dec 7: 12 nights,
      19 players hit par, 55 solves, 9 islands from the Builder, 5 by u/SolariaHues; first
-     person; 482 words) except `[[VIDEO_URL]]`. **Rewritten Dec 7 evening in a plain, human
+     person; 482 words), and the video link is in (Dec 7). **Rewritten Dec 7 evening in a plain, human
      voice** (Maulik: the first read as AI slop): no bold taglines, one real bug story, 500 words;
      new pitch (178 characters). Open questions settled by default (no answer
      from Maulik): "two weeks after the first commit" and "What's next" kept, no team line,
      only u/Dry_Promotion2506 on the form. If submitting late on Dec 8, refresh the numbers
      (below).
-  2. **Video: v3 rendered** by the video session (`captures/2026-12-07-video/renders/
-     lumen-v3-4k60.mp4`, 58.5 s so YouTube shows 0:58, original music from `build/music.py`,
-     nothing licensed). Maulik reviews, uploads it to YouTube as **public**, and sends the link;
-     it goes into DEVPOST.md (section 5) and the form. The Devpost thumbnail is being redone
+  2. **Video: live on YouTube, public, 58 s: https://youtu.be/QFJajQA6c0c** (Dec 7; render
+     `captures/2026-12-07-video/renders/lumen-v3-4k60.mp4`, original music from `build/music.py`,
+     nothing licensed). In DEVPOST.md section 5 and the checklist; the video session adds it to
+     the README. The Devpost thumbnail is being redone
      there too (the current one, Nov 17, shows the island by day without the sky).
   3. **Feedback survey** (Google form https://forms.gle/dW45UgK6SctevE756, one per entrant,
      judged on "completeness, viability, and potential impact"): Maulik is filling it from
