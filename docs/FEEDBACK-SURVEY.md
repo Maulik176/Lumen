@@ -19,27 +19,27 @@ lost are the rough edges in the next answer.
 
 ## 2. Why or why not?
 
-> Devvit Web let a solo developer ship a live daily 3D game in two weeks: Three.js, Hono and Redis
+> Devvit Web let me, building alone, ship a live daily 3D game in two weeks: Three.js, Hono and Redis
 > just worked, realtime reached a second phone in 0.2-0.4 s, snoovatars loaded as WebGL textures,
 > flair and the scheduler did what the docs say, and media.upload took a data URL straight from a
 > canvas. Lumen (r/lumen_game_dev) used all of them on real players.
 >
-> What cost us days, each with a fix we'd suggest:
+> What cost me days, each with a fix I'd suggest:
 > 1. **Playtest builds behave differently from published ones, silently.** runAs: 'USER' posts as
->    the app for everyone but the owner, and Journeys answer "not recorded for playtest". We found
+>    the app for everyone but the owner, and Journeys answer "not recorded for playtest". I found
 >    both by testing. A banner in the docs, or a dev-only log line when the fallback happens,
 >    would save every hackathon team the same hunt.
 > 2. **media.upload has an unwritten size limit.** A JPEG data URL of about 40,000 characters
->    failed with "unable to get media lease", while 10,000-22,000 went through. We now cap at
+>    failed with "unable to get media lease", while 10,000-22,000 went through. I now cap at
 >    22,000 and send a smaller backup. Please document the limit, or return an error that names it.
 > 3. **After a Reddit sign-out and back in, user actions fail** ("refresh token does not exist")
 >    until the Reddit app is reopened. canRunAsUser exists but is experimental. A stable check,
 >    and a documented message to show players, would help.
-> 4. **Post scores can come back unreadable.** Our Sunday pick ranks players' islands by votes;
->    on Dec 5 some scores didn't come back, so we had to build retries. An upvote from a related
+> 4. **Post scores can come back unreadable.** Lumen's Sunday pick ranks players' islands by votes;
+>    on Dec 5 some scores didn't come back, so I had to build retries. An upvote from a related
 >    account also seemed not to count, which may be right but is invisible. A note on both would help anyone
 >    building "the community chooses".
-> 5. **No way to look at your own app's live data.** To read our own player counts we pasted a
+> 5. **No way to look at your own app's live data.** To read my own player counts I pasted a
 >    script into the browser console inside the game's frame. A read-only Redis viewer (or
 >    `devvit redis get`) in the CLI or on developers.reddit.com would be a big help.
 > 6. **Small traps:** a realtime channel name with a hyphen throws synchronously and stops the
@@ -52,14 +52,14 @@ lost are the rough edges in the next answer.
 
 Maulik (Dec 7): "something reddit hasn't done already". Player-made content is out: last winter's
 Daily Games hackathon already had a "Best Use of User Contributions" prize. Three that, as far as
-the hackathon pages we've read show, Reddit hasn't run yet. Pick one, or write your own:
+the hackathon pages read so far show, Reddit hasn't run yet. Pick one, or write your own:
 
 **A. Live together: chosen (Maulik, Dec 7).** Paste this:
 
 > Live together: apps for the moments a whole subreddit shares at once, like a match thread, a
 > finale, a launch or an AMA. Everyone in the thread acts in the same few seconds and sees each
 > other do it, using realtime. Reddit is where people gather when something happens; no other
-> platform has the crowd already in the room. We built Lumen's shared sky on realtime and it
+> platform has the crowd already in the room. I built Lumen's shared sky on realtime and it
 > reached a second phone in under half a second, so the platform is ready for it.
 
 **B. Subreddit vs subreddit:**
@@ -90,16 +90,16 @@ the hackathon pages we've read show, Reddit hasn't run yet. Pick one, or write y
 
 Page 1 covered what the platform can do; this answer is about the day-to-day tooling.
 
-> Four, because the loop from code to a live post is short and the template got us running in
-> an hour. One point lost to tooling we had to build ourselves:
+> Four, because the loop from code to a live post is short and the template got me running in
+> an hour. One point lost to tooling I had to build myself:
 > 1. **No local runtime.** Redis, realtime, the scheduler and the Reddit API only exist on Reddit,
->    so we wrote our own in-memory stand-in to run the server code locally and test with fake
->    crowds. An official local emulator (or mocks in the SDK) would save every team that work.
-> 2. **No way to test a daily game's calendar.** Cron jobs fire only on real time, so we built our
+>    so I wrote my own in-memory stand-in to run the server code locally and test with fake
+>    crowds. An official local emulator (or mocks in the SDK) would save every developer that work.
+> 2. **No way to test a daily game's calendar.** Cron jobs fire only on real time, so I built my
 >    own dev clock and mod-menu triggers to post "tomorrow" today. A "run this scheduled job now"
 >    button, or a simulated date for a playtest install, would help every daily game.
 > 3. **Playtest uploads on every file change.** Vite empties its output folder while rebuilding,
->    and one upload went out without a page. We now build to a staging folder and copy only a
+>    and one upload went out without a page. I now build to a staging folder and copy only a
 >    checked build. An upload-on-command mode, or an upload that refuses a missing entry page,
 >    would prevent it.
 > 4. **The CLI login expires within hours**, and the docs site refuses automated readers, so AI

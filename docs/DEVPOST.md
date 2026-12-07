@@ -64,12 +64,12 @@ Counted with `node` (`[...s].length`), straight apostrophes.
 ## 2. About the project
 
 Paste the text between the two markers (not the markers). Devpost's own template uses `##`
-headings, so these match it.
+headings; these use them in the first person (Maulik built Lumen alone).
 
 <!-- ABOUT START -->
 ## Inspiration
 
-We wanted a daily puzzle whose ending is shared. Every night a tiny floating island waits at dusk; when its last lantern catches, night falls, and your own lantern rises into one sky the whole subreddit watches fill up.
+I wanted a daily puzzle whose ending is shared. Every night a tiny floating island waits at dusk; when its last lantern catches, night falls, and your own lantern rises into one sky the whole subreddit watches fill up.
 
 ## What it does
 
@@ -94,21 +94,21 @@ We wanted a daily puzzle whose ending is shared. Every night a tiny floating isl
 - **Posts and votes:** players' islands are posts; votes pick Sunday; builders are thanked by name.
 - **Scheduler, pins, mod tools:** tonight's island posts and pins itself; mods can exclude an island from Sunday.
 
-## How we built it
+## How I built it
 
 Devvit Web, Three.js, Hono and Redis; every model built in code, every sound synthesised. The server re-traces every answer and keeps its own clock. One exact solver proves all 90 pars and checks every player's island before publishing. 537 tests, including 500-player nights.
 
-## Challenges we ran into
+## Challenges I ran into
 
 **A note for judges: Lumen is a playtest build,** as the hackathon asks. So Reddit posts players' shares and islands from the app's account (Lumen names the player in every line) and records no Devvit Journeys.
 
-## Accomplishments that we're proud of
+## Accomplishments that I'm proud of
 
 Live since Nov 26, two weeks after the first commit. In its first 12 nights, 19 players hit par, the daily island was solved 55 times, and 9 islands were published from the Builder, five of them by u/SolariaHues. On Dec 6, u/SolariaHues' Glade became the first player-made Sunday.
 
-## What we learned
+## What I learned
 
-We cut the Island Builder on Nov 14 to protect the daily game. It came back on Nov 19 as Lumen's most important feature: on Reddit, players make content too. Players shaped the rest: u/SolariaHues asked which way a prism splits colours, so a card shows it; icons that puzzled a player now have words.
+I cut the Island Builder on Nov 14 to protect the daily game. It came back on Nov 19 as Lumen's most important feature: on Reddit, players make content too. Players shaped the rest: u/SolariaHues asked which way a prism splits colours, so a card shows it; icons that puzzled a player now have words.
 
 ## What's next
 
