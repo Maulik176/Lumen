@@ -58,7 +58,7 @@ in his voice says "I", never "we/our/us"** (Dec 7).**
      judged on "completeness, viability, and potential impact"): Maulik is filling it from
      `docs/FEEDBACK-SURVEY.md`. Drafted: page 1 (8/10; Live together as the next category; heard
      from a Reddit post), page 2 developer experience (4/5), page 3 documentation (suggested 3/5), page 4 community and support (suggested 4/5;
-     Maulik adds a line if he ever asked Discord or r/Devvit for help). All rewritten Dec 7 evening
+     Maulik never asked Discord or r/Devvit for help, so it stays as drafted). All rewritten Dec 7 evening
      so each page covers different problems and reads like a person, not a list of fixes.
      Maulik sends each next page as a screenshot; Claude drafts it in the same file. Every fact
      comes from PLATFORM.md or the logs. Submit by the deadline.

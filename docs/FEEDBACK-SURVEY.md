@@ -125,9 +125,7 @@ Live together (Maulik, Dec 7). Paste:
 > sharing failed with "refresh token does not exist" until the Reddit app was reopened, and I
 > couldn't tell whether it was my code or a known bug.
 
-Before pasting, check one thing only you know: if you asked for help on the Devvit Discord or
-r/Devvit during the build, add a sentence on how that went (there is no record of it in the repo).
-If you never asked, the answer is fine as it is.
+Maulik, Dec 7: never asked Discord or r/Devvit for help, so the answer stays as it is.
 
 Facts: the feedback request (Nov 26, `docs/PROMO.md`); the missing way back, reported Nov 28 and
 built Nov 29 (`docs/TESTS-TO-RUN.md`, "Nov 28, P1" and "Nov 29, decided by Maulik and built");
