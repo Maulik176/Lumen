@@ -1,9 +1,15 @@
 # The one-minute video: checklist, storyboard, verdicts and re-takes
 
-Owned by the video session (`local_df8385c1-4de3-4f34-bb71-a41ba51ad966`). Updated Dec 4, 2026.
-Lumen is live on r/lumen_game_dev (v0.0.1.114); Devpost is due Dec 7 (closes Dec 8, 6 pm PT).
+Owned by the video session (`local_df8385c1-4de3-4f34-bb71-a41ba51ad966`). Updated Dec 7, 2026.
+Lumen is live on r/lumen_game_dev; Devpost closes Dec 8, 6 pm PT.
 Maulik's bar, Dec 3: "I don't want any compromises in the video... if BridgeDit can win, why
 can't we." Every frame used is checked against the list below, frame by frame, before it goes in.
+
+**The cut is built (Dec 7):** `captures/2026-12-07-video/renders/lumen-v3-4k60.mp4` (58.5 s,
+3840x2160, 60 fps, H.264, 116 MB, -14.3 LUFS) and its thumbnail
+`renders/youtube-thumbnail-1280x720.png`, sent to Maulik for review. See "The cut" at the end of
+this file for the shot list, how to rebuild it and the YouTube title and description. YouTube
+link: pending (Maulik uploads).
 
 ## The no-compromise checklist
 
@@ -316,7 +322,73 @@ Quotes for captions or the write-up (r/Devvit, Nov 26-30; ask before naming the 
   `deband`, a lanczos scale and `cas` sharpening. Interpolate (`minterpolate`) only stretches with
   steady motion, and check those frame by frame: it smears a lantern that pops in (tested Dec 6,
   CAPTURES.md "Android footage in HD").
-- **Desktop footage (T2):** its crop is 3164 px wide, so it is scaled up slightly to fill 4K.
+- **Desktop footage (T2):** cropped to 3072x1728 from x 252, y 380 (the whole result card shows; the Mac cursor parked in the bottom-right corner stays out) and shown at 2200 px wide beside the phone, so it is scaled down, never up.
 - History: the Nov 19-20 recordings `maulik playing the game.mov` and `c1 to c12 test.mp4` were
   never found; `lamp visibility.mp4` shows a webcam bubble (reference only). The busy-night bug
   found while recording on Nov 21 was fixed the same day (cbcd349).
+
+---
+
+## The cut (Dec 7, 58.5 s, 3840x2160, 60 fps)
+
+Built in `captures/2026-12-07-video/` (gitignored, like every capture) with HyperFrames 0.9.106
+(HTML rendered to video) and ffmpeg. Rebuild from that folder:
+
+1. `python3 build/prerender.py` cuts every clip in `build/edl.json` from the source recordings:
+   crop (no status bar, no recording pill, no Mod Tools bar), speed, 60 fps, and exactly twice
+   its on-screen size, so the 4K render shows source pixels. The Android clip is debanded and
+   sharpened (`cas`), frames repeated to 60 (no interpolation).
+2. `.venv/bin/python build/music.py` makes the music bed and the mix (see Sound).
+3. `python3 build/make.py` writes `index.html` and `compositions/` (sky, phones, captions, end).
+4. `./node_modules/.bin/hyperframes check`, then
+   `./node_modules/.bin/hyperframes render --fps 60 --resolution landscape-4k --quality delivery --crf 12 --video-frame-format png --output renders/<name>.mp4`
+   (about 9 minutes on the M2).
+
+**Shots** (composition time; sources in `docs/CAPTURES.md`):
+
+| Time | Beat and caption | Footage |
+|---|---|---|
+| 0.0-4.4 | Wordmark, "A daily light puzzle on Reddit." | T1 1:29.4-1:33.8, the lantern lifts off Hoar Shallows |
+| 4.4-8.7 | PLAYS RIGHT IN THE POST | T1 0:12.9-0:16.0, the feed card and the tap (short frame: the Mod Tools bar above is left out); T1 0:16.7-0:17.9, the island opens |
+| 8.7-15.8 | BEND THE LIGHT | T1 0:25.4-0:27.8 (place, turn), 0:38.8-0:40.6 (the light bends in), 1:05.6-1:08.5 (the prism splits) |
+| 15.8-22.6 | LOCK IN, AND NIGHT FALLS | T1 1:13.3-1:15.3 (All lit), 1:23.9-1:28.7 (Lock in, nightfall, chimes) |
+| 22.2-28.0 | ONE SKY, LIVE (two phones) | Run 12: Maulik's iPhone 1:07.2-1:13.0 and his brother's Android 0:24.1-0:29.9, in sync; Maulik's "D" lantern rises on the Android |
+| 27.6-34.0 | HOW DID THEY LIGHT IT? | T1 1:57.4-1:59.2 (Tonight's board), T5 0:16.4-0:18.2 (See others' islands), 0:22.4-0:25.2 (u/SolariaHues' island lit) |
+| 34.0-44.3 | BUILD YOUR OWN ISLAND | T7 0:27.8-0:57.0 at 9x (placing), 1:05.9-1:07.6 (Check), 1:12.0-1:19.6 at 4x (test solve), 1:38.8-1:40.8 (publish celebration), 1:45.8-1:47.3 (the post with its 3D card) |
+| 44.3-49.5 | SUNDAY BELONGS TO THE PLAYERS | Run 12 0:09.4-0:12.2 (Sunday's feed card, Glade by u/SolariaHues), 1:38.4-1:40.8 (the thank-you comment, zoomed) |
+| 49.5-53.1 | EVERY PAST ISLAND, ONE MAP | T1 2:32-2:41 at 2.5x |
+| 52.8-56.0 | ON PHONE AND DESKTOP | T2 0:29.6-0:32.8 beside T1 1:37.6-1:40.8 (the same sky and card) |
+| 55.6-58.5 | End card: wordmark, "A new island every night.", "Play now on r/lumen_game_dev" | |
+
+Sped-up clips say so on the card ("Builder shown at 9x speed"). Left out on purpose: Maulik's
+own Sunday result card ("0:53 · #1 tonight"), because the Android card in the two-phone shot
+reads "1:07 · #1 tonight" for the same night; the all-time board (strangers); the shared-result
+comment (says 1:07 beside the card's 1:08).
+
+**Sound:** an original bed made by `build/music.py` from oscillators and noise (no samples, no
+loops, nothing licensed), in C major, the key of the game's lantern chimes (C5 pentatonic,
+`SOUND.chimeSteps`) and its 110 Hz night pad. Chords change on the cuts. The game's own sound
+from the 1x clips sits on top (taps, All lit, Lock in, the night chimes, the publish
+celebration), with the bed ducked 10 dB under chimes and 5 dB under taps. Mix at -14 LUFS
+(YouTube's level), peaks held under -2.5 dBTP by a limiter (the renderer turns the whole mix
+down when a peak passes its ceiling, which cost v1 0.9 dB). The lantern lift in the hook is silent in the recording; a soft
+rising chime phrase in the game's scale plays there.
+
+**YouTube** (Maulik uploads; public, not "made for kids"; the thumbnail is
+`renders/youtube-thumbnail-1280x720.png`):
+
+- Title: `Lumen: a daily light puzzle on Reddit (59-second demo)`
+- Description:
+
+  > Lumen is a daily 3D light puzzle that plays right inside a Reddit post. Every night brings a
+  > new island: place mirrors and prisms to bend the light into every lantern, lock in one
+  > ranked answer, and your lantern rises into a sky shared with everyone who played tonight.
+  > Build your own island (an exact solver proves it can be lit), and the week's best-voted
+  > island becomes everyone's Sunday island, credited to its maker.
+  >
+  > Play: https://www.reddit.com/r/lumen_game_dev/
+  > App: https://developers.reddit.com/apps/lumen-game
+  > Code: https://github.com/Maulik176/Lumen
+  >
+  > Built with Devvit Web, Three.js and TypeScript for Reddit's Game of the Day hackathon. All
+  > footage is the live game on Reddit (iPhone, Android and desktop). Music made for this video.
