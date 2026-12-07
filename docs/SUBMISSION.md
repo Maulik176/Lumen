@@ -39,7 +39,7 @@ description, images, and video." A project wins at most one prize.
 | New project, or significantly updated during the event | First commit Nov 12 (the event opened Nov 11) | Met |
 | English | All materials | Met |
 | Optional: public repository | github.com/Maulik176/Lumen | Met |
-| Optional: feedback survey ("completeness, viability, and potential impact"; "actionable comments ... bug reports, user interface improvements, suggested integrations"; one per entrant) | `docs/FEEDBACK-SURVEY.md` (pages 1-4 drafted, Dec 7) | Maulik submits by the deadline |
+| Optional: feedback survey ("completeness, viability, and potential impact"; "actionable comments ... bug reports, user interface improvements, suggested integrations"; one per entrant) | `docs/FEEDBACK-SURVEY.md` | **Submitted Dec 7** (proof: `captures/2026-12-07-submission/feedback-survey-recorded.png`) |
 
 **Decided (Maulik, Dec 7: "Yes, freeze to Dec 16"):** no uploads from submission until
 judging ends on Dec 16, except a fix for something that breaks the judge path. Judges may open

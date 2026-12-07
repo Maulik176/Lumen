@@ -1,5 +1,8 @@
 # Developer Feedback Survey: draft answers (rewritten Mon Dec 7, 2026)
 
+**SUBMITTED Mon Dec 7 evening by Maulik.** Proof: Google Forms' "Your response has been recorded"
+screen, `captures/2026-12-07-submission/feedback-survey-recorded.png` (local, gitignored).
+
 The survey enters Lumen for the Feedback Awards (5 x $200). It is optional, and separate from the
 Devpost form. Maulik submits it from his own Google account; Claude only drafts the answers.
 
