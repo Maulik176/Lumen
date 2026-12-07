@@ -5,7 +5,31 @@ Lumen is live on r/lumen_game_dev; Devpost closes Dec 8, 6 pm PT.
 Maulik's bar, Dec 3: "I don't want any compromises in the video... if BridgeDit can win, why
 can't we." Every frame used is checked against the list below, frame by frame, before it goes in.
 
-**The cut is built (Dec 7):** `captures/2026-12-07-video/renders/lumen-v3-4k60.mp4` (58.5 s,
+**v4, the final cut (Dec 7 evening):** `captures/2026-12-07-video/renders/lumen-v4-4k60.mp4` (58.0 s,
+3840x2160, 60 fps, 157 MB, -14.1 LUFS, -3.2 dBTP). Maulik's v3 notes are all met:
+- Motion graphics: the lantern at the top of the Lumen L flies through the film as a guide and
+  becomes the cursor on every real tap.
+- Icon caption cards with new copy.
+- The One sky zoom with a "Just locked in on the iPhone" callout.
+- The full publish celebration, and no speed notes.
+
+Music is **"EONA – Emotional Ambient Pop" by Rockot** (Pixabay Content License, Maulik's pick), cut
+on its bars (123 BPM):
+- Film 0 is track 70.248.
+- The hush comes as the iPhone locks in, and the drop as the lantern appears on the Android.
+- At the end card the track jumps 8 bars to its final chord.
+
+The thumbnail carries the official Reddit logo beside "A daily puzzle on Reddit". The YouTube title
+and description are in `captures/2026-12-07-video/docs/youtube.md`; they supersede the text at the
+end of this file. Rebuild:
+1. `python3 build/prerender.py`
+2. `python3 build/film.py`
+3. `.venv/bin/python build/sound.py`
+4. `hyperframes render`, as below.
+
+The cut, the music window and the splice are in `build/edl.json` and `build/music.json`.
+
+**v3 (superseded):** `captures/2026-12-07-video/renders/lumen-v3-4k60.mp4` (58.5 s,
 3840x2160, 60 fps, H.264, 116 MB, -14.3 LUFS) and its thumbnail
 `renders/youtube-thumbnail-1280x720.png`, sent to Maulik for review. See "The cut" at the end of
 this file for the shot list, how to rebuild it and the YouTube title and description. YouTube
