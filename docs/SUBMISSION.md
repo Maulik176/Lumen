@@ -33,8 +33,8 @@ description, images, and video." A project wins at most one prize.
 | Only materials we own or hold a licence for, in the game and the video | Game: own code, OFL font, synthesised sound, Reddit's own snoovatars. Video: original music made for it by `build/music.py` (oscillators and noise, no samples), recorded in `docs/VIDEO.md` | Met |
 | App listing link | developers.reddit.com/apps/lumen-game | Met |
 | Detailed README.md in the root: the game and how to play | `README.md` ("How to play", line 53) | Met |
-| Demo post: the test subreddit and a post running the game; subreddit public | r/lumen_game_dev (public); Lumen #14 Sparrow Hearth (posted 05:38 IST Dec 7) | Copy #14's link |
-| The post "in a public subreddit with less than 200 members" | r/lumen_game_dev | **Maulik to check the count** |
+| Demo post: the test subreddit and a post running the game; subreddit public | r/lumen_game_dev (public); Lumen #14 Sparrow Hearth (posted 05:38 IST Dec 7), https://www.reddit.com/r/lumen_game_dev/comments/1yeosfq/lumen_14_sparrow_hearth_monday_gentle/ | Met |
+| The post "in a public subreddit with less than 200 members" | r/lumen_game_dev: 12 members (Maulik, Dec 7) | Met |
 | Free and without restriction for judges **until the Judging Period ends (Dec 16)** | Live since Nov 26; 90 islands run to Feb 2027 | Keep it live and unchanged through Dec 16 (below) |
 | New project, or significantly updated during the event | First commit Nov 12 (the event opened Nov 11) | Met |
 | English | All materials | Met |

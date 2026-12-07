@@ -6,8 +6,8 @@ Placeholders in double brackets wait for Maulik's real numbers and links; nothin
 invented. Sources: `docs/SUBMISSION.md` ("The write-ups of all 14 winners", "The example post for
 judges", "A note for judges") and `docs/CAPTURES.md` ("Made from run 8": the 13 gallery items).
 
-Placeholders: `[[VIDEO_URL]]`, `[[TEST_POST_URL]]`. The Accomplishments numbers were read from the
-live game on Sun Dec 6 evening (section 9); refresh them on submission day.
+Placeholder left: `[[VIDEO_URL]]`. The Accomplishments numbers were read from the live game on
+Mon Dec 7 afternoon (section 9).
 
 ---
 
@@ -21,16 +21,16 @@ fill in what's ready now and add the last two links when they come.
 | 1 | Project name | Lumen (section 1) | Maulik pastes | Ready |
 | 2 | Elevator pitch | Section 1 (177 characters) | Maulik pastes | Ready |
 | 3 | Thumbnail (3:2, 5 MB max) | `content/brand/png/devpost-thumbnail-game-1500x1000.png` (Nov 17) or the new one being made | Video session / Maulik | Being redone |
-| 4 | About the project | Section 2, between the markers | Maulik pastes | Ready except #14's link and fresh numbers |
+| 4 | About the project | Section 2, between the markers | Maulik pastes | Ready |
 | 5 | Built with | Section 3 | Maulik types | Ready |
 | 6 | Try it out links | Section 4 | Maulik pastes | Ready |
 | 7 | Image gallery (13, in order) | `captures/2026-12-04-devpost-gallery/` 01-13, all 3:2, under 5 MB (cover GIF 2.7 MB) | Maulik uploads | Ready |
 | 8 | Video demo link | Public YouTube link, 0:58 | Video session / Maulik | Rendering done; upload pending |
-| 9 | Additional info: category, username, app listing, test post, subreddit, ported | Section 6 | Maulik pastes | Ready except #14's link |
+| 9 | Additional info: category, username, app listing, test post, subreddit, ported | Section 6 | Maulik pastes | Ready |
 | 10 | Feedback survey (separate Google form) | `docs/FEEDBACK-SURVEY.md` | Maulik | Page 1 drafted; three answers are his |
 
-Before pressing Submit: the subreddit has fewer than 200 members; the video is **public**; the
-#14 link opens the post (copy it from the address bar, not the Share menu). After: the cold judge
+Before pressing Submit: the video is **public**, and the #14 link opens the post. The subreddit
+has 12 members (checked Dec 7; the limit is 200). After: the cold judge
 test on Tue Dec 8 (private window, signed out, only the Devpost link), then the public project
 page shows the video and every link.
 
@@ -104,7 +104,7 @@ Devvit Web, Three.js, Hono and Redis; every model built in code, every sound syn
 
 ## Accomplishments that we're proud of
 
-Live since Nov 26, two weeks after the first commit. In its first 11 nights, 19 players hit par, the daily island was solved 51 times, and 9 islands were published from the Builder, five of them by u/SolariaHues. On Dec 6, u/SolariaHues' Glade became the first player-made Sunday.
+Live since Nov 26, two weeks after the first commit. In its first 12 nights, 19 players hit par, the daily island was solved 55 times, and 9 islands were published from the Builder, five of them by u/SolariaHues. On Dec 6, u/SolariaHues' Glade became the first player-made Sunday.
 
 ## What we learned
 
@@ -116,7 +116,7 @@ Lanes of their own for two colours sharing a path, so neither hides the other.
 
 ## Try it
 
-Start with [Lumen #14, Sparrow Hearth]([[TEST_POST_URL]]). Tonight's island is always the top post of [r/lumen_game_dev](https://www.reddit.com/r/lumen_game_dev/).
+Start with [Lumen #14, Sparrow Hearth](https://www.reddit.com/r/lumen_game_dev/comments/1yeosfq/lumen_14_sparrow_hearth_monday_gentle/). Tonight's island is always the top post of [r/lumen_game_dev](https://www.reddit.com/r/lumen_game_dev/).
 <!-- ABOUT END -->
 
 **Word count (Dec 7): 482 words of text, plus 28 in Devpost's fixed headings.** Counted on the
@@ -209,8 +209,8 @@ because it carries a claim: every sound is synthesised, there are no audio files
 | Prize category | Best Daily Game |
 | Reddit username(s) | u/Dry_Promotion2506 |
 | App listing | https://developers.reddit.com/apps/lumen-game |
-| Link to test post | `[[TEST_POST_URL]]`: Lumen #14, Sparrow Hearth. Copy it from r/lumen_game_dev after 05:30 IST on Mon Dec 7 |
-| Demo subreddit | https://www.reddit.com/r/lumen_game_dev/ (Maulik checks it has fewer than 200 members) |
+| Link to test post | https://www.reddit.com/r/lumen_game_dev/comments/1yeosfq/lumen_14_sparrow_hearth_monday_gentle/ (Lumen #14, Sparrow Hearth) |
+| Demo subreddit | https://www.reddit.com/r/lumen_game_dev/ (12 members on Dec 7; the rules' limit is 200) |
 | Ported from an earlier project? | No |
 | If ported, what changed? | N/A |
 | Thumbnail | `content/brand/png/devpost-thumbnail-game-1500x1000.png` |
@@ -271,11 +271,11 @@ playtest note moved under Challenges.
 
 ## 8. Open questions for Maulik
 
-1. **Real numbers: filled in Dec 6** from the live game (section 9): 19 players on the all-time
-   board (players who hit par at least once), 51 ranked solves of nights #3-#13, 9 islands from
+1. **Real numbers: refreshed Dec 7** from the live game (section 9): 19 players on the all-time
+   board (players who hit par at least once), 55 ranked solves of nights #3-#14, 9 islands from
    the Builder (u/SolariaHues 5, Maulik 4). Dropped: the busiest night (7 lanterns, launch night
-   #3: too small to help) and a builder count (2, one of them us). Sunday #13 was still being
-   played (2 solves so far): re-run the snippet on submission day and update 11 nights / 19 / 51.
+   #3: too small to help) and a builder count (2, one of them us). #14 was still being played (2
+   solves): if submitting late on Dec 8, re-run the snippet and update 12 nights / 19 / 55.
 2. **Sunday #13: settled.** The pick chose Glade by u/SolariaHues (score 3, par 4), filled in.
 3. **The comparison game: settled (Dec 6).** None; the opening is Lumen's own.
 4. **"Two weeks after the first commit": kept** (asked Dec 7, no change requested). The first
@@ -341,7 +341,7 @@ Line numbers are for the tree at commit `5b91e7a` (Dec 5). "Run" means a run in
 | Playtest build, as the hackathon asks; Reddit posts players' shares and islands from the app's account; Lumen names the player in every line; no Journeys recorded | `docs/SUBMISSION.md:203-216`; `README.md:182`. Precisely: "for everyone but the developer" (his own posts show his name), so true of every judge and player |
 | Live since Nov 26 | `CLAUDE.md:8`; commit `8b4d0bc` (Nov 26, "Launch: dev tools off") |
 | Two weeks after the first commit | first commit `e6f8226`, Nov 12, 2026 ("Scaffold Lumen from Reddit's Devvit Three.js template") |
-| 11 nights, 19 players hit par, 51 solves, 9 islands from the Builder (5 by u/SolariaHues) | Read Dec 6 evening IST from the live game's own API (Maulik, Chrome console in the game's frame; read-only): `/api/leaderboard?scope=alltime` total 19; `/api/leaderboard?day=N` totals for #3-#13: 7, 2, 6, 5, 6, 4, 4, 6, 4, 5, 2 (sum 51; #1-#2 were before launch, 0); `/api/community` lists 8 islands plus Glade (the Sunday pick, 1000009): Maulik's Hollow, Sunset, Prism Hollow, Serenity, Glade, Wonderland, Snowy river, Petal Crossing, Orchad Dusk (1000005-1000013). Live log: 5 "Builder publish" lines Nov 29-Dec 6 match |
+| 12 nights, 19 players hit par, 55 solves, 9 islands from the Builder (5 by u/SolariaHues) | Read Mon Dec 7 afternoon IST from the live game's own API (Maulik, Chrome console in the game's frame; read-only): `/api/leaderboard?scope=alltime` total 19; `/api/leaderboard?day=N` totals for #3-#14: 7, 2, 6, 5, 6, 4, 4, 6, 4, 5, 4, 2 (sum 55; #14 still being played; #1-#2 were before launch, 0). First read Dec 6: 11 nights, 51; `/api/community` lists 8 islands plus Glade (the Sunday pick, 1000009): Maulik's Hollow, Sunset, Prism Hollow, Serenity, Glade, Wonderland, Snowy river, Petal Crossing, Orchad Dusk (1000005-1000013). Live log: 5 "Builder publish" lines Nov 29-Dec 6 match |
 | On Dec 6, u/SolariaHues' Glade became the first player-made Sunday | Live log Dec 6 01:31 IST: "Sunday pick for day 13: Glade by u/SolariaHues (score 3, par 4; 3 islands considered)". The Nov 29 Sunday was the generated island (`CLAUDE.md`, "Done Nov 26-29") |
 | Builder cut on Nov 14 to protect the daily game | commit `2779c72` (Nov 14, 07:43 IST: "Island Builder and Sunday pick are cut; Sundays use generated islands"); `PROMPT.md:262` (the cut line: Builder first; the Shared Night Sky never) |
 | Back on Nov 19 as Lumen's most important feature | commit `980f6b2` (approved Nov 16); commit `e1f0fed` (Nov 19, "Island Builder, phase 1"); `BUILDER_PLAN.md:28` |

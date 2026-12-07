@@ -13,9 +13,9 @@ Devpost form. Maulik submits it from his own Google account; Claude only drafts 
 
 ## 1. How likely are you to recommend Reddit's Developer Platform to another dev? (1-10, required)
 
-**Your call.** My suggestion is **8**. The core worked: Three.js, realtime, snoovatars, flair, the
-scheduler and media uploads all held up on a live subreddit since Nov 26. The points lost are the
-rough edges in the next answer.
+**8** (Maulik, Dec 7: kept the suggestion). The core worked: Three.js, realtime, snoovatars,
+flair, the scheduler and media uploads all held up on a live subreddit since Nov 26. The points
+lost are the rough edges in the next answer.
 
 ## 2. Why or why not?
 
@@ -50,17 +50,30 @@ rough edges in the next answer.
 
 ## 3. If we ran another Hackathon, what would you like the category to be? (required)
 
-**Your call.** My suggestion:
+Maulik (Dec 7): "something reddit hasn't done already". Player-made content is out: last winter's
+Daily Games hackathon already had a "Best Use of User Contributions" prize. Three that, as far as
+the hackathon pages we've read show, Reddit hasn't run yet. Pick one, or write your own:
 
-> **Player-made content:** games where players build the levels, puzzles or maps for each other,
-> and the subreddit plays, votes on and remixes them. That is the most Reddit-native thing a game
-> can do, and it would push the platform's posting, voting and moderation tools further than any
-> other theme.
+**A. Live together (my pick):**
 
-Other options, if you prefer: realtime multiplayer for one subreddit at a time, or games built
-around comments.
+> Live together: apps for the moments a whole subreddit shares at once, like a match thread, a
+> finale, a launch or an AMA. Everyone in the thread acts in the same few seconds and sees each
+> other do it, using realtime. Reddit is where people gather when something happens; no other
+> platform has the crowd already in the room. We built Lumen's shared sky on realtime and it
+> reached a second phone in under half a second, so the platform is ready for it.
+
+**B. Subreddit vs subreddit:**
+
+> Subreddit vs subreddit: apps where communities play, build or compete against each other, not
+> just within themselves. Today an app's data lives inside one install, so this would also push
+> Devvit to support shared state across subreddits.
+
+**C. Welcome the newcomer:**
+
+> Welcome the newcomer: apps that help a subreddit greet, teach and keep its new members, like a
+> playable rules tour, a first-week quest or a buddy system. Every community needs one, and
+> moderators would install it.
 
 ## 4. How did you hear about the hackathon? (required)
 
-**Only you know this.** Options: Dev Post; The Devvit community; developers.reddit.com; A post on
-reddit; Via a private message; From a notification in my Reddit feed; Other.
+**A post on reddit** (Maulik, Dec 7: "I heard about it from a subreddit itself").
