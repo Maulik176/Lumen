@@ -29,8 +29,8 @@ description, images, and video." A project wins at most one prize.
 |---|---|---|
 | Project built on Reddit's Developer Platform, Devvit Web | Devvit Web 0.15, Three.js | Met |
 | Text description of features and functionality | `docs/DEVPOST.md` | Ready; video link and #14 link to fill |
-| Video under one minute, showing it working on its device, public on YouTube/Vimeo/... | Video session, 59 s plan, phone footage | Being cut; must be **public**, and under 1:00 as YouTube shows it |
-| Only materials we own or hold a licence for, in the game and the video | Game: own code, OFL font, synthesised sound, Reddit's own snoovatars. Video: music bed must be licensed | Game met; video music to record in `docs/VIDEO.md` |
+| Video under one minute, showing it working on its device, public on YouTube/Vimeo/... | Video session: cut is 58.5 s (YouTube shows 0:58), live game on iPhone, Android and desktop | Draft v1 rendering (Dec 7); Maulik reviews, then uploads it **public** |
+| Only materials we own or hold a licence for, in the game and the video | Game: own code, OFL font, synthesised sound, Reddit's own snoovatars. Video: original music made for it by `build/music.py` (oscillators and noise, no samples), recorded in `docs/VIDEO.md` | Met |
 | App listing link | developers.reddit.com/apps/lumen-game | Met |
 | Detailed README.md in the root: the game and how to play | `README.md` ("How to play", line 53) | Met |
 | Demo post: the test subreddit and a post running the game; subreddit public | r/lumen_game_dev (public); Lumen #14 Sparrow Hearth (posted 05:38 IST Dec 7) | Copy #14's link |
