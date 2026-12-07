@@ -1,13 +1,38 @@
-# Devpost text for Lumen (draft, Sat Dec 5, 2026)
+# Devpost text for Lumen (final draft, Mon Dec 7, 2026)
 
 Everything the Devpost form asks for, ready to paste, in the form's order. Written against the
-live build v0.0.1.120; every claim in the pasteable text is checked in the appendix (section 9).
+live build v0.0.1.124 (frozen until judging ends Dec 16); every claim in the pasteable text is checked in the appendix (section 9).
 Placeholders in double brackets wait for Maulik's real numbers and links; nothing here is
 invented. Sources: `docs/SUBMISSION.md` ("The write-ups of all 14 winners", "The example post for
 judges", "A note for judges") and `docs/CAPTURES.md` ("Made from run 8": the 13 gallery items).
 
 Placeholders: `[[VIDEO_URL]]`, `[[TEST_POST_URL]]`. The Accomplishments numbers were read from the
 live game on Sun Dec 6 evening (section 9); refresh them on submission day.
+
+---
+
+## 0. Submit-day checklist (deadline Tue Dec 8, 6:00 pm PT = Wed Dec 9, 07:30 IST)
+
+The form's fields in order, where each answer is, and who does it. Devpost keeps a draft, so
+fill in what's ready now and add the last two links when they come.
+
+| # | Field | Answer | Who | State (Dec 7) |
+|---|---|---|---|---|
+| 1 | Project name | Lumen (section 1) | Maulik pastes | Ready |
+| 2 | Elevator pitch | Section 1 (177 characters) | Maulik pastes | Ready |
+| 3 | Thumbnail (3:2, 5 MB max) | `content/brand/png/devpost-thumbnail-game-1500x1000.png` (Nov 17) or the new one being made | Video session / Maulik | Being redone |
+| 4 | About the project | Section 2, between the markers | Maulik pastes | Ready except #14's link and fresh numbers |
+| 5 | Built with | Section 3 | Maulik types | Ready |
+| 6 | Try it out links | Section 4 | Maulik pastes | Ready |
+| 7 | Image gallery (13, in order) | `captures/2026-12-04-devpost-gallery/` 01-13, all 3:2, under 5 MB (cover GIF 2.7 MB) | Maulik uploads | Ready |
+| 8 | Video demo link | Public YouTube link, 0:58 | Video session / Maulik | Rendering done; upload pending |
+| 9 | Additional info: category, username, app listing, test post, subreddit, ported | Section 6 | Maulik pastes | Ready except #14's link |
+| 10 | Feedback survey (separate Google form) | `docs/FEEDBACK-SURVEY.md` | Maulik | Page 1 drafted; three answers are his |
+
+Before pressing Submit: the subreddit has fewer than 200 members; the video is **public**; the
+#14 link opens the post (copy it from the address bar, not the Share menu). After: the cold judge
+test on Tue Dec 8 (private window, signed out, only the Devpost link), then the public project
+page shows the video and every link.
 
 ---
 
@@ -71,7 +96,7 @@ We wanted a daily puzzle whose ending is shared. Every night a tiny floating isl
 
 ## How we built it
 
-Devvit Web, Three.js, Hono and Redis; every model built in code, every sound synthesised. The server re-traces every answer and keeps its own clock. One exact solver proves all 90 pars and checks every player's island before publishing. 525 tests, including 500-player nights.
+Devvit Web, Three.js, Hono and Redis; every model built in code, every sound synthesised. The server re-traces every answer and keeps its own clock. One exact solver proves all 90 pars and checks every player's island before publishing. 537 tests, including 500-player nights.
 
 ## Challenges we ran into
 
@@ -94,10 +119,9 @@ Lanes of their own for two colours sharing a path, so neither hides the other.
 Start with [Lumen #14, Sparrow Hearth]([[TEST_POST_URL]]). Tonight's island is always the top post of [r/lumen_game_dev](https://www.reddit.com/r/lumen_game_dev/).
 <!-- ABOUT END -->
 
-**Word count: 465 words of text, plus 28 in Devpost's fixed headings (493 in all).** Counted on
-the text above with links, list marks and bold stripped; each placeholder counts as one word, so
-the real numbers add three or four. That is the top of the brief's 350 to 450 and inside the
-named winners' 263 to 488. If Maulik wants nearer 425, the cheapest cut is "What's next" (15
+**Word count (Dec 7): 482 words of text, plus 28 in Devpost's fixed headings.** Counted on the
+text above with links, list marks and bold stripped. That is above the brief's 350 to 450 and
+just inside the named winners' 263 to 488. If Maulik wants nearer 425, the cheapest cut is "What's next" (15
 words plus its heading; open question 5); the "Scheduler, pins, mod tools" line (17) is next, but
 it carries lesson 4's moderator tools. Re-count after filling the placeholders:
 
@@ -209,7 +233,7 @@ gallery and video are scored separately).
 | Criterion | Score | Why |
 |---|---|---|
 | Delightful UX | 8 | The opening (the last lantern catches, your lantern rises) and "Bend the light" make the play clear in seconds; "Lock in, and night falls" and the lantern carrying your snoovatar up give the payoff. Text can't make anyone feel nightfall: the cover GIF and the video must. |
-| Polish | 8 | Proven par on all 90 islands, the server's own clock, 525 tests, 500-player nights and a plain playtest note read as finished, careful work. A judge may still wonder about bugs; "What's next" names one honestly. |
+| Polish | 8 | Proven par on all 90 islands, the server's own clock, 537 tests, 500-player nights and a plain playtest note read as finished, careful work. A judge may still wonder about bugs; "What's next" names one honestly. |
 | Reddity | 9 | Its own heading in the criterion's own word, six lines naming Reddit's features one by one, players' islands as posts, votes picking Sunday, Islandwright. A 10 once the real numbers and the first community Sunday are filled in. |
 | Daily / recurring content | 8 | A new island every night, five worlds, a Gentle-to-Fiendish week, a player's island on Sundays, a map of past nights. A count of nights or players in Accomplishments makes it concrete. |
 
@@ -233,7 +257,7 @@ playtest note moved under Challenges.
 
 | # | Lesson | Met? |
 |---|---|---|
-| 1 | Short (about 350; named winners 263 to 488) | Met, at the top: 465 words of text, 493 with headings |
+| 1 | Short (about 350; named winners 263 to 488) | Met, at the top: 482 words of text (Dec 7) |
 | 2 | A familiar game in the first lines | Not used, by decision (Maulik, Dec 6): the opening says what Lumen is for |
 | 3 | Reddit features named one by one, under their own heading | Met: "What makes it Reddity", six lines, nine features |
 | 4 | Daily content said plainly, plus moderator tools | Met: "A new island every night", Gentle Monday to Fiendish Saturday, the map of past nights; mod tools in the Reddity list |
@@ -254,16 +278,14 @@ playtest note moved under Challenges.
    played (2 solves so far): re-run the snippet on submission day and update 11 nights / 19 / 51.
 2. **Sunday #13: settled.** The pick chose Glade by u/SolariaHues (score 3, par 4), filled in.
 3. **The comparison game: settled (Dec 6).** None; the opening is Lumen's own.
-4. **"Two weeks after the first commit."** The first commit is Nov 12 and launch was Nov 26. It
-   is our "in just 2 weeks" (BridgeDit's feat) and says nothing about who built Lumen or how.
-   Keep, or drop?
-5. **"What's next" names a known flaw** (two colours sharing a path; kept pending after
-   submission on Dec 5). Keep it as an honest limit (lesson 7), or drop the section? The repo
-   states no other plan, so I didn't invent one.
-6. **A line about the team.** The text says "we" and never says who built Lumen or how. If you
-   want one (for example thanking u/mohak2605 for the Android runs), tell me the words.
-7. **Reddit usernames on the form.** Only u/Dry_Promotion2506 is listed. Should u/mohak2605 be
-   there too, or is he a tester rather than a team member?
+4. **"Two weeks after the first commit": kept** (asked Dec 7, no change requested). The first
+   commit is Nov 12 and launch was Nov 26.
+5. **"What's next": kept** as an honest limit (asked Dec 7, no change requested). The fix waits
+   until judging ends on Dec 16 (upload freeze, Maulik, Dec 7).
+6. **A line about the team: none for now** (asked Dec 7, no answer). If wanted: "Built by Maulik;
+   tested on Android by u/mohak2605, with islands and feedback from u/SolariaHues." (+19 words)
+7. **Reddit usernames on the form: only u/Dry_Promotion2506** (asked Dec 7, no answer; u/mohak2605
+   is a tester).
 8. **Other prize categories: settled (main session, from Maulik's Dec 4 screenshots of this
    year's form).** This year's prizes are Best Daily Game ($15k), Best Ported ($6k), 10
    Honorable Mentions ($1k), Devvit Helper (6 x $500) and Feedback Awards (5 x $200); there is no
@@ -314,7 +336,7 @@ Line numbers are for the tree at commit `5b91e7a` (Dec 5). "Run" means a run in
 | Every model built in code, every sound synthesised | `src/client/assets/` holds only WebP pictures and one font (no model or audio files); `README.md:228-229`; CLAUDE.md hard rule 6 |
 | The server re-traces every answer and keeps its own clock | `src/server/core/game.ts:6-8`; CLAUDE.md hard rule 5 |
 | One exact solver proves all 90 pars and checks every player's island before publishing | `src/server/core/check.ts:18, 90-91` (`solve` from `shared/solve`); `tests/content.test.ts:34`; `src/shared/config.ts:164-166` (publish refused until checked and tested) |
-| 525 tests | `npx vitest run`, Dec 5, 10:11 IST: 40 files, 525 passed; commit `446debf` ("525 tests") |
+| 537 tests | `npm run checks` before the v0.0.1.124 upload, Dec 6: 41 files, 537 passed; commit `189a74d` |
 | 500-player nights | `src/server/core/accounted-scale.test.ts:2, 23-31` (nights of 10, 150 and 500) |
 | Playtest build, as the hackathon asks; Reddit posts players' shares and islands from the app's account; Lumen names the player in every line; no Journeys recorded | `docs/SUBMISSION.md:203-216`; `README.md:182`. Precisely: "for everyone but the developer" (his own posts show his name), so true of every judge and player |
 | Live since Nov 26 | `CLAUDE.md:8`; commit `8b4d0bc` (Nov 26, "Launch: dev tools off") |
@@ -325,7 +347,7 @@ Line numbers are for the tree at commit `5b91e7a` (Dec 5). "Run" means a run in
 | Back on Nov 19 as Lumen's most important feature | commit `980f6b2` (approved Nov 16); commit `e1f0fed` (Nov 19, "Island Builder, phase 1"); `BUILDER_PLAN.md:28` |
 | u/SolariaHues asked which way a prism splits colours; a card shows it | `src/shared/config.ts:349-351` (comment names u/SolariaHues, Nov 30); `src/shared/rules.ts:4`; commit `ba9c6a0` |
 | Icons that puzzled a player now have words | commit `bd64850` (Dec 3: a player's feedback, "a word under every button", the seat pass fails on a control without words) |
-| Lanes for two colours sharing a path (planned) | `CLAUDE.md:58-63` (pending item 6, kept for after submission, reported by a player) |
+| Lanes for two colours sharing a path (planned) | `CLAUDE.md` pending item 6 (after judging ends Dec 16, reported by a player) |
 | Lumen #14, Sparrow Hearth: a gentle first visit; two suns, mirrors only | `content/puzzles.json` day 14: Monday, blossom, par 2, score 42.3 (Gentle), two white suns, 0 prisms, no fixed mirrors or water; `src/shared/rules.ts:23-27` (so no rule cards); `docs/SUBMISSION.md:191-201` |
 | Tonight's island is always the top post | `src/shared/config.ts:1178-1180` (`PINS.top: true`, pinned in slot 1); `docs/SUBMISSION.md:199` |
 | u/SolariaHues may be named | `docs/CAPTURES.md:298-299` (agreed Dec 4) |
