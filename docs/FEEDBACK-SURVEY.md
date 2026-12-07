@@ -105,3 +105,31 @@ Page 1 covered what the platform can do; this answer is about the day-to-day too
 > 4. **The CLI login expires within hours**, and the docs site refuses automated readers, so AI
 >    coding assistants can't read it (the devvit-docs repo on GitHub worked). An llms.txt or a
 >    docs bundle would help.
+
+## Page 3: Documentation
+
+### How satisfied are you with the devvit documentation? (1-5, required)
+
+**Your call.** My suggestion: **3**. The docs got Lumen started fast, but many limits were only
+found by testing on Reddit.
+
+### Why did you choose this rating?
+
+> Three. The quickstart and the three.js template had me running in an hour, and the
+> devvit-docs repo on GitHub is easy to search. But most of what cost me time was undocumented,
+> and I learned it by testing on Reddit. Each would be one line in the docs:
+> 1. Realtime channel names accept only letters, digits and underscores; a hyphen throws
+>    synchronously and stops the module.
+> 2. Cron is not exactly-once: in ten one-minute firings one was skipped. A daily game has to
+>    catch up on its own.
+> 3. The expanded view is not full screen (Reddit's bars take about 230 px of a 932 px phone),
+>    and requestExpandedMode accepts only a title, so the app can't choose its size.
+> 4. sessionStorage written in the feed view is gone in the expanded view on iOS; localStorage
+>    carries.
+> 5. Limits with no numbers: media.upload's size, the comment rate limit (RESOURCE_EXHAUSTED,
+>    5 seconds).
+> 6. Journeys: journeyInteraction needs actionDetails even when empty, and the ready-made
+>    telemetry router is Express only, so a Hono app writes its own routes.
+> 7. What changes in a playtest build: runAs: 'USER' posts as the app, and Journeys are not
+>    recorded.
+> A "Limits and gotchas" page with these would save every new developer a week.
