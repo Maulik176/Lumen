@@ -22,7 +22,7 @@ fill in what's ready now and add the last two links when they come.
 |---|---|---|---|---|
 | 1 | Project name | Lumen (section 1) | Maulik pastes | Ready |
 | 2 | Elevator pitch | Section 1 (178 characters) | Maulik pastes | Ready |
-| 3 | Thumbnail (3:2, 5 MB max) | `content/brand/png/devpost-thumbnail-game-1500x1000.png` (Nov 17) or the new one being made | Video session / Maulik | Being redone |
+| 3 | Thumbnail (3:2, 5 MB max) | `content/brand/png/devpost-thumbnail-game-1500x1000.png` (Nov 17, the island by day) unless a 3:2 version of the new YouTube thumbnail is made | Video session / Maulik | The YouTube one (16:9) is done; no 3:2 yet |
 | 4 | About the project | Section 2, between the markers | Maulik pastes | Ready |
 | 5 | Built with | Section 3 | Maulik types | Ready |
 | 6 | Try it out links | Section 4 | Maulik pastes | Ready |
@@ -189,7 +189,10 @@ https://youtu.be/QFJajQA6c0c
 
 Uploaded by Maulik on Dec 7. Checked the same evening: public (not unlisted or private) and
 58 seconds long. Title: "Lumen: bend the light, light the sky. A daily 3D puzzle on Reddit". Made
-by the video session (`docs/VIDEO.md`; render `captures/2026-12-07-video/renders/lumen-v3-4k60.mp4`).
+by the video session (`docs/VIDEO.md`): v4, render `captures/2026-12-07-video/renders/lumen-v4-4k60.mp4`
+(58.0 s), all real Reddit recordings. Music: "EONA – Emotional Ambient Pop" by Rockot, under the
+Pixabay Content License (Maulik's pick). The About text doesn't mention the music; "every sound is
+synthesised" there is about the game, which is still true.
 
 ---
 

@@ -28,9 +28,9 @@ description, images, and video." A project wins at most one prize.
 | Requirement (the rules' words, shortened) | Lumen | State |
 |---|---|---|
 | Project built on Reddit's Developer Platform, Devvit Web | Devvit Web 0.15, Three.js | Met |
-| Text description of features and functionality | `docs/DEVPOST.md` | Ready; video link and #14 link to fill |
-| Video under one minute, showing it working on its device, public on YouTube/Vimeo/... | Video session: cut is 58.5 s (YouTube shows 0:58), live game on iPhone, Android and desktop | Draft v1 rendering (Dec 7); Maulik reviews, then uploads it **public** |
-| Only materials we own or hold a licence for, in the game and the video | Game: own code, OFL font, synthesised sound, Reddit's own snoovatars. Video: original music made for it by `build/music.py` (oscillators and noise, no samples), recorded in `docs/VIDEO.md` | Met |
+| Text description of features and functionality | `docs/DEVPOST.md` | Ready: video and #14 links filled (Dec 7) |
+| Video under one minute, showing it working on its device, public on YouTube/Vimeo/... | v4, 58.0 s (YouTube shows 0:58), real Reddit recordings on iPhone, Android and desktop: https://youtu.be/QFJajQA6c0c | Met: public (checked Dec 7) |
+| Only materials we own or hold a licence for, in the game and the video | Game: own code, OFL font, synthesised sound, Reddit's own snoovatars. Video: "EONA – Emotional Ambient Pop" by Rockot under the Pixabay Content License (free use, no attribution required), recorded in `docs/VIDEO.md`; the YouTube thumbnail uses Reddit's logo beside "A daily puzzle on Reddit", to say where the game lives | Met |
 | App listing link | developers.reddit.com/apps/lumen-game | Met |
 | Detailed README.md in the root: the game and how to play | `README.md` ("How to play", line 53) | Met |
 | Demo post: the test subreddit and a post running the game; subreddit public | r/lumen_game_dev (public); Lumen #14 Sparrow Hearth (posted 05:38 IST Dec 7), https://www.reddit.com/r/lumen_game_dev/comments/1yeosfq/lumen_14_sparrow_hearth_monday_gentle/ | Met |
@@ -39,7 +39,7 @@ description, images, and video." A project wins at most one prize.
 | New project, or significantly updated during the event | First commit Nov 12 (the event opened Nov 11) | Met |
 | English | All materials | Met |
 | Optional: public repository | github.com/Maulik176/Lumen | Met |
-| Optional: feedback survey ("completeness, viability, and potential impact"; "actionable comments ... bug reports, user interface improvements, suggested integrations"; one per entrant) | `docs/FEEDBACK-SURVEY.md` (page 1 drafted) | Maulik submits by the deadline |
+| Optional: feedback survey ("completeness, viability, and potential impact"; "actionable comments ... bug reports, user interface improvements, suggested integrations"; one per entrant) | `docs/FEEDBACK-SURVEY.md` (pages 1-4 drafted, Dec 7) | Maulik submits by the deadline |
 
 **Decided (Maulik, Dec 7: "Yes, freeze to Dec 16"):** no uploads from submission until
 judging ends on Dec 16, except a fix for something that breaks the judge path. Judges may open

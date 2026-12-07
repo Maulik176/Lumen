@@ -49,10 +49,11 @@ in his voice says "I", never "we/our/us"** (Dec 7).**
      from Maulik): "two weeks after the first commit" and "What's next" kept, no team line,
      only u/Dry_Promotion2506 on the form. If submitting late on Dec 8, refresh the numbers
      (below).
-  2. **Video: live on YouTube, public, 58 s: https://youtu.be/QFJajQA6c0c** (Dec 7; render
-     `captures/2026-12-07-video/renders/lumen-v3-4k60.mp4`, original music from `build/music.py`,
-     nothing licensed). In DEVPOST.md section 5 and the checklist; the video session adds it to
-     the README. The Devpost thumbnail is being redone
+  2. **Video: live on YouTube, public, 58 s: https://youtu.be/QFJajQA6c0c** (Dec 7; v4, render
+     `captures/2026-12-07-video/renders/lumen-v4-4k60.mp4`, real Reddit recordings; music "EONA –
+     Emotional Ambient Pop" by Rockot, Pixabay Content License, Maulik's pick; `docs/VIDEO.md`).
+     In DEVPOST.md section 5, the checklist and the README. The Devpost thumbnail (3:2) is still
+     the Nov 17 one unless a 3:2 version of the new YouTube thumbnail is made. The Devpost thumbnail is being redone
      there too (the current one, Nov 17, shows the island by day without the sky).
   3. **Feedback survey** (Google form https://forms.gle/dW45UgK6SctevE756, one per entrant,
      judged on "completeness, viability, and potential impact"): Maulik is filling it from
