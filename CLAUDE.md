@@ -80,7 +80,7 @@ in his voice says "I", never "we/our/us"** (Dec 7).**
   `{"appPermissi…`, not "top"), and pastes a read-only snippet that fetches
   `/api/leaderboard?scope=alltime` (`total`), `/api/leaderboard?day=N` and `/api/sky?day=N` per
   night, and `/api/community` (with `?after=` paging; the Sunday pick is not in its lists). The
-  snippet is in this session's transcript (Dec 7); devvit logs keep about a week and never record
+  snippet is `scripts/live-numbers.console.js` (raise its last night number as days pass); devvit logs keep about a week and never record
   a Lock in. devpost.com refuses automated fetches (403); Claude in Chrome reads it.
 - **Decisions (Dec 3-7):** no uploads until Dec 16 (above); Live together as the survey's next
   category; T7's island "Orchad Dusk" (typo, title can't be edited) is kept in the
