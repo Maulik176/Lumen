@@ -6,7 +6,7 @@ Vite). It is an entry for Reddit's Game of the Day hackathon; submission closes 
 ## Where things stand (update at the end of every milestone)
 
 **Start here: Mon Dec 7, 2026 evening (Opus). Lumen is LIVE on r/lumen_game_dev since Nov 26.
-Live build v0.0.1.124 (tag `release-v0.0.1.124`). **Submission day.** Devpost closes Wed Dec 9,
+Live build v0.0.1.124 (tag `release-v0.0.1.124`). **SUBMITTED on Devpost Mon Dec 7 evening: https://devpost.com/software/lumen-mfurdy** (survey too; proof screenshots in `captures/2026-12-07-submission/`). Editable until Tue Dec 8, 9 pm EST. Left: the Tue Dec 8 cold judge test. Devpost closes Wed Dec 9,
 07:30 IST (Tue Dec 8, 6 pm PT); judging Dec 9-16; winners about Dec 17. **No uploads until
 judging ends on Wed Dec 16** (Maulik, Dec 7: "Yes, freeze to Dec 16"; the rules say judges may
 open the game any time Dec 9-16), except a fix for something that breaks the judge path (#14,

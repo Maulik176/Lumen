@@ -1,5 +1,8 @@
 # Devpost text for Lumen (final draft, Mon Dec 7, 2026)
 
+**SUBMITTED Mon Dec 7 evening: https://devpost.com/software/lumen-mfurdy** (proof:
+`captures/2026-12-07-submission/devpost-submitted.png`). Editable until Tue Dec 8, 9:00 pm EST.
+
 Everything the Devpost form asks for, ready to paste, in the form's order. Written against the
 live build v0.0.1.124 (frozen until judging ends Dec 16); every claim in the pasteable text is checked in the appendix (section 9).
 Placeholders in double brackets wait for Maulik's real numbers and links; nothing here is
