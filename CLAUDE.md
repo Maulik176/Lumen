@@ -75,6 +75,11 @@ in his voice says "I", never "we/our/us"** (Dec 7).**
      hides. Reply drafted.
   6. Phone checks still open in TESTS-TO-RUN 1g: G1 (new icons), F2, F3, E3, E6-E8; H1's
      snoovatar fix needs one live Lock in seen from a second phone.
+  7. **After Dec 16 (P2, found by Maulik Dec 8; "no more mess", no fix during judging):** the
+     map's Community view (See tonight's sky, Explore past islands, Community) does not scroll
+     on desktop Chrome or Reddit web; on the phone it scrolls. Cause not found yet: no `wheel`
+     listener in `src/client`; first suspect is the two nested scroll boxes, `.map-shelf` and
+     `.sheet-list` in `game.css` (both `overflow-y: auto`). Failing test or stand-in repro first.
 - **Done Dec 6-7:** v0.0.1.124 (iPhone card picture) confirmed live: Orchad Dusk, published from
   the iPhone, logged "Publish picture: form 1 of 2 (jpeg, 21231 chars) uploaded". The official
   rules checked against Lumen: table in `docs/SUBMISSION.md` (all met; r/lumen_game_dev has 12
